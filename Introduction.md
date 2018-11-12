@@ -5,9 +5,9 @@ In this chapter, we will discuss some background on Android and install the tool
 
 * [Course Introduction](#Course-Introduction)
 * [Background](#Background)
+  * [Android Versioning](#Android-Versioning)
   * [Expect Change](#Expect-Change)
   * [AOSP vs OEM](#AOSP-vs-OEM)
-  * [Android Versioning](#Android-Versioning)
   * [JDK Compatability](#JDK-Compatability)
 * [Tools](#Tools)
   * [Android Studio](#Android-Studio)
@@ -20,15 +20,15 @@ _**TBD**_
 
 # Background
 
+## Android Versioning
+
+Android is versioned three different ways.  Each of them have their own uses, and you will need to understand each of them.  This information can be found at [Wikipedia](https://en.wikipedia.org/wiki/Android_version_history) if you need to reference it later.
+
 ## Expect Change
 
 _**TBD**_
 
 ## AOSP-vs-OEM
-
-_**TBD**_
-
-## Android Versioning
 
 _**TBD**_
 
@@ -89,4 +89,4 @@ Another useful tool is the AVD (Android Virtual Device) Manager.  It allows you 
 
 ## Command Line
 
-_**TBD**_
+While we are going to be building from the IDE, it is also possible to build from the command line.  
