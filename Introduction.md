@@ -14,46 +14,50 @@ In this chapter, we will discuss some background on Android and install the tool
   * [Android Emulator](#Android-Emulator)
   * [Command Line](#Command-Line)
 
-## Course Introduction
+# Course Introduction
 
 TBD
 
-## Background
+# Background
 
-### Expect Change
-
-TBD
-
-### AOSP-vs-OEM
+## Expect Change
 
 TBD
 
-### Android Versioning
+## AOSP-vs-OEM
 
 TBD
 
-### JDK Compatability
+## Android Versioning
 
 TBD
 
-## Tools
+## JDK Compatability
 
-### Android Studio
+TBD
+
+# Tools
+
+## Android Studio
 
 JetBrains launched the Java IDE IntelliJ in 2001.  Since that time, they have extended their portfolio to 22 products, including WebStorm, RubyMine, PyCharm and AppCode; to name just a few.
 
 In 2013, Google worked with JetBrains to develop Android Studio.  If you are familiar with their other products, Android Studio will feel similar.  While the other IDEs are available to install and update via the JetBrains Toolbox, Android Studio needs to be installed and updated manually.
 
+### Installation
+
 Android Studio is available for Windows, Mac and Linux.  Go to the [Android Studio Developers Page](https://developer.android.com/studio/) and scroll to the bottom of the page.  There you will find the current system requirements.
 
 If your system meets those requirements, go back to the top of the page, and click the button to install the recommended version. It should be the 64-bit full IDE install.
 
+Once installed, launch Android Studio.
+
 > If you need to start Android Studio from the command line (say through a shell script), you can cd into the `bin` subdirectory of the install and run `./studio.sh` or `studio.bat`.  Most people should not need to do so.
 
-### Android Emulator
+## Android Emulator
 
 TBD
 
-### Command Line
+## Command Line
 
 TBD
