@@ -85,7 +85,7 @@ For production development, I would recommend enabling as many of these as possi
 
 ## Android Emulator
 
-_**TBD - move this to chapter 2; no longer accessible without creating project first**_
+Another useful tool is the AVD (Android Virtual Device) Manager.  It allows you to setup and manage Emulators.  Since the AVD Manager can only be run from a working project, we will cover that [in the next chapter](Basic-UI#emulator).
 
 ## Command Line
 
