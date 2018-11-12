@@ -8,6 +8,6 @@
 6. [Debugging](Debugging): Learn about debugging and logging.
 7. [Threading](Threading): Do some processing on the background thread then update the UI thread.
 8. [Drawing](Drawing): Information about custom drawing.
-9. [Animation](Animation): Some basic animations.
+9. [Animation](Animation): Explore some basic animations.
 10. [Networking](Networking): Learn how to retrieve data from the network, convert it into usable models and then use it to update our UI.
 * [Further Study](Further-Study): Discuss topics that may be of further interest.
