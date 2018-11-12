@@ -6,9 +6,9 @@ In this chapter, we will discuss some background on Android and install the tool
 * [Course Introduction](#Course-Introduction)
 * [Background](#Background)
   * [Android Versioning](#Android-Versioning)
-  * [Expect Change](#Expect-Change)
   * [AOSP vs OEM](#AOSP-vs-OEM)
   * [JDK Compatability](#JDK-Compatability)
+  * [Expect Change](#Expect-Change)
 * [Tools](#Tools)
   * [Android Studio](#Android-Studio)
   * [Android Emulator](#Android-Emulator)
@@ -32,16 +32,21 @@ Android is versioned three different ways.  Each of them have their own uses, an
 
 The other aspect is version distribution.  You can review the most recent statistics on the [Distribution Dashboard](https://developer.android.com/about/dashboards/).
 
+[![Android Distribution](https://raw.githubusercontent.com/wiki/malachid/ao-android-curriculum/images/androiddist.png)](https://raw.githubusercontent.com/wiki/malachid/ao-android-curriculum/images/androiddist.png)
 
-## Expect Change
+This chart does not show any version that has less than 0.1% user base over the last week.  When trying to determine which API levels you need to support, this can come in very handy if you don't have any actual user analytics.
 
-_**TBD**_
+For example, in the chart above, you can see that nothing below API 22 has 10% market share.  If you look closely, you will also notice that the newest release, API 28 is not listed either.  That is because not enough devices have that version yet.
 
 ## AOSP-vs-OEM
 
 _**TBD**_
 
 ## JDK Compatability
+
+_**TBD**_
+
+## Expect Change
 
 _**TBD**_
 
