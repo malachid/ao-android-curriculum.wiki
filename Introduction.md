@@ -30,6 +30,9 @@ Android is versioned three different ways.  Each of them have their own uses, an
 * Version Number is used when talking about compatibility. For example, "our app supports 4.4 - 8.1"
 * API Level is a technical detail. For example, if you look at the [API documentation](https://developer.android.com/reference/android/app/Activity), you can filter on the top-left by the API level you support.
 
+The other aspect is version distribution.  You can review the most recent statistics on the [Distribution Dashboard](https://developer.android.com/about/dashboards/).
+
+
 ## Expect Change
 
 _**TBD**_
