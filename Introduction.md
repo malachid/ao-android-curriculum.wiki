@@ -52,7 +52,7 @@ If your system meets those requirements, go back to the top of the page, and cli
 
 Once installed, launch Android Studio.
 
-![Android Studio Launcher](https://github.com/malachid/ao-android-curriculum/wiki/images/as1.png)
+[![Android Studio Launcher](https://github.com/malachid/ao-android-curriculum/wiki/images/as1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/as1.png)
 
 > If you need to start Android Studio from the command line (say through a shell script), you can cd into the `bin` subdirectory of the install and run `./studio.sh` or `studio.bat`.  Most people should not need to do so.
 
