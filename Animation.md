@@ -1,1 +1,2 @@
-TBD
+### Goal
+Explore some basic animations.
