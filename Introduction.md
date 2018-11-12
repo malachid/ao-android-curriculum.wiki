@@ -16,25 +16,25 @@ In this chapter, we will discuss some background on Android and install the tool
 
 # Course Introduction
 
-TBD
+_**TBD**_
 
 # Background
 
 ## Expect Change
 
-TBD
+_**TBD**_
 
 ## AOSP-vs-OEM
 
-TBD
+_**TBD**_
 
 ## Android Versioning
 
-TBD
+_**TBD**_
 
 ## JDK Compatability
 
-TBD
+_**TBD**_
 
 # Tools
 
@@ -85,8 +85,8 @@ For production development, I would recommend enabling as many of these as possi
 
 ## Android Emulator
 
-TBD
+_**TBD - move this to chapter 2; no longer accessible without creating project first**_
 
 ## Command Line
 
-TBD
+_**TBD**_
