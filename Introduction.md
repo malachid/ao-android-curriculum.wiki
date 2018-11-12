@@ -38,9 +38,27 @@ This chart does not show any version that has less than 0.1% user base over the 
 
 For example, in the chart above, you can see that nothing below API 22 has 10% market share.  If you look closely, you will also notice that the newest release, API 28 is not listed either.  That is because not enough devices have that version yet.
 
-## AOSP-vs-OEM
+## AOSP vs OEM
 
-_**TBD**_
+You might be asking yourself why the latest version is not on all devices.
+
+Let's look at a hypothetical situation to better understand how this process works.
+
+Google releases the latest version as part of the [Android Open Source Project](https://source.android.com/).  Some proprietary bits are not released, but we will ignore that for now.  The AOSP is a set of git repositories.
+
+An OEM (Samsung, Motorola, etc) will then make their own changes to the source code.  This would be proprietary changes to frameworks, additional applications, et cetera.
+
+The OEM then makes additional changes for the carrier (AT&T, Verizon, etc).  This would be disabling certain competing features (like Tethering or Visual Voicemail), making changes specific to their networks (usually at the device driver) and modifying/adding applications to give a common look and feel.
+
+The device then has to be tested and certified.  This process usually takes awhile.
+
+Then the device has to be marketed, usually to fit in with a large holiday like Black Friday or Christmas.
+
+At this point you are probably thinking to yourself that you understand why it would take so long to get a device, but why does it take so long to update a device you already have?
+
+Although updates can be sent OTA (Over The Air) to your device, they often have to go through most, if not all, of those steps.  Each company in the process might initiate an update - but it still needs to be integrated and tested before it is released.
+
+On top of that, there is sometimes a newer device getting ready to be released.  Older devices tend to fall by the wayside.  While not a hard and fast rule, you should not expect any hardware to get more than two _major_ OS updates.
 
 ## JDK Compatability
 
