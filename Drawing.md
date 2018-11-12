@@ -1,1 +1,2 @@
-TBD
+### Goal
+Information about custom drawing.
