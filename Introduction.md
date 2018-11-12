@@ -64,13 +64,13 @@ The SDK Manager is where you will manage the core Android OS versions and tools 
 
 The dialog starts on the SDK Platforms tab.  Your window will look something like this:
 
-![SDK Manager Platforms](https://github.com/malachid/ao-android-curriculum/wiki/images/as2.png)
+[![SDK Manager Platforms](https://github.com/malachid/ao-android-curriculum/wiki/images/as2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/as2.png)
 
 For production applications, you would want to install each version you support so that you can test customer issues.  For now, just enable the `Android 9.0 (Pie)` line if it is not already enabled and click Apply.
 
 Once that has finished, we will move on to the SDK Tools tab.  Click it.  Your window will look something like this:
 
-![SDK Manager Tools](https://github.com/malachid/ao-android-curriculum/wiki/images/as3.png)
+[![SDK Manager Tools](https://github.com/malachid/ao-android-curriculum/wiki/images/as3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/as3.png)
 
 For production development, I would recommend enabling as many of these as possible.  For today, make sure at least the following are enabled:
 
