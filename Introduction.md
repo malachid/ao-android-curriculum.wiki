@@ -26,6 +26,10 @@ Android is versioned three different ways.  Each of them have their own uses, an
 
 [![Android Versions](https://raw.githubusercontent.com/wiki/malachid/ao-android-curriculum/images/androidversion.png)](https://raw.githubusercontent.com/wiki/malachid/ao-android-curriculum/images/androidversion.png)
 
+* Code Name is usually referred to when talking about Android versions. For example, "did your phone get the Oreo update"
+* Version Number is used when talking about compatibility. For example, "our app supports 4.4 - 8.1"
+* API Level is a technical detail. For example, if you look at the [API documentation](https://developer.android.com/reference/android/app/Activity), you can filter on the top-left by the API level you support.
+
 ## Expect Change
 
 _**TBD**_
