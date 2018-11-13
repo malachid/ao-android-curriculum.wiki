@@ -62,11 +62,29 @@ On top of that, there is sometimes a newer device getting ready to be released. 
 
 ## JDK Compatability
 
-_**TBD**_
+Rather than go into a long and complicated history of which version of Java was supported on which version of Android, let's focus on development you would do right now.
+
+The currently released version of Java (as of Sept 2018) is JDK11.
+
+Android supports a large subset of JDK8.  According to [Use Java 8 language features](https://developer.android.com/studio/write/java8-support), many of the features are only supported on API24 and above.  Some functionality, like `MethodHandle.invoke` require API26.
+
+It is important to note that while that page states that it supports all JDK7 features, there are some JDK5 features (like `ServiceLoader`) that are not properly supported due to the way Android applications are packaged.
+
+If you are coming from a Java background, your best option today is to plan on Java 8, but be prepared to tweak things that don't quite work correctly.
+
+> If you are writing annotation processors, you could get away with writing them in Java 11 - and have those processors output Java 8 code.
 
 ## Expect Change
 
-_**TBD**_
+Every year Google holds it's annual developer conference, [Google I/O](https://events.google.com/io/).  Usually, new devices and OS versions are announced or hinted at.  New APIs are announced and others deprecated.  Things that were encouraged yesterday are discouraged today, and a new way is shown.
+
+If you look at the version history above, you will see that there is basically a new version every year.  With each new version comes (sometimes incompatible) changes.  
+
+Sometimes these changes are cosmetic and change how the application looks.  Sometimes if affects performance, or security or privacy.
+
+No one is expected to implement all of the latest features immediately - but it is a good idea to be aware of them.  Not only could they help you develop your application; but sometimes they are mandatory changes.
+
+Expect that the APIs and ecosystems and even the core frameworks will change over time.  When designing your application, try to be modular so that you can swap things out.  Try to hardcode as little as possible, so that it is easier to update.  Try to test your application on the newer versions of the OS as soon as possible, so you know if something will break.
 
 # Tools
 
