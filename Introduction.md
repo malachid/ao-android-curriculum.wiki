@@ -108,17 +108,21 @@ Once installed, launch Android Studio.
 
 ### Update the SDK Manager
 
-On the bottom right of the dialog, click on Configure then SDK Manager.
+On the bottom right of the dialog, click on `Configure` then `SDK Manager`.
 
 The SDK Manager is where you will manage the core Android OS versions and tools available to the IDE. 
 
-The dialog starts on the SDK Platforms tab.  Your window will look something like this:
+#### SDK Platforms
+
+The dialog starts on the `SDK Platforms` tab.  Your window will look something like this:
 
 [![SDK Manager Platforms](https://github.com/malachid/ao-android-curriculum/wiki/images/as2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/as2.png)
 
-For production applications, you would want to install each version you support so that you can test customer issues.  For now, just enable the `Android 9.0 (Pie)` line if it is not already enabled and click Apply.
+For production applications, you would want to install each version you support so that you can test customer issues.  For now, just enable the `Android 9.0 (Pie)` line if it is not already enabled and click `Apply`.
 
-Once that has finished, we will move on to the SDK Tools tab.  Click it.  Your window will look something like this:
+#### SDK Tools
+
+Once that has finished, we will move on to the `SDK Tools` tab.  Click it.  Your window will look something like this:
 
 [![SDK Manager Tools](https://github.com/malachid/ao-android-curriculum/wiki/images/as3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/as3.png)
 
@@ -133,7 +137,7 @@ For production development, I would recommend enabling as many of these as possi
 * Android Support Repository
 * Google Repository
 
-When you are done, click OK to return to the main dialog.
+When you are done, click `OK` to return to the main dialog.
 
 ## Android Emulator
 
