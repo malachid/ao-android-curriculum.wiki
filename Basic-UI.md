@@ -68,9 +68,9 @@ We will not be using C++ for this class.
 
 Many Android applications are written in Java.  If you do not select the Kotlin checkmark, the generated project will be a Java-based project instead.  You can still use both within the project if you need/want.  Google is pushing pretty hard that Android developers start using Kotlin, and in many cases it does remove a lot of boilerplate code.  For the purposes of this class, we will be using Kotlin to reduce the amount of boilerplate code you will need to type.
 
-Make sure Kotlin is checked.
+Make sure `Kotlin` is checked.
 
-Click Next.
+Click `Next`.
 
 ### Target Android Devices
 
@@ -82,15 +82,15 @@ For each section, you can select whether a particular category is supported; and
 
 Inside of that category, we have to choose an API level.  This relates directly to what you learned about [Android Versioning](Introduction#Android-Versioning) in the last chapter.
 
-By default, it selects API 16 and tells you that it will support 99.6% of Phone/Tablet devices.
+By default, it selects `API 16` and tells you that it will support 99.6% of Phone/Tablet devices.
 
 If you recall, API 16 only accounted for 1.1% of the market.  While you may want to support all devices (and some applications may need to), it is unlikely that many employers will want to spend the time/cost/resources on maintaining the application for that version.  As mentioned earlier, APIs change.  You will have sections of your code that only work on API 16-20, for example; thus increasing the maintenance cost.
 
-For this class, let's change that selector to API 22.  As we discussed earlier, that was the first API level that had double-digit distribution.  When we do, we see that it still reaches 80.2% of the market.
+For this class, let's change that selector to `API 22`.  As we discussed earlier, that was the first API level that had double-digit distribution.  When we do, we see that it still reaches 80.2% of the market.
 
-These numbers change over time.  You will need to work with your product owners to determine what the correct breakoff point is for your own application.
+These numbers change over time.  You will need to work with your product owners to determine what the correct break-off point is for your own application.
 
-For now, once Phone/Tablet is selected and set to API 22, click Next.
+For now, once `Phone/Tablet` is selected and set to `API 22`, click `Next`.
 
 ### Add an Activity to Mobile
 
