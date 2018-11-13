@@ -24,6 +24,45 @@ If you have not already done so, launch Android Studio.
 
 On this screen, click `Start a new Android Studio project`.
 
+You will see a Create Android Project wizard.  Let's review the options on this page.
+
+### Application name
+
+This is the visible name of your project.  Think of it as the title of your app. 
+
+Here, we will use `ReadingList` as the name of our application.
+
+### Company domain
+
+This is the domain of the owner of the application.  It's also visible to the end users in Google Play.  
+
+I'd recommend that you use a subdomain rather than your top-level domain. 
+
+In this example, we are using `curriculum.aboutobjects.com`.
+
+### Project location
+
+This tells the IDE where to create a new directory for your project. 
+
+You will notice that the end of the path is automatically populated with the Application name and does not end in a slash. 
+
+For this project, you will need to tailor this entry to match your personal machine. Pick a directory where you want to store your files.
+
+### Package name
+
+By default, and convention, this is the reverse of your company name.  You will note that the application name is also appended as if it were a subdomain as well.
+
+While you _could_ edit this, it is not recommended.  It's not only best practice, but expected for any professional application or library.
+
+### C++ and Kotlin
+
+At the bottom you will see options for using C++ and/or Kotlin.
+
+We will not be using C++ for this class. 
+
+Many Android applications are written in Java.  If you do not select the Kotlin checkmark, the generated project will be a Java-based project instead.  You can still use both within the project if you need/want.  Google is pushing pretty hard that Android developers start using Kotlin, and in many cases it does remove a lot of boilerplate code.  For the purposes of this class, we will be using Kotlin to reduce the amount of boilerplate code you will need to type.
+
+Make sure Kotlin is checked.
 
 ## What was generated?
 
