@@ -74,7 +74,9 @@ On this screen, you are asked to choose which Android devices you application is
 
 For each section, you can select whether a particular category is supported; and if so, at what API level.  For this class, we are not covering watches or TVs or cars - so only the first category, `Phone and Tablet` will be selected.
 
-Inside of that category, we have to choose an API level.
+Inside of that category, we have to choose an API level.  This relates directly to what you learned about [Android Versioning](Introduction#Android-Versioning) in the last chapter.
+
+By default, it selects API 16 and tells you that it will support 99.6% of Phone/Tablet devices.
 
 ## What was generated?
 
