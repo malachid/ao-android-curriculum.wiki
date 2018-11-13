@@ -98,9 +98,8 @@ The next screen allows you to choose which type of Hello World to auto-generate.
 
 [![Add an Activity to Mobile](https://github.com/malachid/ao-android-curriculum/wiki/images/android-createproj3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-createproj3.png)
 
-We will choose @TODO
+We will choose the `Empty Activity`.  Click on it then click on `Next`.
 
-Click on @TODO and then click Next.
 
 ### Configure Activity
 
