@@ -78,6 +78,26 @@ Inside of that category, we have to choose an API level.  This relates directly 
 
 By default, it selects API 16 and tells you that it will support 99.6% of Phone/Tablet devices.
 
+If you recall, API 16 only accounted for 1.1% of the market.  While you may want to support all devices (and some applications may need to), it is unlikely that many employers will want to spend the time/cost/resources on maintaining the application for that version.  As mentioned earlier, APIs change.  You will have sections of your code that only work on API 16-20, for example; thus increasing the maintenance cost.
+
+For this class, let's change that selector to API 22.  As we discussed earlier, that was the first API level that had double-digit distribution.  When we do, we see that it still reaches 80.2% of the market.
+
+These numbers change over time.  You will need to work with your product owners to determine what the correct breakoff point is for your own application.
+
+For now, once Phone/Tablet is selected and set to API 22, click Next.
+
+### Add an Activity to Mobile
+
+The next screen allows you to choose which type of Hello World to auto-generate. We will choose @TODO
+
+Click on @TODO and then click Next.
+
+### Configure Activity
+
+On the final step of the wizard, you will be asked to configure you activity.
+
+
+
 ## What was generated?
 
 _**TBD**_
