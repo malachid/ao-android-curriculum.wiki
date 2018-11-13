@@ -134,6 +134,8 @@ For production development, I would recommend enabling as many of these as possi
 * Android SDK Tools
 * Documentation for Android SDK
 * Google Play services
+* ConstraintLayout for Android
+* Solver for ConstraintLayout
 * Android Support Repository
 * Google Repository
 
