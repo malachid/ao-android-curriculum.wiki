@@ -142,6 +142,19 @@ Before we dive in to what was generated, let's take a brief look at the interfac
 
 [![The Interface](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-intro1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-intro1.png)
 
+The largest portion of the screen is a tabbed editor.  Through the settings, you can control how many tabs are visible, whether there are multiple lines of tabs, what color is used for text highlighting, et cetera.
+
+Left of the editor is the project window.  It will show the files in your project.  The are some settings available on a tiny gear icon directly above it to control whether empty packages are hidden, among other useful features.
+
+On the far left of the screen, left of the project window, you will see some sideways tabs.  Those can be used to open additional tool windows onto that side view.  You won't use those right now, but the Build Variants one is particularly useful when you start publishing your application.
+
+Similar to those tabs, there are additional ones on the far right and far bottom of the screen.  We will call them out as needed.
+
+On the bottom of the screen, when you first opened your project, you will have noticed that the IDE automatically built your project.  For now, you can click the red `X` to dismiss that bottom window.  You might have to do it more than once.
+
+Above the project and project window and the editor is the breadcrumb path.  It will automatically update to show the path to the file currently visible in the editor.
+
+At the very top of the page is the menu and toolbar.  There are many options and settings in those.  We will call those out as appropriate.
 
 ## What was Generated?
 
