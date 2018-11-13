@@ -18,7 +18,12 @@ Generate a basic UI project, learn how the pieces fit together and deploy it to 
 
 ## Creating the Project
 
-_**TBD**_
+If you have not already done so, launch Android Studio.
+
+[![Android Studio Launcher](https://github.com/malachid/ao-android-curriculum/wiki/images/as1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/as1.png)
+
+On this screen, click `Start a new Android Studio project`.
+
 
 ## What was generated?
 
