@@ -133,6 +133,8 @@ For production development, I would recommend enabling as many of these as possi
 * Android Support Repository
 * Google Repository
 
+When you are done, click OK to return to the main dialog.
+
 ## Android Emulator
 
 Another useful tool is the AVD (Android Virtual Device) Manager.  It allows you to setup and manage Emulators.  Since the AVD Manager can only be run from a working project, we will cover that [in the next chapter](Basic-UI#emulator).
