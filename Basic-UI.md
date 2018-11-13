@@ -26,7 +26,11 @@ On this screen, click `Start a new Android Studio project`.
 
 ### Create Android Project
 
-You will see a Create Android Project wizard.  Let's review the options on this page.
+You will see a Create Android Project wizard.  
+
+[![Create Android Project](https://github.com/malachid/ao-android-curriculum/wiki/images/android-createproj1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-createproj1.png)
+
+Let's review the options on this page.
 
 #### Application name
 
@@ -72,6 +76,8 @@ Click Next.
 
 On this screen, you are asked to choose which Android devices you application is designed for.
 
+[![Target Android Devices](https://github.com/malachid/ao-android-curriculum/wiki/images/android-createproj2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-createproj2.png)
+
 For each section, you can select whether a particular category is supported; and if so, at what API level.  For this class, we are not covering watches or TVs or cars - so only the first category, `Phone and Tablet` will be selected.
 
 Inside of that category, we have to choose an API level.  This relates directly to what you learned about [Android Versioning](Introduction#Android-Versioning) in the last chapter.
@@ -88,7 +94,11 @@ For now, once Phone/Tablet is selected and set to API 22, click Next.
 
 ### Add an Activity to Mobile
 
-The next screen allows you to choose which type of Hello World to auto-generate. We will choose @TODO
+The next screen allows you to choose which type of Hello World to auto-generate. 
+
+[![Add an Activity to Mobile](https://github.com/malachid/ao-android-curriculum/wiki/images/android-createproj3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-createproj3.png)
+
+We will choose @TODO
 
 Click on @TODO and then click Next.
 
