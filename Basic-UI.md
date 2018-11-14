@@ -835,6 +835,8 @@ Select `Pixel 2 API 28 Google Play` and click `OK`.
 
 # Tweak the UI
 
+Next, we will tweak a few of the files we looked at earlier to understand how they impact your application.
+
 ## Layouts
 
 _**TBD**_
