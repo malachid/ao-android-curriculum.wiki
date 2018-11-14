@@ -548,11 +548,38 @@ The next two plugins, `kotlin-android` and `kotlin-android-extensions` enable th
 
 After that we have two closures, `android` and `dependencies`.
 
-In the `android` closure, we specify the `compileSdkVersion`.  This is the version of the Android SDK we are using to compile and _MUST_ be [installed in the SDK Manager](Introduction#update-the-sdk-manager).
+In the `android` closure, we specify the `compileSdkVersion`.  This is the version of the Android API level we are using to compile and _MUST_ be [installed in the SDK Manager](Introduction#update-the-sdk-manager).  You should strive to make this the latest version at all times as it will help you catch problems early.
 
 Inside the `defaultConfig` closure, we specify our `applicationId` which matches our packageName in the AndroidManifest.
 
-The `minSdkVersion` is the minimum API level that we support.  During the Create Project Wizard, we changed this from 16 to 22.
+The `minSdkVersion` is the minimum API level that we support.  During the Create Project Wizard, we [changed this from 16 to 22](#target-android-devices).
+
+The `targetSdkVersion` is the highest API level your application will support.  Specifically, code blocks in the framework will check this to determine whether to change behavior.
+
+Having compileSdkVersion higher than targetSdkVersion will allow you to start working towards support for new features before enabling them.
+
+For a larger discussion on compileSdkVersion/minSdkVersion/targetSdkVersion, please see [this article](https://medium.com/androiddevelopers/picking-your-compilesdkversion-minsdkversion-targetsdkversion-a098a0341ebd) by Ian Lake from Google.
+
+`versionCode` is an ever-increasing number whereas `versionName` is a human-readable version.  The `versionName` is what shows up in Google Play to the end user.  You can think of `versionCode` as more of a uniqueKey, where the newest one always has to be higher than the last.
+
+You might be asking yourself what to use for the `versionName`.  Should it be '1.0' or '1.2.3' or something else entirely.  There are some unique version schemes out there. TeX, for example, uses ever increasing digits of pi for their versioning.  By far, the most common and recommended version scheme is [semantic versioning](https://semver.org/).
+
+The `testInstrumentationRunner` just specifies how we will run unit tests and can be ignored for now.
+
+Under the `buildTypes` closure, you can see there is a `release` closure. It specifies that we will use the Proguard file mentioned below.  In general, we never obfuscate when doing debug builds.
+
+In the `dependencies` closure at the bottom, we see a list of `implementation` lines, a `testImplementation` line and two `androidTestImplementation` lines.  The `testImplementation` is a dependency for the unit test we saw earlier in the `src/main/test` directory.  The `androidTestImplementation` are dependencies for the instrumentation tests we saw earlier in the `src/main/androidTest` directory.
+
+Of the other `implementation` dependencies, it is important to call out the first one.
+
+```gradle
+implementation fileTree(dir: 'libs', include: ['*.jar'])
+```
+This line allows `.jar` files inside the `libs` directory to be treated as dependencies.  
+
+> This is a _really_ bad idea.  You should _never_ check these files into source control.  They belong in an internal repository instead.  You can get a free open-source version of Nexus [here](https://www.sonatype.com/nexus-repository-oss) written by the company that wrote the O'Reilly book.  You can run it locally or in the cloud - but I would recommend having one for your organization, as discussed in the project-level `build.gradle` section.
+
+> Whenever I create a new project, I usually delete that line as soon as possible to discourage it's use.
 
 #### gradle.properties
 
