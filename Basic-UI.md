@@ -170,6 +170,8 @@ Let's take a look at each one.
 
 #### AndroidManifest.xml
 
+As mentioned above, the `AndroidManifest.xml` is found in `app/src/main`.  If you end up having different [variants](https://developer.android.com/studio/build/build-variants) of your application (like free vs pro, or debug vs release) you will likely have more than one.  Until that time though, the `main` directory will be used as the default.
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
