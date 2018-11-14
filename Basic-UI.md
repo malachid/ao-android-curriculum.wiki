@@ -502,7 +502,53 @@ The other thing you might notice about this file is that it specifies the versio
 
 #### build.gradle (Module: app)
 
-TODO
+The module-level build.gradle controls the building for the specific module, in this case named 'app'.  While not very creative, it is the default name given to application projects created by the IDE.
+
+```gradle
+apply plugin: 'com.android.application'
+
+apply plugin: 'kotlin-android'
+
+apply plugin: 'kotlin-android-extensions'
+
+android {
+    compileSdkVersion 28
+    defaultConfig {
+        applicationId "com.aboutobjects.curriculum.readinglist"
+        minSdkVersion 22
+        targetSdkVersion 28
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation"org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'com.android.support:appcompat-v7:28.0.0'
+    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
+    testImplementation 'junit:junit:4.12'
+    androidTestImplementation 'com.android.support.test:runner:1.0.2'
+    androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
+}
+```
+
+Let's walk through this one.
+
+The first line does `apply plugin: 'com.android.application'` which tells the build system that we are building an Android application. Not a middleware library, not a Java webservice, et cetera.  This in turn adds additional functionality and steps to the build.
+
+The next two plugins, `kotlin-android` and `kotlin-android-extensions` enable the use of Kotlin in the build.
+
+After that we have two closures, `android` and `dependencies`.
+
+In the `android` closure, we specify the `compileSdkVersion`.  This is the version of the Android SDK we are using to compile and _MUST_ be installed in the SDK Manager.
 
 #### gradle.properties
 
