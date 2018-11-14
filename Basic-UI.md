@@ -158,7 +158,20 @@ At the very top of the page is the menu and toolbar.  There are many options and
 
 ## What was Generated?
 
-_**TBD**_
+If you expand the files in your project window on the top left, you will see three main categories of files.
+
+### Source Files
+
+[![Source Files](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen1.png)
+
+### Resource Files
+
+[![Resource Files](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen2.png)
+
+### Build Files
+
+[![Build Files](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen3.png)
+
 
 # Emulator
 
