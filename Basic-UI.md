@@ -803,6 +803,8 @@ Rather than waste a lot of time doing that, it's much convenient to start the em
 
 On the line containing your new emulator, click the play button on the far right next to the edit pencil.
 
+[![Running Emulator](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd8.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd8.png)
+
 ## Deploy
 
 _**TBD**_
