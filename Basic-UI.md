@@ -821,12 +821,17 @@ Next to the selector that says `app` you will see a green play button.  Click it
 
 You will be prompted to select which device you would like to deploy your application to.
 
+[![Select Deployment Target](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy2.png)
+
 If the emulator is still running, it will show up as a `Connected Device`.
 
 If you have a connected Android device (with proper udev and/or drivers), it will also show up as a `Connected Device`.
 
 If neither of those are the case, your emulator will show up under `Available Virtual Devices`.  In this case, it will start the emulator in order to deploy to it.
 
+Select `Pixel 2 API 28 Google Play` and click `OK`.
+
+[![Deployed](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy3.png)
 
 # Tweak the UI
 
