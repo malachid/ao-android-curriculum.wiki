@@ -292,23 +292,42 @@ class ExampleUnitTest {
 
 [![Resource Files](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen2.png)
 
-#### ic_launcher_background.xml
+#### ic_launcher_background.xml, ic_launcher_foreground.xml
 
-TODO
+Android 8 (Oreo) introduced the concept of [Adaptive Launcher Icons](https://developer.android.com/guide/practices/ui_guidelines/icon_design_adaptive).
 
-#### ic_launcher_background.xml (v24)
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:height="108dp"
+        android:width="108dp"
+        android:viewportHeight="108"
+        android:viewportWidth="108">
+    <path android:fillColor="#008577"
+          android:pathData="M0,0h108v108h-108z"/>
+    <path android:fillColor="#00000000" android:pathData="M9,0L9,108"
+          android:strokeColor="#33FFFFFF" android:strokeWidth="0.8"/>
+...clip...
+    <path android:fillColor="#00000000" android:pathData="M69,19L69,89"
+          android:strokeColor="#33FFFFFF" android:strokeWidth="0.8"/>
+    <path android:fillColor="#00000000" android:pathData="M79,19L79,89"
+          android:strokeColor="#33FFFFFF" android:strokeWidth="0.8"/>
+</vector>
+```
 
-TODO
+Creating these icons is beyond the scope of this tutorial, but there is a guide [here](https://developer.android.com/studio/write/image-asset-studio#create-adaptive) on how to auto-generate them with Android Studio.
+
 
 #### activity_book_list.xml
 
 TODO
 
-#### ic_launcher.png (hdpi, mdpi, xhdpi, xxhdpi, xxxhdpi, anydpi-v26)
+#### ic_launcher.png, ic_launcher_round.png (hdpi, mdpi, xhdpi, xxhdpi, xxxhdpi)
 
 TODO
 
-#### ic_launcher_round.png  (hdpi, mdpi, xhdpi, xxhdpi, xxxhdpi, anydpi-v26)
+#### ic_launcher.xml, ic_launcher_round.xml (anydpi-v26)
 
 TODO
 
