@@ -737,6 +737,71 @@ When you have chosen the one you want, click the `Download` link.  This step tak
 
 [![Download System Image](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd5.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd5.png)
 
+When it is done, click `Finish` and re-select the newly installed system image.
+
+Click `Next`.
+
+### Android Virtual Device (AVD)
+
+Now you can configure your new emulator.
+
+[![Android Virtual Device (AVD)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd6.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd6.png)
+
+#### AVD Name
+
+We want something descriptive.  If you end up making multiple emulators to test customer experience, you don't want to have to guess which is which.
+
+Name it `Pixel 2 API 28 Google Play`
+
+#### Density
+
+Take note that just below the name it tells you the screen dimensions. For us, we can see that this emulator will be a 5" display, 1080 pixels wide, 1920 pixels high and have a screen density in the `xxhdpi` bucket that we discussed earlier.
+
+#### Startup Orientation
+
+This really matters more to tablets.  The native orientation for some tablets is landscape and for others portrait.  The reason this matters is that a lot of routines _assume_ 90° rotation is landscape - but that is not always the case.
+
+Leave it at `Portrait`.
+
+#### Device Frame
+
+This option doesn't matter much, but will make your experience with the emulator better. Leave it enabled.
+
+#### Advanced Settings
+
+Click the `Show Advanced Settings`.
+
+We are not going to change the Camera or Network settings here, but feel free to look at them.
+
+#### Emulated Performance
+
+This is a tricky one. The default setting is to `Quick Boot`, which, in theory, makes the emulator boot up faster.
+
+Unfortunately, it often prevents the emulator from booting at all.  For the duration of this class, set it to `Cold Boot`.  We would rather it start up correctly than take a few seconds less.
+
+#### Memory and Storage
+
+It is very possible you will change these options when working on your own application.  You may create custom emulators with low memory or really large storage to test different scenarios.
+
+For now, leave them at the defaults.
+
+#### Keyboard
+
+When it works, the keyboard input can make your life much easier.  It allows you to use your computer keyboard to enter text on the emulator rather than using the mouse with the virtual keyboard.  Sometimes it doesn't work -- but leave it enabled and hope for the best.
+
+Once you are satisfied with everything, click `Finish`.
+
+### Starting the new Emulator
+
+You should now see your new `Pixel 2 API 28 Google Play` AVD listed.
+
+[![Starting the new Emulator](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd7.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd7.png)
+
+By default, if the emulator is not running, the build can start the emulator when it deploys your application.  Once you are done testing, it can then shut your emulator down again.
+
+Rather than waste a lot of time doing that, it's much convenient to start the emulator once and leave it running.  If your machine has low memory, that may not be an option - but we will try it now so that you know how to do it.
+
+On the line containing your new emulator, click the play button on the far right next to the edit pencil.
 
 ## Deploy
 
