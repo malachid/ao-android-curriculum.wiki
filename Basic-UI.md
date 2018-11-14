@@ -160,9 +160,51 @@ At the very top of the page is the menu and toolbar.  There are many options and
 
 If you expand the files in your project window on the top left, you will see three main categories of files.
 
+When you open each file, you will notice that the breadcrumb above the editor shows the file path; while the project window has them arranged by functionality.  For example, the `AndroidManifest.xml` is shown under `app/manifests` in the project window, but shows `ReadingList/app/src/main/AndroidManifest.xml` in the breadcrumb.
+
+Let's take a look at each one.
+
 ### Source Files
 
 [![Source Files](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen1.png)
+
+#### AndroidManifest.xml
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.aboutobjects.curriculum.readinglist">
+
+    <application
+            android:allowBackup="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:supportsRtl="true"
+            android:theme="@style/AppTheme">
+        <activity android:name=".BookListActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
+```
+
+The `manifest`/`package` is the unique identifier for your application.  It will show up in Google Play and in the Settings app for the end user.  It is also the key you would use to uninstall it from the command line.
+
+Inside the `manifest` we have a single `application` tag.  It specifies some global defaults for our application and acts as the container for everything else.  
+
+Inside the `application`, we have our `activity` tag for the `BookListActivity` we created.  Note that the name starts with a period.  That indicates that you want it to inherit the package name above.  Alternatively, you could specify the fully qualified package name.
+
+Inside the `activity` we have our `intent-filter`.  This tells the system how to launch our activity.  In this case, we are specifying that this particular activity is our MAIN LAUNCHER... ie: when someone runs our application, we expect this activity to be the one that starts.
+
+Pay special attention to everything that starts with an at-symbol `@`.  Those indicate references to other files that we will discuss in a moment.
+
+More information on this file can be found on the [Android Developer site](https://developer.android.com/guide/topics/manifest/manifest-intro).
 
 ### Resource Files
 
