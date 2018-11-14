@@ -805,9 +805,28 @@ On the line containing your new emulator, click the play button on the far right
 
 [![Running Emulator](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd8.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd8.png)
 
+With your emulator now running, you can close the AVD manager and continue to use the emulator and IDE at the same time.
+
 ## Deploy
 
-_**TBD**_
+So what's the first thing we want to do with our new emulator?  How about deploy our auto-generated project?
+
+Back in the IDE, look at the toolbar.  
+
+[![Deploy to Emulator](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy1.png)
+
+Next to the selector that says `app` you will see a green play button.  Click it.
+
+### Select Deployment Target
+
+You will be prompted to select which device you would like to deploy your application to.
+
+If the emulator is still running, it will show up as a `Connected Device`.
+
+If you have a connected Android device (with proper udev and/or drivers), it will also show up as a `Connected Device`.
+
+If neither of those are the case, your emulator will show up under `Available Virtual Devices`.  In this case, it will start the emulator in order to deploy to it.
+
 
 # Tweak the UI
 
