@@ -208,7 +208,26 @@ More information on this file can be found on the [Android Developer site](https
 
 #### BookListActivity.kt
 
-TODO
+If you had not selected the `Kotlin` checkmark during the `Create Android Project` wizard, this would have instead been `BookListActivity.java`.  There would have been more lines of code, but the functionality would have been the same.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import android.support.v7.app.AppCompatActivity
+import android.os.Bundle
+
+class BookListActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_book_list)
+    }
+}
+```
+
+In the auto-generated Hello World, this class does not have much to it.  It is using the name we specified in the wizard, extending the AppCompat version of the Activity (as we specified in the wizard) and displaying the auto-generated UI layout that we also specified in the wizard.
+
+It is worth pointing out that while the XML file above used the `@`-style convention to reference other files (like `@string/app_name`), the Java or Kotlin code uses the `R.` programmatic convention to reference them (like `R.layout.activity_book_list`).  We will see more of this as we move on.
 
 #### ExampleInstrumentedTest.kt
 
