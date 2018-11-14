@@ -695,6 +695,48 @@ We will start by launching the `AVD Manager` in the toolbar under `Tools`.
 
 [![Tools AVD](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd1.png)
 
+### Android Virtual Device Manager
+
+On the `Android Virtual Device Manager` dialog, you will see a list of any virtual devices you have already configured.
+
+[![Android Virtual Device Manager](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd2.png)
+
+On the bottom left, click on `Create Virtual Device...`
+
+### Select Hardware
+
+[![Virtual Device Configuration](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd3.png)
+
+#### Category
+
+This specifies the type of device you are going to create.  They currently do not show Android Auto or Android Things on that list.  Select `Phone`.
+
+#### Device
+
+The center of the screen shows a list of device specifications.  You can search the list, add new ones, etc.
+
+For now, let's select the 420dpi `Pixel 2` that shows it has Play Store support, and click `Next`.
+
+### System Image
+
+On the next screen, you are asked to select a system image.
+
+[![System Image](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd4.png)
+
+Google shows you the recommended system images - and they may be different on your platform than they are on mine.  
+
+> One thing I have noticed is that even though x86_64 (64-bit) may be supported and shown under the x86 tab, it doesn't necessarily show under the Recommended tab.  This is unfortunate since the x86_64 images will perform better on platforms that support it.
+
+If your system is not an x86 platform, the x86 images do not add any performance benefit to you.
+
+Select a `Pie`/`API Level 28`/`Android 9.0 (Google Play)` option available to you.  If you wish to select the `x86 Images` tab to find one that is `x86_64` you may do so - just make sure the rest of the options match.
+
+> Note that there is a difference between `(Google Play)` and `(Google APIs)`
+
+When you have chosen the one you want, click the `Download` link.  This step takes awhile.
+
+[![Download System Image](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd5.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd5.png)
+
 
 ## Deploy
 
