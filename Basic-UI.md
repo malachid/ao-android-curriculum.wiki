@@ -210,6 +210,8 @@ More information on this file can be found on the [Android Developer site](https
 
 If you had not selected the `Kotlin` checkmark during the `Create Android Project` wizard, this would have instead been `BookListActivity.java`.  There would have been more lines of code, but the functionality would have been the same.
 
+Even though the auto-generated files are Kotlin, note that they are included under `app/src/main/java`.  If you are inheriting an older codebase, you might see `app/src/main/kotlin` - but that is no longer the preferred convention.
+
 ```kotlin
 package com.aboutobjects.curriculum.readinglist
 
@@ -231,7 +233,7 @@ It is worth pointing out that while the XML file above used the `@`-style conven
 
 #### ExampleInstrumentedTest.kt
 
-We will discuss Unit Testing in another chapter.
+We will discuss Instrumentation Testing in [another chapter](Unit-Testing).  For now, just note that the are included in the `app/src/androidTest` subdirectory.
 
 ```kotlin
 package com.aboutobjects.curriculum.readinglist
@@ -262,7 +264,27 @@ class ExampleInstrumentedTest {
 
 #### ExampleUnitTest.kt
 
-TODO
+Similarly, we will discuss Unit Testing in that [same chapter](Unit-Testing).  For now, just note that the are included in the `app/src/test` subdirectory.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import org.junit.Test
+
+import org.junit.Assert.*
+
+/**
+ * Example local unit test, which will execute on the development machine (host).
+ *
+ * See [testing documentation](http://d.android.com/tools/testing).
+ */
+class ExampleUnitTest {
+    @Test
+    fun addition_isCorrect() {
+        assertEquals(4, 2 + 2)
+    }
+}
+```
 
 ### Resource Files
 
