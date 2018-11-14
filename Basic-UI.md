@@ -206,13 +206,85 @@ Pay special attention to everything that starts with an at-symbol `@`.  Those in
 
 More information on this file can be found on the [Android Developer site](https://developer.android.com/guide/topics/manifest/manifest-intro).
 
+#### BookListActivity.kt
+
+TODO
+
+#### ExampleInstrumentedTest.kt
+
+TODO
+
+#### ExampleUnitTest.kt
+
+TODO
+
 ### Resource Files
 
 [![Resource Files](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen2.png)
 
+#### ic_launcher_background.xml
+
+TODO
+
+#### ic_launcher_background.xml (v24)
+
+TODO
+
+#### activity_book_list.xml
+
+TODO
+
+#### ic_launcher.png (hdpi, mdpi, xhdpi, xxhdpi, xxxhdpi, anydpi-v26)
+
+TODO
+
+#### ic_launcher_round.png  (hdpi, mdpi, xhdpi, xxhdpi, xxxhdpi, anydpi-v26)
+
+TODO
+
+#### colors.xml
+
+TODO
+
+#### strings.xml
+
+TODO
+
+#### styles.xml
+
+TODO
+
 ### Build Files
 
 [![Build Files](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen3.png)
+
+#### build.gradle (Project: ReadingList)
+
+TODO
+
+#### build.gradle (Module: app)
+
+TODO
+
+#### gradle.properties
+
+TODO
+
+#### gradle-wrapper.properties
+
+TODO
+
+#### proguard-rules.pro
+
+TODO
+
+#### settings.gradle
+
+TODO
+
+#### local.properties
+
+TODO
 
 
 # Emulator
