@@ -548,7 +548,11 @@ The next two plugins, `kotlin-android` and `kotlin-android-extensions` enable th
 
 After that we have two closures, `android` and `dependencies`.
 
-In the `android` closure, we specify the `compileSdkVersion`.  This is the version of the Android SDK we are using to compile and _MUST_ be installed in the SDK Manager.
+In the `android` closure, we specify the `compileSdkVersion`.  This is the version of the Android SDK we are using to compile and _MUST_ be [installed in the SDK Manager](Introduction#update-the-sdk-manager).
+
+Inside the `defaultConfig` closure, we specify our `applicationId` which matches our packageName in the AndroidManifest.
+
+The `minSdkVersion` is the minimum API level that we support.  During the Create Project Wizard, we changed this from 16 to 22.
 
 #### gradle.properties
 
