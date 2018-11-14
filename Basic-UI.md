@@ -408,15 +408,39 @@ In the same directory, you will find your `strings.xml`.  While it currently onl
 </resources>
 ```
 
-Currently, it only contains the name of your application.  You might remember that we encountered it before when we discussed the AndroidManifest:
+Currently, it only contains the name of your application.  You might remember that we encountered it before when we [discussed the AndroidManifest](#androidmanifestxml):
 
 ```xml
 android:label="@string/app_name"
 ```
 
+In this reference, the manifest specified that the label was the `app_name` entry in this `strings.xml` file.
+
+If you go back and look at the manifest, you will see the icons were referenced in the same way.
+
 #### styles.xml
 
-TODO
+The initial version of our `styles.xml` might seem a little confusing.
+
+```xml
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+</resources>
+```
+
+Why are we setting `colorPrimary` to itself, you may ask?
+
+Actually, the `Theme.AppCompat.Light.DarkActionBar` theme has a `colorPrimary` property.  By default, it doesn't know what color you set in the `colors.xml`. You could have called it anything, maybe `fred`.  Here, you are assigning your chosen color to the property in the theme.
+
+As we continue our lessons, we will re-visit this configuration file to control other parts of the UI styling.  For now, it's enough to know that this is where it is done.
 
 ### Build Files
 
