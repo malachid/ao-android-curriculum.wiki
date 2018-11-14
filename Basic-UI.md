@@ -446,9 +446,59 @@ As we continue our lessons, we will re-visit this configuration file to control 
 
 [![Build Files](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/astudio-gen3.png)
 
+The Android project that was auto-generated is built using Gradle.  It is not the only way to build Android projects, but it is the one we will focus on.
+
 #### build.gradle (Project: ReadingList)
 
-TODO
+You will notice that there are two `build.gradle` files.  One says `Project` and one says `Module`.  You will have one for the top-level all-encompassing project, and one for every module in it.  Currently, we have one module.
+
+The project-level `build.gradle` specifies anything that is common between all modules.  Since we only have one module, the most important thing is that it sets us to to do a build.
+
+```gradle
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    ext.kotlin_version = '1.3.10'
+    repositories {
+        google()
+        jcenter()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.2.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        jcenter()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+```
+
+The first thing you will notice is that the file specifies two repositories, not once but twice.  These repositories are generally Maven repositories that contain third party libraries.  For example, take a look at [jcenter](http://jcenter.bintray.com/) mentioned above.
+
+But, why is it listed twice?
+
+The first one, inside the `buildscript` closure, allows the build tools to resolve their own dependencies.
+
+The second one, inside the `allprojects` closure, allows your modules to resolve their dependencies.
+
+They do not have to have the same list.
+
+The order in each list does, however, matter.  Sometimes a dependency will show up in more than one repository.  The first match will be the one that is used.  The recommended approach is to list your internal repository first, if you have one, so that is can cache and proxy results reducing bandwidth, costs and time.  In addition, you might want faster or more reliable repositories to be higher on the list.
+
+The other thing you might notice about this file is that it specifies the version of the `com.android.tools.build:gradle` and `org.jetbrains.kotlin:kotlin-gradle-plugin` dependencies.  In this case, we have specified that we will use the Android Gradle plugin 3.2.1 and the Kotlin Gradle plugin 1.3.10.
+
+> While you can specify Gradle dependencies as Group, Artifact and Version; they are almost always specified as a single string in the form "Group:Artifact:Version"
 
 #### build.gradle (Module: app)
 
