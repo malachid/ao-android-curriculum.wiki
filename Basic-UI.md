@@ -575,7 +575,7 @@ Of the other `implementation` dependencies, it is important to call out the firs
 ```gradle
 implementation fileTree(dir: 'libs', include: ['*.jar'])
 ```
-This line allows `.jar` files inside the `libs` directory to be treated as dependencies.  
+This line allows `.jar` files inside the `libs` directory to be treated as dependencies.  Note that it does not work for `.aar` and does not handle transitive dependencies.
 
 > This is a _really_ bad idea.  You should _never_ check these files into source control.  They belong in an internal repository instead.  You can get a free open-source version of Nexus [here](https://www.sonatype.com/nexus-repository-oss) written by the company that wrote the O'Reilly book.  You can run it locally or in the cloud - but I would recommend having one for your organization, as discussed in the project-level `build.gradle` section.
 
@@ -583,23 +583,103 @@ This line allows `.jar` files inside the `libs` directory to be treated as depen
 
 #### gradle.properties
 
-TODO
+This file is checked into source control and is used to further configure the build.
+
+```properties
+# Project-wide Gradle settings.
+# IDE (e.g. Android Studio) users:
+# Gradle settings configured through the IDE *will override*
+# any settings specified in this file.
+# For more details on how to configure your build environment visit
+# http://www.gradle.org/docs/current/userguide/build_environment.html
+# Specifies the JVM arguments used for the daemon process.
+# The setting is particularly useful for tweaking memory settings.
+org.gradle.jvmargs=-Xmx1536m
+# When configured, Gradle will run in incubating parallel mode.
+# This option should only be used with decoupled projects. More details, visit
+# http://www.gradle.org/docs/current/userguide/multi_project_builds.html#sec:decoupled_projects
+# org.gradle.parallel=true
+# Kotlin code style for this project: "official" or "obsolete":
+kotlin.code.style=official
+```
+
+By default, it doesn't have much in it.  You might add things to it like specifying where to find some config file or keystore.
 
 #### gradle-wrapper.properties
 
-TODO
+This file tells Gradle what version to install and run.
+
+```properties
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-4.6-all.zip
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+```
+
+Most people just change the `4.6` above to whatever version they want to use and rebuild, but it is possible to configure it [via a closure](https://docs.gradle.org/current/dsl/org.gradle.api.tasks.wrapper.Wrapper.html) inside the project-level `build.gradle`.
 
 #### proguard-rules.pro
 
-TODO
+When you go to release your application, you will need to tell Proguard which files/methods/variables to _NOT_ obfuscate.
+
+```properties
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+```
+
+While outside the scope of this course, Google has [posted a YouTube video](https://www.youtube.com/watch?v=x9T5EYE-QWQ) from Google I/O 2018.
 
 #### settings.gradle
 
-TODO
+This file will seem a little silly at first.
+
+```gradle
+include ':app'
+```
+
+If you have multiple modules that you want to build, you would list them all here on a comma-separated line.
+
+For more extensive use of this file, see the [Gradle documentation](https://docs.gradle.org/current/userguide/build_lifecycle.html#sec:settings_file).
 
 #### local.properties
 
-TODO
+Unlike the gradle.properties, this file should **_NOT_** be checked into source control.  This file is specific to the machine it is running on.  How your machine is setup may not be the same as mine. Not only might we have different applications, directories or memory requirements - we may not even be on the same operating system.  This file allows us to do machine-specific tweaking.
+
+For example, on my machine, it auto-generated this:
+
+```properties
+## This file must *NOT* be checked into Version Control Systems,
+# as it contains information specific to your local configuration.
+#
+# Location of the SDK. This is only used by Gradle.
+# For customization when using a Version Control System, please read the
+# header note.
+#Tue Nov 13 14:29:55 PST 2018
+ndk.dir=/usr/local/android-sdk/ndk-bundle
+sdk.dir=/usr/local/android-sdk
+```
+
+What did yours generate?
 
 
 # Emulator
