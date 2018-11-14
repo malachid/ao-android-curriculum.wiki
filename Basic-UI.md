@@ -681,12 +681,20 @@ sdk.dir=/usr/local/android-sdk
 
 What did yours generate?
 
-
 # Emulator
+
+Android developers will often deploy the application they are developing to their own device.  Sometimes that requires extra device drivers, extra udev rules, OEM software, et cetera.
+
+The other common option is to deploy to an Android Emulator.  While these tend to take more computing resources than attaching your own device, they are often simpler to get working.  We will use an emulator for the rest of this course.
+
+If you later wish to try with your own devices, please see [this page](https://developer.android.com/studio/run/device) to get information on how to do so for your platform.
 
 ## Setup
 
-_**TBD**_
+We will start by launching the `AVD Manager` in the toolbar under `Tools`.
+
+[![Tools AVD](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd1.png)
+
 
 ## Deploy
 
