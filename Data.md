@@ -258,3 +258,15 @@ On the bottom right corner of the editor, click on the tab that says `Device Fil
 
 You are going to navigate to `data/data/com.aboutobjects.curriculum.readinglist/shared_prefs`.
 
+[![Shared Prefs](https://github.com/malachid/ao-android-curriculum/wiki/images/shared-prefs.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/shared-prefs.png)
+
+Right-click on `samplePrefs.xml` and choose `Open`.
+
+It should look something like this:
+```xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="com.aboutobjects.curriculum.readinglist.BookListActivity::timestamp">2018-11-15T13:14:47.515-08:00</string>
+</map>
+```
+
