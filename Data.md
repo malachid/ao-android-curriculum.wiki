@@ -160,10 +160,17 @@ Sync and look at your `BuildConfig`.
 Google recently introduced the Android KTX (Kotlin Extensions) to reduce some of the boilerplate code.  Let's use that for this example.
 
 ## Migrate to AndroidX
-@TODO add screenshots
+
+[![Refactor AndroidX 1](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-1.png)
 First, in the toolbar go to `Refactor | Migrate to AndroidX`.  
-It will give you a warning.
+
+[![Refactor AndroidX 2](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-2.png)
+It will give you a warning.  Select `Migrate`
+
+[![Refactor AndroidX 3](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-3.png)
 It shows you what it will do. Choose `Do Refactor`.
+
+## Add Android KTX
 
 In the `dependencies` closure of your module-level `build.gradle`, add this
 ```gradle
