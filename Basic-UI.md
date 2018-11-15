@@ -1091,7 +1091,96 @@ In the TextView, add a new attribute.  Let's use your newly defined cornsilk for
 
 Redeploy.
 
+[![Tweak Colors](https://github.com/malachid/ao-android-curriculum/wiki/images/tweak-colors.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/tweak-colors.png)
 
 ## Styles
 
-_**TBD**_
+When you start having multiple layouts doing the same thing over and over, you will start realizing that even the styling of those layouts can feel like hardcoding.  That's especially true if you are always setting the same text size, color, styling, font, etc... on every single text view.
+
+To combat that, we follow the same pattern that we just learned about and move settings into styles.
+
+Let's look at your layout file and your `styles.xml`.
+
+Styles are a little different in that they often specify a parent that they are inheriting from. We won't worry about that for now, and will address it as it comes up.
+
+For now, let's move the styling for our TextView.  You will want a unique name that specifies what it is and would make sense across the entire application.  For now, we will call it `LightTitle`.
+
+Inside the `styles.xml` file, inside the main `resources` tag, we will add another `style` tag named `LightTitle`, with no parent.
+
+So far, you should have this:
+```xml
+    <style name="LightTitle">
+        
+    </style>
+```
+
+> It is somewhat arbitrary what should be in the layout and what should be in the style.  Each team might have their own policies.  To keep it simple, we will assume _styling_ goes in styles and _laying out_ goes in the layout.
+
+Looking at our current TextView, we have
+```xml
+    <TextView
+        android:id="@+id/hello_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/hello"
+        android:textStyle="bold"
+        android:textSize="24sp"
+        android:textColor="@color/cornsilk"
+        app:layout_constraintBottom_toTopOf="@+id/earth_image"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+```
+
+* The `id` must stay at the layout. 
+* The `text` is specific to this instance, so should stay. 
+* The `layout_constraint*` are specific to how it is positioned on the screen, so that should stay.
+* The `textStyle` is a generic style for our LightTitle, so should be moved.
+* The `textSize` is should also move.
+* If our style was just `Title`, we could justify keeping the `textColor` in the layout.  Since we are calling it `LightStyle`, then the intention is to include the color as well. We will move it.
+* What about the `layout_width` and `layout_height`.  This one is an interesting one. On one hand you could argue that LightTitle should (or should not) take up the entire width of the screen, as a matter of styling.  On the other hand, it has the word layout right in the attribute.  This is one that developers often disagree about.  We often tend to put it into the styles because we copy/paste it everywhere; but it is specific to the type of layout the holds it.  We'll leave them for now.
+
+Ok, so let's move `textStyle`, `textSize` and `textColor`.
+
+In your new style, add the following attributes to match what we already have in the layout:
+```xml
+    <style name="LightTitle">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/cornsilk</item>
+    </style>
+```
+The name of each item matches the parameter name in the layout.  The values are the same, but without the wrapping quotes.
+
+In your layout, add `style="@style/LightTitle"` to your TextView then remove the `textStyle`, `textSize` and `textColor` attributes.
+
+Save and redeploy.
+
+Ok, everything should still be working.  Anytime you want to make a title with those three parameters, you can just specify the style instead.
+
+#### Style Parents
+
+Let's talk about the style parents.  
+
+Remember how we said that the `textColor` was the only reason our style was a `LightTitle`?
+
+Add a new style above it called `MyTitle` (creative, right?).  
+
+Move the `textSize` and `textStyle` from `LightTitle` to `MyTitle`.
+
+Now, add `parent="MyTitle"` to `LightTitle`.
+
+End result should look something like
+```xml
+    <style name="MyTitle">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <style name="LightTitle" parent="MyTitle">
+        <item name="android:textColor">@color/cornsilk</item>
+    </style>
+```
+
+You now have two styles. One generic title style, and one specifically light colored.  The `LightTitle` inherits the attributes from `MyTitle`.  In this way you can organize your styles so that a simple change has application-wide impact.
+
