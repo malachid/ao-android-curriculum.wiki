@@ -163,6 +163,8 @@ Google recently introduced the Android KTX (Kotlin Extensions) to reduce some of
 
 ## Migrate to AndroidX
 
+Google also recently started changing the package structure of their APIs.  In order to use KTX, we need to first migrate our application to the new API structure, AndroidX.  You can read more about the change [here](https://developer.android.com/jetpack/androidx/).
+
 [![Refactor AndroidX 1](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-1.png)
 First, in the toolbar go to `Refactor | Migrate to AndroidX`.  
 
@@ -185,4 +187,74 @@ Sync and re-deploy your project.
 At this point, your application should look exactly the same -- but we have added some new functionality for us to use.
 
 ## Editing with KTX
+
+SharedPreferences are often used to keep track of session or local data.  It might be used to keep track of the timestamp the user last posted a picture or a webservice token for API access.
+
+Our application doesn't really have any functionality yet, so for now let's do something simple.
+
+Open your `BookListActivity`.  I'll include some code here, then we can walk through it.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
+import java.text.SimpleDateFormat
+import java.util.*
+
+class BookListActivity : AppCompatActivity() {
+
+    companion object {
+        // from https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
+        const val timestampPattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+        val KEY_TIMESTAMP = "${BookListActivity::class.java.name}::timestamp"
+    }
+
+    private val timestampFormat: SimpleDateFormat by lazy {
+        // Don't set Locale.getDefault() in companion because user may change it at runtime
+        SimpleDateFormat(timestampPattern, Locale.getDefault())
+    }
+
+    private fun timestamp(): String {
+        return timestampFormat.format(Calendar.getInstance().time)
+    }
+
+    private val prefs: SharedPreferences by lazy {
+        getSharedPreferences("samplePrefs", Context.MODE_PRIVATE)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_book_list)
+        prefs.edit {
+            putString(KEY_TIMESTAMP, timestamp())
+        }
+    }
+}
+```
+
+First we have our Kotlin `companion object`.  If you are unfamiliar with Kotlin, think of this as a block of static variables and functions in Java. 
+
+First, we are defining a `timestampPattern` which comes directly from the Javadocs for SimpleDateFormat.  
+
+Next, we specify a unique key to be stored in our SharedPreferences.  Often strings in Kotlin have variables embedded in them, as in this case. `${BookListActivity::class.java.name}` portion translates to the equivalent of `BookListActivity.class.getName()` in Java.
+
+We then specify a `timestampFormat` value that is created the first time it is called (ie: `by lazy`).  If you put this in the `companion object`, the IDE will complain that `Locale.getDefault()` should not be called statically.
+
+We have a function called `timestamp` that just uses the above format to convert the current time to a String and return it.
+
+When we specify the `prefs` value, we are giving it the name of a file to use, and telling it what mode to use.  In this case, we are telling the system that it is a private file called `samplePrefs.xml`.
+
+With all the boilerplate out of the way, we now use the Android KTX inside `onCreate` to just store (with the `putString`) when the user last launched this activity.
+
+Save and run your application.
+
+So far, nothing has changed on the UI.  We can still take a look at the file that was created.
+
+On the bottom right corner of the editor, click on the tab that says `Device File Explorer`.
+
+You are going to navigate to `data/data/com.aboutobjects.curriculum.readinglist/shared_prefs`.
 
