@@ -8,7 +8,9 @@ Learn how to load, save and convert data.
   * [String](#String)
   * [rootProject.ext](#rootProject.ext)
 * [SharedPreferences](#SharedPreferences)
-  * [commit vs apply](#commit-vs-apply)
+  * [Migrate to AndroidX](#Migrate-to-AndroidX)
+  * [Add Android KTX](#Add-Android-KTX)
+  * [Editing with KTX](#Editing-with-KTX)
 * [Gson](#Gson)
   * [Creating a Model](#Creating-a-Model)
   * [Serializing](#Serializing)
@@ -179,3 +181,8 @@ implementation 'androidx.core:core-ktx:1.0.1'
 You can find the latest version of the various KTX modules on the [Android Developer site](https://developer.android.com/kotlin/ktx#ktx).
 
 Sync and re-deploy your project.
+
+At this point, your application should look exactly the same -- but we have added some new functionality for us to use.
+
+## Editing with KTX
+
