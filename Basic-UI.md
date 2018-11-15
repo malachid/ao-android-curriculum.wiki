@@ -849,7 +849,94 @@ Next, we will tweak a few of the files we looked at earlier to understand how th
 
 ## Layouts
 
-_**TBD**_
+We're going to start with the Layout.  Open your `app/res/layout/activity_book_list.xml` in the editor.
+
+As mentioned above, it currently looks like
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".BookListActivity">
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hello World!"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+</android.support.constraint.ConstraintLayout>
+```
+
+Let's make a couple small changes to it.
+
+### Modify the ConstraintLayout
+
+The ConstraintLayout represents the background container of this page of our application.  Right now, that is a stark white background.  Let's soften it a little.
+
+In between the `android:layout_height` and `tools:context` parameters, let's add a new background color.
+
+```xml
+<android.support.constraint.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#fff8dc"
+        tools:context=".BookListActivity">
+```
+The hex value `fff8dc` represents the HTML color `cornsilk`.
+
+Once you have made that change, redeploy your application and check the results.
+
+### Modify the TextView
+
+The background isn't as bright now, but the text is a bit harder to see.
+
+#### textStyle
+
+Inside the `TextView` tag, after the `android:text="Hello World!"` line, hit enter to create a new line. Type in `android:` and notice that you are prompted with the avaialble properties.  Choose the `textStyle` one and notice that you are now prompted with the possible values.  Choose `bold`.
+
+It should now look like
+
+```xml
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hello World!"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+```
+Deploy your application and see the results.
+
+#### textSize
+
+It's a little better, but can we make the text larger?
+
+In the same way that you did textStyle, add a textSize.
+
+Note that this time it only prompted you with an `@android` value.  Here we will have to improvise.  Use `24sp` as the value.
+
+> You might [recall from earlier](#density) that we discussed different screen densities?  
+>
+> When we are specifying sizes in Android, we never use pixel values; which can seem counter-intuitive.  Instead, Android uses something call `dp` or Device-Independent Pixels to represent a similar UI size, regardless of the phone screen size.  Similarly, Android also uses `sp`, or Scalable Pixels for text specifically so that the text size also changes if the user modifies their accessibility settings.
+>
+> Long story short, use `dp` for layouts and `sp` for text.
+>
+> For more information on screen densities, see the [Android Developer site](https://developer.android.com/training/multiscreen/screendensities).
+
+Deploy your application and see the results.
 
 ## Strings
 
