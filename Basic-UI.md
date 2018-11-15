@@ -397,7 +397,7 @@ While this file is located in `src/main/res/values` it is possible to have diffe
 
 These colors are represented by ARGB hex values. The `colorPrimary` is used for the bar at the top of your application as well as some other UI.  The `colorPrimaryDark` is used for the status bar, above your application bar as well as some contextual UI. The `colorAccent` is used for controls like text fields and checkboxes.
 
-If you are unfamiliar with ARGB hex values, you can head over to [W3C](https://www.w3schools.com/colors/colors_picker.asp) to help you pick colors.
+If you are unfamiliar with ARGB hex values, you can head over to [W3C](https://www.w3schools.com/colors/colors_names.asp) to help you pick colors.
 
 #### strings.xml
 
@@ -1062,6 +1062,34 @@ We are going to replace the background color in the ConstraintLayout with an `@c
 
 Before continuing, see if you can figure it out.  Remember that the hex value we used was for the color `cornsilk`.
 
+As a reminder, you can always use the [W3C](https://www.w3schools.com/colors/colors_names.asp) to match up hex color values with common names.
+
+Were you able to figure it out?
+
+Inside the `colors.xml` file, we add a new `color` tag with our hex value and name.
+```xml
+<color name="cornsilk">#fff8dc</color>
+```
+
+Inside our layout, we replace our hardcoded value `android:background="#fff8dc"` with the new color reference `android:background="@color/cornsilk"`.
+
+This same pattern is used through most of Androids' resources.
+
+Deploy the application and verify that everything still looks the same.
+
+### Built-in colors
+
+Of course, we want to make sure there was a change...
+
+Android has some built-in colors you can reference.  You can reference them with `@android:color/` instead of just `@color/`.  Let's try that now.  Change the ConstraintLayout background to `@android:color/black`.
+
+Redeploy.
+
+The background changed, but now you can't see your text.
+
+In the TextView, add a new attribute.  Let's use your newly defined cornsilk for the text. `android:textColor="@color/cornsilk"`.
+
+Redeploy.
 
 
 ## Styles
