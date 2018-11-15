@@ -157,3 +157,18 @@ Sync and look at your `BuildConfig`.
 
 # SharedPreferences
 
+Google recently introduced the Android KTX (Kotlin Extensions) to reduce some of the boilerplate code.  Let's use that for this example.
+
+## Migrate to AndroidX
+@TODO add screenshots
+First, in the toolbar go to `Refactor | Migrate to AndroidX`.  
+It will give you a warning.
+It shows you what it will do. Choose `Do Refactor`.
+
+In the `dependencies` closure of your module-level `build.gradle`, add this
+```gradle
+implementation 'androidx.core:core-ktx:1.0.1'
+```
+You can find the latest version of the various KTX modules on the [Android Developer site](https://developer.android.com/kotlin/ktx#ktx).
+
+Sync and re-deploy your project.
