@@ -428,3 +428,5 @@ Click on `Clear Storage`.
 Relaunch your application.
 
 [![Clear Data 4](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata4.png)
+
+# Gson
