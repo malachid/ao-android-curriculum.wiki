@@ -398,3 +398,10 @@ We then convert that new time value to the new display format, pass that as a pa
 > Note: We are using findViewById here as a stepping stone. In later chapters we will be using a more efficient approach.
 
 Save and deploy the application.
+
+[![Last Login](https://github.com/malachid/ao-android-curriculum/wiki/images/sharedprefs-lastlogin.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/sharedprefs-lastlogin.png)
+
+Wait a moment, then deploy again.  Did the timestamp change?
+
+> If not, the IDE may have been updating the information on the screen live. Click the stop icon, then the play icon.  Did it change that time?
+
