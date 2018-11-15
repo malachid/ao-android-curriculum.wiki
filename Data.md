@@ -7,7 +7,6 @@ Learn how to load, save and convert data.
   * [boolean](#boolean)
   * [String](#String)
   * [rootProject.ext](#rootProject.ext)
-  * [project.hasProperty](#project.hasProperty)
 * [SharedPreferences](#SharedPreferences)
   * [commit vs apply](#commit-vs-apply)
 * [Gson](#Gson)
@@ -156,4 +155,5 @@ Sync and look at your `BuildConfig`.
 >
 > The single-quotation marks prevent the variable from being processed, thus treating the `${` as a string literal instead of as instructions.
 
+# SharedPreferences
 
