@@ -16,7 +16,7 @@ Learn how to load, save and convert data.
   * [Creating a Model](#Creating-a-Model)
   * [Serializing](#Serializing)
   * [Deserializing](#Deserializing)
-* Room? 
+* [Room](#Room)
 
 Data is a necessary part of any application.  We will show you a few ways you can store and retrieve data on Android.
 
@@ -430,3 +430,23 @@ Relaunch your application.
 [![Clear Data 4](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata4.png)
 
 # Gson
+
+
+_**TODO**_
+
+## Creating a Model
+
+_**TODO**_
+
+## Serializing
+
+_**TODO**_
+
+## Deserializing
+
+_**TODO**_
+
+# Room
+
+_**TODO**_
+
