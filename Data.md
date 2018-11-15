@@ -411,15 +411,15 @@ So it is updating the last login, but how can you make sure that it works proper
 
 In your emulator, open the application drawer and long press on the ReadingList icon.
 
-@TODO
+[![Clear Data 1](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata1.png)
 
 Click on `App info`.
 
-@TODO
+[![Clear Data 2](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2.png)
 
 Click on `Storage`.
 
-@TODO
+[![Clear Data 3](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata3.png)
 
 Click on `Clear Storage`.
 
@@ -427,4 +427,4 @@ Click on `Clear Storage`.
 
 Relaunch your application.
 
-@TODO
+[![Clear Data 4](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata4.png)
