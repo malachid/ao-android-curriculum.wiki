@@ -1016,6 +1016,8 @@ Take a look at the Design tab and you should see that "Hello World" is now above
 
 Deploy your application.
 
+[![Tweak Layout](https://github.com/malachid/ao-android-curriculum/wiki/images/tweak-layout.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/tweak-layout.png)
+
 ## Strings
 
 _**TBD**_
