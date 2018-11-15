@@ -5,8 +5,8 @@ Learn how to load, save and convert data.
 * [buildConfigField and BuildConfig.java](#buildConfigField-and-BuildConfig.java)
   * [int](#int)
   * [boolean](#boolean)
-  * [String escaping](#String-escaping)
-  * [rootProject.ext escaping](#rootProject.ext-escaping)
+  * [String](#String)
+  * [rootProject.ext](#rootProject.ext)
   * [project.hasProperty](#project.hasProperty)
 * [SharedPreferences](#SharedPreferences)
   * [commit vs apply](#commit-vs-apply)
@@ -56,3 +56,104 @@ First, let's look at how to store a number.  Inside the `android`/`defaultConfig
 ```gradle
 buildConfigField "int", "SAMPLE_NUMBER", '123'
 ```
+This is specifying that we want an int named `SAMPLE_NUMBER` with a value of 123.
+
+Once you make this change, the IDE will tell you that a sync is necessary.
+
+[![AS Sync](https://github.com/malachid/ao-android-curriculum/wiki/images/as-sync.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/as-sync.png)
+
+This is because you have changed the rules of the build and it needs to regenerate files.  The reason this wasn't necessary earlier is because you were only modifying resources and not the build script itself.
+
+Click the `Sync Now` button.
+
+> It is possible to automatically sync whenever a change is made.  Unfortunately, this has the side effect on constantly syncing and slowing you down while you are making a lot of changes to those files.
+
+Once the sync has finished, go back to your `BuildConfig.java` and notice the new entries.
+
+```java
+  // Fields from default config.
+  public static final int SAMPLE_NUMBER = 123;
+```
+> You might be wondering why the number has to be wrapped in single-quotes.  Try removing them and syncing.
+
+### boolean
+
+What about true/false instead of a number?
+
+In the same way, add another entry to your `build.gradle`:
+```gradle
+buildConfigField "boolean", "SAMPLE_BOOLEAN", 'true'
+```
+
+Once you sync, the new value will show up in your `BuildConfig`.
+
+> You might be asking why the value `'true'` instead of just `true`. Try it.
+
+### String
+
+That's all well and good, but you would like something a bit more complex right?  Maybe a string?  We've got you covered.
+
+```gradle
+buildConfigField "String", "SAMPLE_STRING", '"This is a string"'
+```
+Sync and verify.
+
+> Now wait a sec, why the double-quotes inside the single-quotes?  Try with just double quotes and look at your BuildConfig results.
+
+### rootProject.ext
+
+Gradle has the ability to specify variables in the project-level `build.gradle`.  How would you then use them inside the module-level `build.gradle` buildConfigField?
+
+In your project-level `build.gradle`, let's add a global variable.
+
+After `buildscript` but before `allprojects` add a new closure at the same level as those two, like so:
+
+```gradle
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    ext.kotlin_version = '1.3.10'
+    repositories {
+        google()
+        jcenter()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.2.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+project.ext {
+    sampleVariable = "This is a sample variable"
+}
+
+allprojects {
+    repositories {
+        google()
+        jcenter()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+```
+
+Now, we want to reference that `sampleVariable`.  Back in your module-level `build.gradle`, add another buildConfigField:
+
+```gradle
+buildConfigField "String", "SAMPLE_VARIABLE", "\"${rootProject.ext.sampleVariable}\""
+```
+
+> You might have noticed that the IDE wanted to sync when you modified the first file.  Since we do not have it set to auto-sync, we were able to edit both files before syncing.
+
+Sync and look at your `BuildConfig`.
+
+> You are most likely wondering why we used double-quotes on the outside instead of single-quotes and then escaped the inside one.  Try using `'"${rootProject.ext.sampleVariable}"'` instead and see what happens.
+>
+> The single-quotation marks prevent the variable from being processed, thus treating the `${` as a string literal instead of as instructions.
+
+
