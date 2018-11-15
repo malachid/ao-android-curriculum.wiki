@@ -11,6 +11,7 @@ Learn how to load, save and convert data.
   * [Migrate to AndroidX](#Migrate-to-AndroidX)
   * [Add Android KTX](#Add-Android-KTX)
   * [Editing with KTX](#Editing-with-KTX)
+  * [Reading from SharedPrefs](#Reading-from-SharedPrefs)
 * [Gson](#Gson)
   * [Creating a Model](#Creating-a-Model)
   * [Serializing](#Serializing)
@@ -258,3 +259,142 @@ On the bottom right corner of the editor, click on the tab that says `Device Fil
 
 You are going to navigate to `data/data/com.aboutobjects.curriculum.readinglist/shared_prefs`.
 
+[![Shared Prefs](https://github.com/malachid/ao-android-curriculum/wiki/images/shared-prefs.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/shared-prefs.png)
+
+Right-click on `samplePrefs.xml` and choose `Open`.
+
+It should look something like this:
+```xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="com.aboutobjects.curriculum.readinglist.BookListActivity::timestamp">2018-11-15T13:14:47.515-08:00</string>
+</map>
+```
+
+## Reading from SharedPrefs
+
+Now that we are storing some data in our SharedPreferences, maybe we can retrieve data as well?
+
+### Update the UI
+
+Let's start by providing ourselves something to update.
+
+#### strings.xml
+
+Open your `strings.xml` and add a new entry:
+```xml
+<string name="last_login">Your last login was: %1$s</string>
+```
+> While you could just use `%s`, the build system will throw warnings if you don't include the format position.
+
+#### styles.xml
+
+Open your `styles.xml` and add a new style for our information.
+
+```xml
+    <style name="LightInfo">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/cornsilk</item>
+    </style>
+```
+
+#### activity_book_list.xml
+
+Open your `activity_book_list.xml` and add another TextView between the title and the image.
+* Give it an id of `login_text`
+* Use the style `LightInfo`
+* Adjust the constraints so that it is between the title and image.
+
+End result should look something like
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        tools:context=".BookListActivity">
+
+    <TextView
+        android:id="@+id/hello_text"
+        style="@style/LightTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/hello"
+        app:layout_constraintBottom_toTopOf="@+id/login_text"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <TextView
+        android:id="@+id/login_text"
+        style="@style/LightInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="@string/last_login"
+        app:layout_constraintBottom_toTopOf="@+id/earth_image"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/hello_text"/>
+
+    <ImageView
+        android:id="@+id/earth_image"
+        android:src="@drawable/earth"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/login_text" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+> You'll notice that it has `tools:text` instead of `android:text`.  We aren't actually setting the text value here, just setting a temporary value to be displayed in the `Design` window.
+
+#### BookListActivity.kt 
+
+Now we need to update the activity to set the text.
+
+Inside our `companion object`, add `const val displayPattern = "yyyy.MM.dd 'at' HH:mm:ss z"`
+
+Add a format value
+```kotlin
+    private val displayFormat: SimpleDateFormat by lazy { 
+        SimpleDateFormat(displayPattern, Locale.getDefault())
+    }
+```
+
+Then, inside the `onCreate`, before we change the preference value, let's update the UI.
+
+```kotlin
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_book_list)
+
+        prefs.getString(KEY_TIMESTAMP, null)?.let {
+            val time = timestampFormat.parse(it)
+            findViewById<TextView>(R.id.login_text).text = resources.getString(R.string.last_login, displayFormat.format(time))
+        }
+
+        prefs.edit {
+            putString(KEY_TIMESTAMP, timestamp())
+        }
+    }
+
+```
+
+Let's walk through that change.
+
+We ask the SharedPreferences to give us the String value associated with `KEY_TIMESTAMP`.  If it has not been saved before (ie: first time the application has been launched), we want it to return `null`.
+
+We then have the `?.let` which means that we only want to run that closure if the value returned is NOT null. So, if it successfully loaded a previously saved timestamp, it will execute that closure.
+
+We take that returned value (`it`) and convert it to a time value using the same formatter that was used to save it -- because we know that is the format it was saved as.
+
+We then convert that new time value to the new display format, pass that as a parameter (remember the `%1$s`) to our String resource and save it to the view associated with our layout id.
+
+> Note: We are using findViewById here as a stepping stone. In later chapters we will be using a more efficient approach.
+
+Save and deploy the application.
