@@ -833,6 +833,16 @@ Select `Pixel 2 API 28 Google Play` and click `OK`.
 
 [![Deployed](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy3.png)
 
+### Stop the Application
+
+Now that we have seen our Hello World, let's go ahead and stop it.
+
+Back in the IDE, click on the red stop button in the toolbar.
+
+[![Stop the App](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-deploy4.png)
+
+You might notice the lightning bolt that wasn't there before.  That allows us to update the running application without stopping it first.  We're not ready for that yet.
+
 # Tweak the UI
 
 Next, we will tweak a few of the files we looked at earlier to understand how they impact your application.
