@@ -405,3 +405,26 @@ Wait a moment, then deploy again.  Did the timestamp change?
 
 > If not, the IDE may have been updating the information on the screen live. Click the stop icon, then the play icon.  Did it change that time?
 
+### Re-validating first time use
+
+So it is updating the last login, but how can you make sure that it works properly the first time?
+
+In your emulator, open the application drawer and long press on the ReadingList icon.
+
+@TODO
+
+Click on `App info`.
+
+@TODO
+
+Click on `Storage`.
+
+@TODO
+
+Click on `Clear Storage`.
+
+> Note: These instructions could be completely different for other phones, but the general idea should always be available somewhere in the Settings application.
+
+Relaunch your application.
+
+@TODO
