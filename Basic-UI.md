@@ -845,7 +845,7 @@ You might notice the lightning bolt that wasn't there before.  That allows us to
 
 # Tweak the UI
 
-Next, we will tweak a few of the files we looked at earlier to understand how they impact your application.
+Next, we will tweak a few of the files we looked at earlier to understand how they impact your application.  
 
 ## Layouts
 
@@ -937,6 +937,84 @@ Note that this time it only prompted you with an `@android` value.  Here we will
 > For more information on screen densities, see the [Android Developer site](https://developer.android.com/training/multiscreen/screendensities).
 
 Deploy your application and see the results.
+
+### Add a UI element
+
+Let's start by grabbing a public domain image and saving it locally.  Download [this image](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/The_Earth_seen_from_Apollo_17_with_transparent_background.png/482px-The_Earth_seen_from_Apollo_17_with_transparent_background.png) and save it into your `app/src/main/res/drawable/` folder as `earth.png`. Remember that Android is case-sensitive.
+
+Below the TextView, but still inside the ConstraintLayout (remember that we can only have one top-level container), start typing `<Ima` and choose `ImageView`.  When prompted for the sizing, choose `wrap_content` for both the width and the height.
+
+Here's what we have so far.
+
+```xml
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+```
+
+Add another attribute to the ImageView. As you type `android:` you will see `src` as an option. Select that and you will see `@drawable/earth` as an option.  That is the image you just saved.  Select it.
+
+If you deploy your application now, what do you see?
+
+#### Adjusting the layout
+
+The Earth shows up, but it takes the whole screen.  Where is your text?
+
+If you look at your TextView, you will see that it is constrained to all edges of the parent.  What about the ImageView?  It has no constraints, so it is overlapping it and taking over the whole screen.  You can see this by clicking on the `Design` tab at the bottom of the screen.
+
+Go back to the `Text` view and let's fix it.
+
+Let's start by copying the 4 constraints from the TextView into the ImageView. Now, let's tell the TextView to be above the ImageView; and tell the ImageView to be below the TextView.  To do this, we need to give them each an identifier.
+
+In the TextView, add an attribute `android:id="@+id/hello_text"`.  In the ImageView, add `android:id="@+id/earth_image"`.
+
+Now we can specify relationships between them.
+
+In the TextView, replace `app:layout_constraintBottom_toBottomOf="parent"` with `app:layout_constraintBottom_toTopOf="@+id/earth_image"`.
+
+In the ImageView, replace `app:layout_constraintTop_toTopOf="parent"` with `app:layout_constraintTop_toBottomOf="@+id/hello_text"`
+
+End result is something like this
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#fff8dc"
+        tools:context=".BookListActivity">
+
+    <TextView
+        android:id="@+id/hello_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!"
+        android:textStyle="bold"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toTopOf="@+id/earth_image"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <ImageView
+        android:id="@+id/earth_image"
+        android:src="@drawable/earth"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/hello_text" />
+
+</android.support.constraint.ConstraintLayout>
+```
+
+Take a look at the Design tab and you should see that "Hello World" is now above the image.  Switch back to the Text tab.
+
+Deploy your application.
 
 ## Strings
 
