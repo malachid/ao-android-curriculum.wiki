@@ -592,11 +592,57 @@ Open your module-level `build.gradle` and add a new dependency.
 ```gradle
 implementation 'com.google.code.gson:gson:2.8.5'
 ```
+Then Sync.
+
+Open your `BookListActivity` and add a new val.
+```kotlin
+    private val gson: Gson by lazy {
+        Gson()
+    }
+```
+
+There are many ways you can customize that instance (pretty printing for example), documented in the [Gson User Guide](https://github.com/google/gson/blob/master/UserGuide.md).
+
+For now, we just want you to get in the habit of re-using the same instance.  Down the road, you will move it out of the activity entirely and into somewhere common.
 
 ## Deserializing
 
 Let's see whether we can use our new models to read the Json that we downloaded earlier.
 
+In your `BookListActivity`, add a new const to the `companion object`
+```kotlin
+const val JSON_FILE = "BooksAndAuthors.json"
+```
+
+Add a new function
+```kotlin
+    private fun loadJson(): ReadingList? {
+        return try{
+            val reader = InputStreamReader(assets.open(JSON_FILE))
+            gson.fromJson(reader, ReadingList::class.java)
+        } catch (e: Exception) {
+            // @TODO introduce logging
+            null
+        }
+    }
+```
+The `assets.open` can throw an IOException and the gson call can throw a couple Gson-specific calls.  We will learn about debugging and logging shortly.  For now, we will treat any error as a failure to load the data by returning `null`.
+
+This function could be collapsed into one line, but was expanded to make it easier to read.  In essence, it is reading the file you downloaded earlier, from the `assets` directory, and passing it into Gson which will try to convert it into a `ReadingList` type of model.
+
+In your `onCreate`, after the `setContentView` let's add another line
+```kotlin
+        loadJson()?.let {
+            findViewById<TextView>(R.id.hello_text).text = "${it.books.size} books loaded"
+        }
+```
+Here, we will replace the "Hello, Earth" text with some _hardcoded_ text *if* the Json file loaded properly.
+
+You will notice that the IDE warns you that we hardcoded the text and suggests using a String resource instead (as we discussed earlier).
+
+While this is temporary code (we are going to replace this UI with the actual book list shortly), see if you can figure out how to do what it asks.  _Hint:_  Look at the rest of your `onCreate` method.
+
+> Note: Normally we would not recommend loading data in the onCreate method as it can be slow.  This will be discussed in more depth later.
 
 ## Serializing
 
