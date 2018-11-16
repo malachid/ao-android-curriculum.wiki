@@ -107,7 +107,44 @@ Remember how we specified that our ReadingList could have an empty book list?  L
     }
 ```
 
-Here, we are creating a new `ReadingList` model without specifying a `books` attribute.  We then verify that the model has 0 books (rather than `null`).
+Here, we are creating a new `ReadingList` model without specifying a `books` attribute.  We then verify that the model has 0 books (rather than `null`) because of the `emptyList()` we put in the model constructor.
+
+Run the tests.
+
+Let's try another one.
+
+```kotlin
+    @Test
+    fun readingList_twoBooks() {
+        val readingList = ReadingList(
+            title = "readingList_noBooks title",
+            books = listOf(
+                Book(),
+                Book(title = "second book title")
+            )
+        )
+        assertEquals(2, readingList.books.size)
+        assertEquals(null, readingList.books[0].title)
+        assertEquals("second book title", readingList.books[1].title)
+    }
+```
+Here, we are adding two books but the first one doesn't even have a title.  Note that the books array is 0-based, not 1-based.
+
+What about testing our model deserialization?
+
+```kotlin
+    @Test
+    fun deserializeAuthor() {
+        val json = "{ \"firstName\" : \"Ernest\", \"lastName\" : \"Hemingway\" }"
+        val author = Gson().fromJson<Author>(json, Author::class.java)
+        assertEquals("Ernest", author.firstName)
+        assertEquals("Hemingway", author.lastName)
+    }
+```
+
+Here, we are loading an `Author` model from the Json string.
+
+> Ideally, you would not mix all of these functions in a single unit test.  Each unit test class should test a subset of functionality.  Usually, we do this by having the test classes mirror the classes we want to test - ie: maybe the above method would be in a `model/AuthorTest` class.
 
 # Instrumentation Tests
 
