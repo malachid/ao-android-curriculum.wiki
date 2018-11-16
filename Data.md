@@ -13,6 +13,7 @@ Learn how to load, save and convert data.
   * [Editing with KTX](#Editing-with-KTX)
   * [Reading from SharedPrefs](#Reading-from-SharedPrefs)
 * [Gson](#Gson)
+  * [Asset Directory](#Asset-Directory)
   * [Creating a Model](#Creating-a-Model)
   * [Serializing](#Serializing)
   * [Deserializing](#Deserializing)
@@ -432,7 +433,12 @@ Relaunch your application.
 
 Gson is a popular method for reading and writing Json data.
 
-As a starting point, let's grab some Json data to work with.
+As a starting point, let's grab some Json data to work with.  
+
+## Asset Directory
+
+In your IDE, 
+Save [this file](https://gist.githubusercontent.com/malachid/94d51d73cc3e4df11f6bcabe8f79a89b/raw/1b777281a2226b43467fa8627263e96ad0ff9ed0/BooksAndAuthors.json) into 
 
 ## Creating a Model
 
