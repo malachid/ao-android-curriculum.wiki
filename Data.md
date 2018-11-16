@@ -19,7 +19,7 @@ Learn how to load, save and convert data.
   * [Setup Gson](#Setup-Gson)
   * [Deserializing](#Deserializing)
   * [Serializing](#Serializing)
-  * [Modifying Data](#Modifying-Data)
+* [Note about Databases](#Note-about-Databases)
 
 Data is a necessary part of any application.  We will show you a few ways you can store and retrieve data on Android.
 
@@ -657,14 +657,44 @@ In the `loadJson()?.let` closure that we just created, let's add a bit more.
 
 ```kotlin
             try{
-                gson.toJson(it, FileWriter(File(filesDir, JSON_FILE)))
+                val writer = FileWriter(File(filesDir, JSON_FILE))
+                gson.toJson(it, writer)
+                writer.flush()
+                writer.close()
             }catch(e: Exception){
                 // @TODO introduce logging
             }
 ```
 Here, we are asking Gson to save our Kotlin data class back out to a new file with the same name, but in the `filesDir`.
 
+### Examine Results
 
-## Modifying Data
+Run your application.
 
+On the bottom right corner of your IDE, open the `Device File Explorer`.  Similar to how we opened the `shared_prefs` earlier, we are going to open `data/data/com.aboutobjects.curriculum.readinglist/files/BooksAndAuthors.json`.
+
+Now, you'll notice that your Json is one really long unwieldy line.  Let's see what we can do about that.
+
+Close the file.
+
+Back in your `BookListActivity`, edit your `gson` val:
+```kotlin
+    private val gson: Gson by lazy {
+        GsonBuilder()
+            .setPrettyPrinting()
+            .create()
+    }
+```
+
+Re-run your application and re-open the on-device file.
+
+Much better, right? 
+
+# Note about Databases
+
+There are many other ways to save and restore data.  A common way, locally, has been sqlite3.  There are also graph database options like Neo4j that work quite well on Android.  
+
+Google recently introduced Room, which is a persistence library and acts in much the same way.  We will discuss that shortly.
+
+It's also quite common for the server to be the source of data.  We'll be talking about that during the chapter on Networking.
 
