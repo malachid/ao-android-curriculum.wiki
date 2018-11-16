@@ -17,7 +17,7 @@ Similarly, at another company, the prior developers jumped on the bandwagon to c
 
 Google took a look at some of these common problems and came up with a [list of recommendations](https://developer.android.com/training/testing/fundamentals).  The most quoted one has to do with the Testing Pyramid.
 
-To paraphrase, they recommend that about 70% of your tests are straight Unit Tests, 20% are Integration Tests and 10% UI Tests.  
+To paraphrase, they recommend that _about 70% of your tests are straight Unit Tests, 20% are Integration Tests and 10% UI Tests_.  
 
 Sometimes there is confusion between Integration and Instrumentation.  Sometimes there is confusion between UI Tests and End-2-End Tests.  We'll try to talk about each level of testing and give examples.
 
