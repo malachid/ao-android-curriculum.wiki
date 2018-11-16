@@ -449,8 +449,11 @@ The next screen will give you the option of specifying that the folder is only f
 
 Click `Finish`.
 
+### Download Sample Data
 
-Save [this file](https://gist.githubusercontent.com/malachid/94d51d73cc3e4df11f6bcabe8f79a89b/raw/1b777281a2226b43467fa8627263e96ad0ff9ed0/BooksAndAuthors.json) into 
+Now that we have a directory to save a file into, let's grab some data.
+
+Save [this file](https://gist.githubusercontent.com/malachid/94d51d73cc3e4df11f6bcabe8f79a89b/raw/1b777281a2226b43467fa8627263e96ad0ff9ed0/BooksAndAuthors.json) into `app/src/main/assets`.
 
 ## Creating a Model
 
