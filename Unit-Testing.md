@@ -95,7 +95,19 @@ Go ahead and change the results back to `2 + 2` and verify that the error goes a
 
 Let's be honest.  We all knew that basic addition was going to work.  Why don't we add something more useful?  How about something to do with our models we created?
 
+Remember how we specified that our ReadingList could have an empty book list?  Let's test that.
 
+```kotlin
+    @Test
+    fun readingList_noBooks() {
+        val readingList = ReadingList(
+            title = "readingList_noBooks title"
+        )
+        assertEquals(0, readingList.books.size)
+    }
+```
+
+Here, we are creating a new `ReadingList` model without specifying a `books` attribute.  We then verify that the model has 0 books (rather than `null`).
 
 # Instrumentation Tests
 
