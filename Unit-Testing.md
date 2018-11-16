@@ -6,6 +6,7 @@ Learn about test-driven development.
 * [Unit Tests](#Unit-Tests)
 * [Instrumentation Tests](#Instrumentation-Tests)
 * [UI Tests](#UI-Tests)
+* [End-2-End Tests](#End-2-End-Tests)
 
 # State of Android Testing
 
@@ -21,8 +22,12 @@ To paraphrase, they recommend that _about 70% of your tests are straight Unit Te
 
 Sometimes there is confusion between Integration and Instrumentation.  Sometimes there is confusion between UI Tests and End-2-End Tests.  We'll try to talk about each level of testing and give examples.
 
+Google's document also equates Unit Tests to Small Tests, Integration to Medium Tests and UI Tests to Large Tests.
+
 # Unit Tests
 
 # Instrumentation Tests
 
 # UI Tests
+
+# End-2-End Tests
