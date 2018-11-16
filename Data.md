@@ -19,6 +19,7 @@ Learn how to load, save and convert data.
   * [Setup Gson](#Setup-Gson)
   * [Deserializing](#Deserializing)
   * [Serializing](#Serializing)
+  * [Modifying Data](#Modifying-Data)
 
 Data is a necessary part of any application.  We will show you a few ways you can store and retrieve data on Android.
 
@@ -650,5 +651,20 @@ While this is temporary code (we are going to replace this UI with the actual bo
 
 ## Serializing
 
-_**TODO**_
+Now that we can load data, how about saving it to Json as well?
+
+In the `loadJson()?.let` closure that we just created, let's add a bit more.
+
+```kotlin
+            try{
+                gson.toJson(it, FileWriter(File(filesDir, JSON_FILE)))
+            }catch(e: Exception){
+                // @TODO introduce logging
+            }
+```
+Here, we are asking Gson to save our Kotlin data class back out to a new file with the same name, but in the `filesDir`.
+
+
+## Modifying Data
+
 
