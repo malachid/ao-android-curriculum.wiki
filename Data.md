@@ -16,6 +16,7 @@ Learn how to load, save and convert data.
   * [Asset Directory](#Asset-Directory)
   * [Download Sample Data](#Download-Sample-Data)
   * [Creating a Model](#Creating-a-Model)
+  * [Setup Gson](#Setup-Gson)
   * [Deserializing](#Deserializing)
   * [Serializing](#Serializing)
 
@@ -584,6 +585,13 @@ data class ReadingList(
 You will notice that the `books` parameter defaults to `emptyList()` instead of `null`.  That allows you to do things like `readingList.books.size` without checking if it is null or not.
 
 We now have a `ReadingList` model that contains a list of `Book` models that each contain an `Author` model.
+
+## Setup Gson
+
+Open your module-level `build.gradle` and add a new dependency.
+```gradle
+implementation 'com.google.code.gson:gson:2.8.5'
+```
 
 ## Deserializing
 
