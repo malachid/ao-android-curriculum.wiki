@@ -507,7 +507,18 @@ While the "author" tag itself belongs to the containing model, we can use it to 
 
 Right-click on our new `model` package and choose `New | Kotlin File/Class`.
 
+[![New Kotlin Class](https://github.com/malachid/ao-android-curriculum/wiki/images/new-kotlin.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/new-kotlin.png)
+
 Name it `Author` and choose a type of `Class`. Click `OK`.
+
+By default, it only gives us
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+class Author {
+}
+```
+
 
 ## Serializing
 
