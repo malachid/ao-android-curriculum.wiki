@@ -12,8 +12,9 @@ Learn how to load, save and convert data.
   * [Add Android KTX](#Add-Android-KTX)
   * [Editing with KTX](#Editing-with-KTX)
   * [Reading from SharedPrefs](#Reading-from-SharedPrefs)
-* [Gson](#Gson)
+* [Kotlin data classes and Gson](#Kotlin-data-classes-and-Gson)
   * [Asset Directory](#Asset-Directory)
+  * [Download Sample Data](#Download-Sample-Data)
   * [Creating a Model](#Creating-a-Model)
   * [Serializing](#Serializing)
   * [Deserializing](#Deserializing)
@@ -429,13 +430,17 @@ Relaunch your application.
 
 [![Clear Data 4](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata4.png)
 
-# Gson
+# Kotlin data classes and Gson
+
+Kotlin data classes are very similar to a standard Java POJO, except that all the getters and setters are auto-generated (usually).
 
 Gson is a popular method for reading and writing Json data.
 
-As a starting point, let's grab some Json data to work with.  
+We will generate our models using Kotlin data classes; then use Gson to serialize them to Json and de-serialize them back into models.
 
 ## Asset Directory
+
+First, let's create a directory to store some sample data.
 
 [![Create an Assets Directory](https://github.com/malachid/ao-android-curriculum/wiki/images/android-assets.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-assets.png)
 
@@ -449,7 +454,7 @@ The next screen will give you the option of specifying that the folder is only f
 
 Click `Finish`.
 
-### Download Sample Data
+## Download Sample Data
 
 Now that we have a directory to save a file into, let's grab some data.
 
@@ -457,7 +462,30 @@ Save [this file](https://gist.githubusercontent.com/malachid/94d51d73cc3e4df11f6
 
 ## Creating a Model
 
-_**TODO**_
+Open the new file in the IDE.  You'll find it inside a new `app/assets` category.  This will provide the basis for our model.
+
+We can see that the Json has a "title" and an array called "books".
+
+Each book in the array has a "title", "author" and "year".
+
+The author further has a "firstName" and a "lastName".
+
+### Creating a new package
+
+Let's start by creating a new package to hold our models and keep everything organized.
+
+Open `app/java/com/aboutobjects/curriculum/readinglist` in the project window.  
+
+> Note that `java` is really a shortcut to `src/main/java` or `src/debug/java` or `src/release/java`. The IDE is simplifying it for us.
+
+> Note also that we are choosing `com` not `com (androidTest)` or `com (test)`
+
+This is the main directory for our application.  In general, any new packages we create should be under it.
+
+Right-click on the `readinglist` package and choose `New | Package`.  Enter the name `model`.
+
+The IDE should now show the model package and the BookListActivity under the `readinglist` package.
+
 
 ## Serializing
 
