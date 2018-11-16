@@ -437,7 +437,17 @@ As a starting point, let's grab some Json data to work with.
 
 ## Asset Directory
 
-In your IDE, 
+[![Switch to Project View](https://github.com/malachid/ao-android-curriculum/wiki/images/android-asset1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-asset1.png)
+
+In your IDE, click the selector that says Android and switch to Project view.  This view shows your project as a file tree.
+
+[![Create an Assets Directory](https://github.com/malachid/ao-android-curriculum/wiki/images/android-asset2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-asset2.png)
+
+Open up `app/src/main` and right-click on `main`. Choose `New | Directory` and name it `assets` (note that it is case sensitive).
+
+Go ahead and switch the `Project` view back to `Android` view.
+
+
 Save [this file](https://gist.githubusercontent.com/malachid/94d51d73cc3e4df11f6bcabe8f79a89b/raw/1b777281a2226b43467fa8627263e96ad0ff9ed0/BooksAndAuthors.json) into 
 
 ## Creating a Model
