@@ -16,7 +16,6 @@ Learn how to load, save and convert data.
   * [Creating a Model](#Creating-a-Model)
   * [Serializing](#Serializing)
   * [Deserializing](#Deserializing)
-* [Room](#Room)
 
 Data is a necessary part of any application.  We will show you a few ways you can store and retrieve data on Android.
 
@@ -431,8 +430,9 @@ Relaunch your application.
 
 # Gson
 
+Gson is a popular method for reading and writing Json data.
 
-_**TODO**_
+As a starting point, let's grab some Json data to work with.
 
 ## Creating a Model
 
@@ -443,10 +443,6 @@ _**TODO**_
 _**TODO**_
 
 ## Deserializing
-
-_**TODO**_
-
-# Room
 
 _**TODO**_
 
