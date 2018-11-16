@@ -437,15 +437,17 @@ As a starting point, let's grab some Json data to work with.
 
 ## Asset Directory
 
-[![Switch to Project View](https://github.com/malachid/ao-android-curriculum/wiki/images/android-asset1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-asset1.png)
+[![Create an Assets Directory](https://github.com/malachid/ao-android-curriculum/wiki/images/android-assets.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-assets.png)
 
-In your IDE, click the selector that says Android and switch to Project view.  This view shows your project as a file tree.
+Right-click on the `app` folder and select `New | Folder | Assets Folder`.
 
-[![Create an Assets Directory](https://github.com/malachid/ao-android-curriculum/wiki/images/android-asset2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-asset2.png)
+### Configure Component
 
-Open up `app/src/main` and right-click on `main`. Choose `New | Directory` and name it `assets` (note that it is case sensitive).
+[![Configure Component](https://github.com/malachid/ao-android-curriculum/wiki/images/android-assets2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-assets2.png)
 
-Go ahead and switch the `Project` view back to `Android` view.
+The next screen will give you the option of specifying that the folder is only for a particular variant/flavor (in this case your `debug` or `release` build).  We are going to leave `main` selected, which means it applies to all variants/flavors.
+
+Click `Finish`.
 
 
 Save [this file](https://gist.githubusercontent.com/malachid/94d51d73cc3e4df11f6bcabe8f79a89b/raw/1b777281a2226b43467fa8627263e96ad0ff9ed0/BooksAndAuthors.json) into 
