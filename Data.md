@@ -638,6 +638,10 @@ In your `onCreate`, after the `setContentView` let's add another line
 ```
 Here, we will replace the "Hello, Earth" text with some _hardcoded_ text *if* the Json file loaded properly.
 
+Deploy your app.
+
+[![Gson loaded](https://github.com/malachid/ao-android-curriculum/wiki/images/gson-loaded.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/gson-loaded.png)
+
 You will notice that the IDE warns you that we hardcoded the text and suggests using a String resource instead (as we discussed earlier).
 
 While this is temporary code (we are going to replace this UI with the actual book list shortly), see if you can figure out how to do what it asks.  _Hint:_  Look at the rest of your `onCreate` method.
