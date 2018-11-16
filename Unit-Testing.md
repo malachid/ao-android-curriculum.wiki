@@ -67,6 +67,30 @@ If you have ever used JUnit before, that's all this is.
 
 To run the individual test from the IDE, right-click on it and choose `Run ExampleUnitTest`.
 
+[![Run ExampleUnitTest](https://github.com/malachid/ao-android-curriculum/wiki/images/run-unittest.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/run-unittest.png)
+
+At the bottom of the screen, a window will pop up showing you the results of each `@Test`-annotated method in your test class.
+
+[![ExampleUnitTest Success](https://github.com/malachid/ao-android-curriculum/wiki/images/run-unittest2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/run-unittest2.png)
+
+> If you right-click on the `readinglist` package, you can choose to run all tests in that package at once.
+
+What happens if you change the test so that it fails?  Maybe change it to `2 + 3` but leave the expected result as `4`?
+
+[![ExampleUnitTest Failure](https://github.com/malachid/ao-android-curriculum/wiki/images/run-unittest3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/run-unittest3.png)
+
+There are a few interesting things now.
+* The icon next to ExampleUnitTest tells you that at least one test in that class failed
+* The icon next to addition_isCorrect tells you that particular test failed
+* The right side of the screen tells you that 1 test failed out of 1 total
+* It tells you that running all the tests took 5ms (might be different for you)
+* It tells you that the Expected result was 4, but the Actual result was 5
+* And it tells you exactly where the error occurred. In fact, the `ExampleUnitTest.kt:15` is a clickable link.
+
+Go ahead and change the results back to `2 + 2` and verify that the error goes away when you re-run the test.
+
+> Did you also notice that the `app` pulldown in the toolbar next to the play button now shows your test instead of the app?  If you wanted to go back to deploying your application, you would need to switch that pulldown from `ExampleUnitTest` back to `app`.
+
 # Instrumentation Tests
 
 # UI Tests
