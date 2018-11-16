@@ -484,8 +484,30 @@ This is the main directory for our application.  In general, any new packages we
 
 Right-click on the `readinglist` package and choose `New | Package`.  Enter the name `model`.
 
+[![New Model Directory](https://github.com/malachid/ao-android-curriculum/wiki/images/new-model-dir.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/new-model-dir.png)
+
 The IDE should now show the model package and the BookListActivity under the `readinglist` package.
 
+### Creating Kotlin Data Classes
+
+Most of us will naturally start at the top of the Json and work our way down.  If you do that, you will create the "title" variable, then realize you can't create the new variable until you create the "book" model.  While creating that model, you'll realize that you can finish it until you create the "author" model.
+
+It is in your best interest to fully understand the model you are trying to represent before you start coding it.  This is especially true when different sub-models tend to have the same parameters and could be represented by the same type of object (like say, a "thumbnail").  Based on that, and our analysis above - let's work our way inside out and start with models that have no nested dependencies.
+
+#### The Author model
+
+From the Json
+```json
+      "author" : {
+        "firstName" : "Ernest",
+        "lastName" : "Hemingway"
+      },
+```
+While the "author" tag itself belongs to the containing model, we can use it to name our model. We'll name our model `Author`, and it will have two fields, `firstName` and `lastName`.
+
+Right-click on our new `model` package and choose `New | Kotlin File/Class`.
+
+Name it `Author` and choose a type of `Class`. Click `OK`.
 
 ## Serializing
 
