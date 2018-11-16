@@ -91,6 +91,12 @@ Go ahead and change the results back to `2 + 2` and verify that the error goes a
 
 > Did you also notice that the `app` pulldown in the toolbar next to the play button now shows your test instead of the app?  If you wanted to go back to deploying your application, you would need to switch that pulldown from `ExampleUnitTest` back to `app`.
 
+## More useful test?
+
+Let's be honest.  We all knew that basic addition was going to work.  Why don't we add something more useful?  How about something to do with our models we created?
+
+
+
 # Instrumentation Tests
 
 # UI Tests
