@@ -16,8 +16,8 @@ Learn how to load, save and convert data.
   * [Asset Directory](#Asset-Directory)
   * [Download Sample Data](#Download-Sample-Data)
   * [Creating a Model](#Creating-a-Model)
-  * [Serializing](#Serializing)
   * [Deserializing](#Deserializing)
+  * [Serializing](#Serializing)
 
 Data is a necessary part of any application.  We will show you a few ways you can store and retrieve data on Android.
 
@@ -519,12 +519,78 @@ class Author {
 }
 ```
 
+What we are going to do is change it from `class` to `data class` and then replace `{...}` with `(list of parameters)`, like so:
 
-## Serializing
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
 
-_**TODO**_
+data class Author(
+    val firstName: String? = null,
+    val lastName: String? = null
+)
+```
+What we have done here is specified that the firstName and lastName parameters should be supplied to the constructor; and said that they _can_ be null (generally safer bet if you ever talk to a server).
+
+That's it.  The Author model is done.
+
+If you wanted to do some more complicated logic, like say picking a display name based on the values of first and last names; we could do that, but let's hold off.
+
+#### The Book model
+
+Now that the Author model is complete, we have everything we need to complete the Book model.
+
+```json
+    {
+      "title" : "For Whom the Bell Tolls",
+      "author" : {
+        "firstName" : "Ernest",
+        "lastName" : "Hemingway"
+      },
+      "year" : "1951"
+    },
+```
+
+Like last time, we will add a new `Book` model, make it a `data class` and specify the parameters.
+
+Unlike last time, the `author` parameter will be of type `Author?` instead of `String?`, so that it uses our newly created model.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+data class Book(
+    val title: String? = null,
+    val author: Author? = null,
+    val year: String? = null
+)
+```
+
+Pretty straight forward, right?
+
+Let's do one more.
+
+#### The ReadingList model
+
+The ReadingList model is a _little_ different than the others.  It has a title and an array of books.  We can specify that we want it to be an array by using a List of a specific type.  It will look like this.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+data class ReadingList(
+    val title: String? = null,
+    val books: List<Book> = emptyList()
+)
+```
+
+You will notice that the `books` parameter defaults to `emptyList()` instead of `null`.  That allows you to do things like `readingList.books.size` without checking if it is null or not.
+
+We now have a `ReadingList` model that contains a list of `Book` models that each contain an `Author` model.
 
 ## Deserializing
+
+Let's see whether we can use our new models to read the Json that we downloaded earlier.
+
+
+## Serializing
 
 _**TODO**_
 
