@@ -671,6 +671,8 @@ Here, we are asking Gson to save our Kotlin data class back out to a new file wi
 
 Run your application.
 
+[![Gson Output](https://github.com/malachid/ao-android-curriculum/wiki/images/gson-out.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/gson-out.png)
+
 On the bottom right corner of your IDE, open the `Device File Explorer`.  Similar to how we opened the `shared_prefs` earlier, we are going to open `data/data/com.aboutobjects.curriculum.readinglist/files/BooksAndAuthors.json`.
 
 Now, you'll notice that your Json is one really long unwieldy line.  Let's see what we can do about that.
