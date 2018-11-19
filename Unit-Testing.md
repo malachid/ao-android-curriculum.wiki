@@ -253,6 +253,35 @@ If you have not already done so, optimize your imports with Ctrl+Alt+O (or Ctrl+
 
 Run that test.
 
+## Custom Application Class
+
+Why would you need a custom application class?
+
+It's often used to provide initialization that you only want to happen once during the lifetime of your application.  If you have multiple activities, maybe you want something to be run once rather than every time the main screen is reloaded.
+
+Let's put together a custom Application so that we can see how it changes the test above.
+
+Open your `app/manifests/AndroidManifest.xml` (which actually points to `app/src/main/AndroidManifest.xml`). We are going to add an attribute to the `application` tag.
+```xml
+    <application
+            android:name=".ReadingListApp"
+```
+Remember to include the period at the beginning unless you want to specify the fully-qualified package name.
+
+The `ReadingListApp` will be in red.  Click on `ReadingListApp` and then Alt+Enter (or Option+Enter on Mac) to do a Quick Fix.  Select `Create class ReadingListApp`.  It will autogenerate a starting Application class for you... but in Java.  Open it.
+
+```java
+package com.aboutobjects.curriculum.readinglist;
+
+import android.app.Application;
+
+public class ReadingListApp extends Application {
+}
+```
+
+In your menu bar, choose `Code | Convert Java File to Kotlin File`
+
+
 ## More useful instrumentation test?
 
 TODO
