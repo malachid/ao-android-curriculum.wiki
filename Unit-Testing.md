@@ -181,16 +181,34 @@ Above, we are using stock JUnit assertions.  There are other libraries that coul
 
 In your module-level `build.gradle`
 ```gradle
-androidTestImplementation 'org.hamcrest:hamcrest-library:1.3'
+testImplementation 'org.hamcrest:hamcrest-library:1.3'
 ```
+If we use Hamcrest, then in our `ReadingListTest` we would replace
+```kotlin
+assertEquals("second book title", readingList.books[1].title)
+```
+with
+```kotlin
+assertThat(readingList.books[1].title, `is`(equalTo("second book title")))
+```
+It's slightly longer, but perhaps more intuitive.
+
 
 ### Truth
 
 In your module-level `build.gradle`
 ```gradle
-  androidTestImplementation 'androidx.test.ext:junit:1.0.0'
-  androidTestImplementation 'androidx.test.ext:truth:1.0.0'
-  androidTestImplementation 'com.google.truth:truth:0.42'
+  testImplementation 'androidx.test.ext:junit:1.0.0'
+  testImplementation 'androidx.test.ext:truth:1.0.0'
+  testImplementation 'com.google.truth:truth:0.42'
+```
+If we use Truth, then in our `ReadingListTest` we would replace
+```kotlin
+assertEquals("second book title", readingList.books[1].title)
+```
+with
+```kotlin
+assertThat(readingList.books[1].title).isEqualTo("second book title")
 ```
 
 # Integration and Instrumentation Tests
