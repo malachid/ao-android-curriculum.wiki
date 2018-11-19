@@ -95,15 +95,26 @@ Go ahead and change the results back to `2 + 2` and verify that the error goes a
 
 Let's be honest.  We all knew that basic addition was going to work.  Why don't we add something more useful?  How about something to do with our models we created?
 
+Right-click on the `readinglist` package containing `ExampleUnitTest` and choose `New | Package`. Choose `model` to match our main source tree.  This has the added advantage of giving us access to package-private members, if the need arises.
+
+Inside the new `model` package, choose `New | Kotlin File/Class`.  Name it `ReadingListTest` and give it a type of `Class`.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+class ReadingListTest {
+}
+```
+
 Remember how we specified that our ReadingList could have an empty book list?  Let's test that.
 
 ```kotlin
     @Test
-    fun readingList_noBooks() {
+    fun no_books() {
         val readingList = ReadingList(
-            title = "readingList_noBooks title"
+            title = "no_books_title"
         )
-        assertEquals(0, readingList.books.size)
+        Assert.assertEquals(0, readingList.books.size)
     }
 ```
 
@@ -115,36 +126,50 @@ Let's try another one.
 
 ```kotlin
     @Test
-    fun readingList_twoBooks() {
+    fun two_books() {
         val readingList = ReadingList(
-            title = "readingList_noBooks title",
+            title = "two books title",
             books = listOf(
                 Book(),
                 Book(title = "second book title")
             )
         )
-        assertEquals(2, readingList.books.size)
-        assertEquals(null, readingList.books[0].title)
-        assertEquals("second book title", readingList.books[1].title)
+        Assert.assertEquals(2, readingList.books.size)
+        Assert.assertEquals(null, readingList.books[0].title)
+        Assert.assertEquals("second book title", readingList.books[1].title)
     }
 ```
 Here, we are adding two books but the first one doesn't even have a title.  Note that the books array is 0-based, not 1-based.
 
+Run the tests.
+
 What about testing our model deserialization?
 
+In this case, we are not testing the ReadingList model, but the Author model. Let's make a new AuthorTest class for this.
+
 ```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+import com.google.gson.Gson
+import org.junit.Assert
+import org.junit.Test
+
+class AuthorTest {
     @Test
-    fun deserializeAuthor() {
+    fun deserialize() {
         val json = "{ \"firstName\" : \"Ernest\", \"lastName\" : \"Hemingway\" }"
         val author = Gson().fromJson<Author>(json, Author::class.java)
-        assertEquals("Ernest", author.firstName)
-        assertEquals("Hemingway", author.lastName)
+        Assert.assertEquals("Ernest", author.firstName)
+        Assert.assertEquals("Hemingway", author.lastName)
     }
+}
 ```
 
 Here, we are loading an `Author` model from the Json string.
 
-> Ideally, you would not mix all of these functions in a single unit test.  Each unit test class should test a subset of functionality.  Usually, we do this by having the test classes mirror the classes we want to test - ie: maybe the above method would be in a `model/AuthorTest` class.
+Run the tests.
+
+Remember - you can run individual tests, or entire packages (recursively).
 
 # Instrumentation Tests
 
