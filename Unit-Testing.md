@@ -573,6 +573,7 @@ How do we fix it?
 
 You might be tempted to change what the application does -- but remember, it behaves as we wanted it to.  We need to change the test expectations.
 
+Since what we want to validate is that it is NOT displayed the first time; but it IS displayed the second time - we have two things to validate.
 
 # End-2-End Tests
 
