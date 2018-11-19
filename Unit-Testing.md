@@ -312,8 +312,11 @@ class ReadingListApp : Application() {
 
 Tell `BookListActivity` about the new Application class
 ```kotlin
-private val app: ReadingListApp = application as ReadingListApp
+private val app: ReadingListApp by lazy { application as ReadingListApp }
 ```
+
+We do `by lazy` because otherwise, application can be null when accessed too early.
+
 Then change both references to `gson` to `app.gson`.
 
 Why would we do this?
@@ -334,9 +337,39 @@ Run your test and make sure everything still works.
 
 So what would be a useful instrumentation test?  Something that relies on knowledge of the Android system - but does not rely on the UI?
 
+Remember when we wrote `"${it.books.size} books loaded"`?  If we had been doing proper TDD (Test-Driven Development), we would have noticed earlier that the message looks odd when there is only 1 book loaded.  Maybe we need to not only move that string to the resources, but choose which string based on how many books were loaded?
 
+In this case, we are going to retrofit our application to be testable, and test it.
 
-TODO
+Let's start by defining our resources.
+
+Open your `strings.xml` and create 3 new strings.
+```xml
+    <string name="loaded_none">No books found.</string>
+    <string name="loaded_one">One book loaded.</string>
+    <string name="loaded_some">%1$d books loaded.</string>
+```
+In `BookListActivity`, add a function
+```kotlin
+    fun loadedText(size: Int): String {
+        return when(size) {
+            0 -> getString(R.string.loaded_none)
+            1 -> getString(R.string.loaded_one)
+            else -> getString(R.string.loaded_some, size)
+        }
+    }
+```
+
+Inside our onCreate, replace
+```kotlin
+            findViewById<TextView>(R.id.hello_text).text = "${it.books.size} books loaded"
+```
+with
+```kotlin
+            findViewById<TextView>(R.id.hello_text).text = loadedText(it.books.size)
+```
+
+Run the application (not the test) and make sure the application still functions.
 
 # UI Tests
 
