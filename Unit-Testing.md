@@ -171,6 +171,8 @@ Run the tests.
 
 Remember - you can run individual tests, or entire packages (recursively).
 
+You can find out more about JUnit tests [here](https://junit.org/junit5/).
+
 # Integration and Instrumentation Tests
 
 First, let's talk conceptually about the difference between integration tests and instrumentation tests.  This can be a confusing area because many devs talk about them interchangeably.
@@ -628,7 +630,23 @@ Now, back in the `BookListActivityUITests` add a new `@Before` function to run b
 
 Run the test a few times, and you will see that it now functions correctly.  Each time it runs, it clears the shared preferences, validates that the field is empty, restarts the activity and then verifies that it is no longer empty.
 
+> As you can probably tell, you are no longer in the realm of just validating one tiny piece of business logic. There are lots of moving parts and if any one of them goes wrong, it looks like everything fell apart.  Besides performance issues, this is a big reason why you should have less of these tests than of the others.  These tests are less reliable than the others, more likely to break, and going to cost you more time to maintain.
+
+There are, of course, other things you can do with Espresso.  If we had buttons you could do something like
+```kotlin
+        onView(withId(R.id.our_button))
+            .perform(click())
+```
+One thing to keep in mind when you start doing these kinds of tests is the amount of time it takes to perform those tests will affect whether the next steps succeed or fail.  Often, developers will turn off animation on a device so that transitions happen more quickly.  It's also common to extend the functionality to wait for certain views to be on the screen before they move to the next step - which can lead to a deadlock.
+
+You can find more on Espresso testing [here](https://developer.android.com/training/testing/espresso/).
+
 # End-2-End Tests
 
-# Assertions
-discuss https://google.github.io/truth/ and http://hamcrest.org/JavaHamcrest/tutorial
+No discussion on testing would be complete without at least discussing the topic of End-2-End testing.  This would be where the tests start the application, run through all the functionality and validate that no new regressions have occurred.
+
+While this is a good goal, the reality is that these kinds of tests rarely stay up-to-date and when they do it is at a large financial and temporal cost.  As we saw with the UI tests, even just validating that a field is on the screen (or not) can take an enormous amount of effort, saying nothing about validating what the text actually said in all possible scenarios.
+
+If you absolutely have to write automated End-2-End tests, you can do it with Espresso as we did in the last step. You can also tests your tests with [Firebase Test Lab](https://firebase.google.com/docs/test-lab/).
+
+The recommendation, if possible, would be to leave End-2-End tests to a QA team.  They tend to have entire matrices of running different combinations of tests with different inputs and looking for regressions.  You would be better off finding things before it got that far.
