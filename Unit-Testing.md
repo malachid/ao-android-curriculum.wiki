@@ -281,6 +281,54 @@ public class ReadingListApp extends Application {
 
 In your menu bar, choose `Code | Convert Java File to Kotlin File`
 
+[![Convert to Kotlin](https://github.com/malachid/ao-android-curriculum/wiki/images/convert-to-kotlin.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/convert-to-kotlin.png)
+
+You now have a starting Application class, in Kotlin
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import android.app.Application
+
+class ReadingListApp : Application()
+```
+Let's give it something to do.  How about we move that Gson initialization from `BookListActivity` to `ReadingListApp`?
+
+Update `ReadingListApp`
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import android.app.Application
+import com.google.gson.Gson
+import com.google.gson.GsonBuilder
+
+class ReadingListApp : Application() {
+    val gson: Gson by lazy {
+        GsonBuilder()
+            .setPrettyPrinting()
+            .create()
+    }
+}
+```
+
+Tell `BookListActivity` about the new Application class
+```kotlin
+private val app: ReadingListApp = application as ReadingListApp
+```
+Then change both references to `gson` to `app.gson`.
+
+Why would we do this?
+
+Imagine that we have dozens of activities, services and adapters.  We can change the implementation of Gson in one place, and have it affect all of them.
+
+Although more in-depth than we will cover here, that is the basic idea behind dependency injection frameworks, like Dagger.
+
+Let's continue.
+
+Open `ExampleInstrumentedTest` and change `Application` to `ReadingListApp`.
+
+Now, you could do `appContext.gson`, for example.
+
+Run your test and make sure everything still works.
 
 ## More useful instrumentation test?
 
