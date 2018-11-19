@@ -332,6 +332,10 @@ Run your test and make sure everything still works.
 
 ## More useful instrumentation test?
 
+So what would be a useful instrumentation test?  Something that relies on knowledge of the Android system - but does not rely on the UI?
+
+
+
 TODO
 
 # UI Tests
