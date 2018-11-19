@@ -575,6 +575,59 @@ You might be tempted to change what the application does -- but remember, it beh
 
 Since what we want to validate is that it is NOT displayed the first time; but it IS displayed the second time - we have two things to validate.
 
+Well, we could test it, restart it, then test it again - right?
+
+```kotlin
+    @Test
+    fun lastLogin_isDisplayed() {
+        val scenario = ActivityScenario.launch(BookListActivity::class.java)
+
+        // Make sure the login_text is NOT displayed
+        onView(withId(R.id.login_text))
+            .check(matches(not(isDisplayed())))
+
+        // Relaunch our activity a second time
+        scenario.recreate()
+
+        // Make sure the login_text is displayed
+        onView(withId(R.id.login_text))
+            .check(matches(isDisplayed()))
+    }
+```
+
+Run it. What happens?
+
+```
+text=Your last login was: 2018.11.19 at 14:05:01 PST
+```
+
+On the first pass, the text was set.  Why?
+
+It's because our SharedPreferences still have the value from the last run.
+
+In our `BookListActivity`, add a new entry to our `companion object`:
+```kotlin
+const val PREF_FILE = "samplePrefs"
+```
+and use the new value in the function
+```kotlin
+    private val prefs: SharedPreferences by lazy {
+        getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
+    }
+```
+
+Now, back in the `BookListActivityUITests` add a new `@Before` function to run before each test.
+```kotlin
+    @Before
+    fun clearSharedPreferences() {
+        val context = ApplicationProvider.getApplicationContext<ReadingListApp>()
+        context.getSharedPreferences(BookListActivity.PREF_FILE, Context.MODE_PRIVATE)
+            .edit { clear() }
+    }
+```
+
+Run the test a few times, and you will see that it now functions correctly.  Each time it runs, it clears the shared preferences, validates that the field is empty, restarts the activity and then verifies that it is no longer empty.
+
 # End-2-End Tests
 
 # Assertions
