@@ -492,10 +492,86 @@ Here, we are specifying that we want to launch our BookListActivity, grab the vi
 
 Run `BookListActivityUITests`.  Did it succeed?
 
-If so, clear your application cache and try again.
+If so, clear your application data and try again.
+
+## Debugging
 
 So what's the problem?
 
+Let's take a look at the error message.
+
+```
+androidx.test.espresso.base.DefaultFailureHandler$AssertionFailedWithCauseError: 'is displayed on the screen to the user' doesn't match the selected view.
+Expected: is displayed on the screen to the user
+Got: "AppCompatTextView{id=2131165283, res-name=login_text, visibility=VISIBLE, width=0, height=43, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=androidx.constraintlayout.widget.ConstraintLayout$LayoutParams@8b58bdc, tag=null, root-is-layout-requested=false, has-input-connection=false, x=540.0, y=183.0, text=, input-type=0, ime-target=false, has-links=false}"
+
+at dalvik.system.VMStack.getThreadStackTrace(Native Method)
+at java.lang.Thread.getStackTrace(Thread.java:1538)
+at androidx.test.espresso.base.DefaultFailureHandler.getUserFriendlyError(DefaultFailureHandler.java:88)
+at androidx.test.espresso.base.DefaultFailureHandler.handle(DefaultFailureHandler.java:51)
+at androidx.test.espresso.ViewInteraction.waitForAndHandleInteractionResults(ViewInteraction.java:314)
+at androidx.test.espresso.ViewInteraction.check(ViewInteraction.java:297)
+at com.aboutobjects.curriculum.readinglist.BookListActivityUITests.lastLogin_isDisplayed(BookListActivityUITests.kt:20)
+at java.lang.reflect.Method.invoke(Native Method)
+at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)
+at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)
+at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
+at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:104)
+at org.junit.runners.Suite.runChild(Suite.java:128)
+at org.junit.runners.Suite.runChild(Suite.java:27)
+at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:56)
+at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:388)
+at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+Caused by: junit.framework.AssertionFailedError: 'is displayed on the screen to the user' doesn't match the selected view.
+Expected: is displayed on the screen to the user
+Got: "AppCompatTextView{id=2131165283, res-name=login_text, visibility=VISIBLE, width=0, height=43, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=androidx.constraintlayout.widget.ConstraintLayout$LayoutParams@8b58bdc, tag=null, root-is-layout-requested=false, has-input-connection=false, x=540.0, y=183.0, text=, input-type=0, ime-target=false, has-links=false}"
+
+at androidx.test.espresso.matcher.ViewMatchers.assertThat(ViewMatchers.java:539)
+at androidx.test.espresso.assertion.ViewAssertions$MatchesViewAssertion.check(ViewAssertions.java:103)
+at androidx.test.espresso.ViewInteraction$SingleExecutionViewAssertion.check(ViewInteraction.java:415)
+at androidx.test.espresso.ViewInteraction$2.call(ViewInteraction.java:279)
+at androidx.test.espresso.ViewInteraction$2.call(ViewInteraction.java:265)
+at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+at android.os.Handler.handleCallback(Handler.java:873)
+at android.os.Handler.dispatchMessage(Handler.java:99)
+at android.os.Looper.loop(Looper.java:193)
+at android.app.ActivityThread.main(ActivityThread.java:6669)
+at java.lang.reflect.Method.invoke(Native Method)
+at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:858)
+```
+
+That's a pretty long and somewhat unfriendly error.
+Let's focus on this part
+```
+Got: "AppCompatTextView{id=2131165283, res-name=login_text, visibility=VISIBLE, width=0, height=43, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=androidx.constraintlayout.widget.ConstraintLayout$LayoutParams@8b58bdc, tag=null, root-is-layout-requested=false, has-input-connection=false, x=540.0, y=183.0, text=, input-type=0, ime-target=false, has-links=false}"
+```
+
+That shows us that it did in fact find the `AppCompatTextView` with the res-name of `login_text`... but if you look near the end you will see `text=`.
+
+Remember how our application only shows the last login information on the second time you launch it?  That's what we are running into here.  When we clear the data, that field is empty, thus it is considered as not-displayed.
+
+How do we fix it?
+
+You might be tempted to change what the application does -- but remember, it behaves as we wanted it to.  We need to change the test expectations.
 
 
 # End-2-End Tests
