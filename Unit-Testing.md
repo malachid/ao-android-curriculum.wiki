@@ -383,7 +383,7 @@ In the same package as `ExampleInstrumentedTest` add a `BookListActivityTest`.
 
 Annotate the class with `@RunWith(AndroidJUnit4::class)` the same way the example was done.
 
-Save yourself some headache and add an `import org.junit.Assert.*` in the import section at the top of the page.
+Save yourself some headache and add an `import org.junit.Assert.*` in the import section at the top of the page.  You shouldn't have to do this, but for some reason the IDE sometimes can't find it.
 
 Let's add a couple tests now
 ```kotlin
@@ -441,10 +441,62 @@ Run the tests.
 
 > A word of caution.  Validating that the text matches today is not always a good plan.  As product owners ask for text to be changed, it is really easy to quickly change the `strings.xml`, which is how it is designed.  For that to then break the tests is a bit unmanageable - especially because you are not testing any business logic.  In this particular case, we are trying to validate that we chose the correct one.  You could further change it to say that the you are validating that they are matching the `context.getString` values; but then you are just reimplementing the code you are trying to test rather than testing that it did the correct thing. If one is wrong they would both be wrong.
 
+As you might be able to tell, these tests are slower than the straight unit tests.  That is in large part why it is recommended to have more unit tests than integration/instrumentation tests.
 
 # UI Tests
 
-TODO see https://developer.android.com/guide/components/activities/testing
+UI Tests take it a step further.  They will be even slower as they require that the UI is shown and parts of the UI are evaluated.  As such, there should be even less of them.
+
+They would be useful for verifying that the UI behaves like we expect.
+
+Let's create an example.
+
+First, as suggested on the [Espresso page](https://developer.android.com/training/testing/espresso/setup), add these to your module-level `build.gradle`
+```gradle
+    androidTestImplementation 'androidx.test:runner:1.1.0'
+    androidTestImplementation 'androidx.test:rules:1.1.0'
+```
+We didn't add the third one because we already have it.
+
+In the same package as `BookListActivityTest`, let's create `BookListActivityUITests`.
+
+Similar to when we imported Assert, we shouldn't have to manually add the Espresso import, but...
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Test
+import org.junit.runner.RunWith
+import androidx.test.espresso.Espresso.*
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withId
+
+@RunWith(AndroidJUnit4::class)
+class BookListActivityUITests {
+    @Test
+    fun lastLogin_isDisplayed() {
+        val scenario = ActivityScenario.launch(BookListActivity::class.java)
+
+        // Make sure the login_text is displayed
+        onView(withId(R.id.login_text))
+            .check(matches(isDisplayed()))
+    }
+}
+```
+You'll see that we used the same `@RunWith` as before.  The overall test function looks the same; but the contents of the test function are quite different.
+
+Here, we are specifying that we want to launch our BookListActivity, grab the view that uses `android:id="@+id/login_text"` and verify that it is displayed.
+
+Run `BookListActivityUITests`.  Did it succeed?
+
+If so, clear your application cache and try again.
+
+So what's the problem?
+
+
 
 # End-2-End Tests
 
