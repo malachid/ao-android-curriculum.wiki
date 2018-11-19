@@ -349,16 +349,22 @@ Open your `strings.xml` and create 3 new strings.
     <string name="loaded_one">One book loaded.</string>
     <string name="loaded_some">%1$d books loaded.</string>
 ```
-In `BookListActivity`, add a function
+In the `BookListActivity` FILE, but _AFTER_ the last closing `}` add a function
 ```kotlin
-    fun loadedText(size: Int): String {
-        return when(size) {
-            0 -> getString(R.string.loaded_none)
-            1 -> getString(R.string.loaded_one)
-            else -> getString(R.string.loaded_some, size)
-        }
+fun Context.getBooksLoadedMessage(numberOfBooks: Int): String {
+    return when(numberOfBooks) {
+        0 -> getString(R.string.loaded_none)
+        1 -> getString(R.string.loaded_one)
+        else -> getString(R.string.loaded_some, numberOfBooks)
     }
+}
 ```
+This is what Kotlin calls an Extension function.  Technically this is the same thing as the Java class:
+```java
+public static String getBooksLoadedMessage(Context context, int numberOfBooks)
+```
+The IDE just does a really nice job of making it look cleaner.
+
 
 Inside our onCreate, replace
 ```kotlin
@@ -366,11 +372,81 @@ Inside our onCreate, replace
 ```
 with
 ```kotlin
-            findViewById<TextView>(R.id.hello_text).text = loadedText(it.books.size)
+            findViewById<TextView>(R.id.hello_text).text = getBooksLoadedMessage(it.books.size)
 ```
 
 Run the application (not the test) and make sure the application still functions.
 
+Now, to test it.  Although we are using that function to display something on the UI - we are going to test the function without the UI.
+
+In the same package as `ExampleInstrumentedTest` add a `BookListActivityTest`.
+
+Annotate the class with `@RunWith(AndroidJUnit4::class)` the same way the example was done.
+
+Save yourself some headache and add an `import org.junit.Assert.*` in the import section at the top of the page.
+
+Let's add a couple tests now
+```kotlin
+    @Test
+    fun loadedText_noBooks() {
+        val appContext = ApplicationProvider.getApplicationContext<ReadingListApp>()
+        assertTrue(appContext.getBooksLoadedMessage(0).contains("No books found"))
+    }
+
+    @Test
+    fun loadedText_oneBook() {
+        val appContext = ApplicationProvider.getApplicationContext<ReadingListApp>()
+        assertTrue(appContext.getBooksLoadedMessage(1).contains("One book loaded"))
+    }
+
+    @Test
+    fun loadedText_twoBooks() {
+        val appContext = ApplicationProvider.getApplicationContext<ReadingListApp>()
+        assertTrue(appContext.getBooksLoadedMessage(2).contains("2 books loaded"))
+    }
+```
+Run the tests.
+
+You are probably noticing a lot of redundancy?  Let's see if we can make it a little cleaner.
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.Assert.*
+
+@RunWith(AndroidJUnit4::class)
+class BookListActivityTest {
+    val context = ApplicationProvider.getApplicationContext<ReadingListApp>()
+
+    @Test
+    fun loadedText_noBooks() {
+        assertTrue(context.getBooksLoadedMessage(0).contains("No books"))
+    }
+
+    @Test
+    fun loadedText_oneBook() {
+        assertTrue(context.getBooksLoadedMessage(1).contains("One book"))
+    }
+
+    @Test
+    fun loadedText_twoBooks() {
+        assertTrue(context.getBooksLoadedMessage(2).contains("2 books"))
+    }
+}
+```
+Run the tests.
+
+> A word of caution.  Validating that the text matches today is not always a good plan.  As product owners ask for text to be changed, it is really easy to quickly change the `strings.xml`, which is how it is designed.  For that to then break the tests is a bit unmanageable - especially because you are not testing any business logic.  In this particular case, we are trying to validate that we chose the correct one.  You could further change it to say that the you are validating that they are matching the `context.getString` values; but then you are just reimplementing the code you are trying to test rather than testing that it did the correct thing. If one is wrong they would both be wrong.
+
+
 # UI Tests
 
+TODO see https://developer.android.com/guide/components/activities/testing
+
 # End-2-End Tests
+
+# Assertions
+discuss https://google.github.io/truth/ and http://hamcrest.org/JavaHamcrest/tutorial
