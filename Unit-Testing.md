@@ -4,7 +4,7 @@ Learn about test-driven development.
 ### Table of Contents
 * [State of Android Testing](#State-of-Android-Testing)
 * [Unit Tests](#Unit-Tests)
-* [Instrumentation Tests](#Instrumentation-Tests)
+* [Integration and Instrumentation Tests](#Integration-and-Instrumentation-Tests)
 * [UI Tests](#UI-Tests)
 * [End-2-End Tests](#End-2-End-Tests)
 
@@ -171,7 +171,88 @@ Run the tests.
 
 Remember - you can run individual tests, or entire packages (recursively).
 
-# Instrumentation Tests
+# Integration and Instrumentation Tests
+
+First, let's talk conceptually about the difference between integration tests and instrumentation tests.  This can be a confusing area because many devs talk about them interchangeably.
+
+In general, this category of tests run unit-like tests, but on a device.  That device might be a physical device (your phone), emulator (like you have been using).  It's also possible that we use a fake Android system (Robolectric) or that we mock out calls (Mockito).
+
+In reality, these are often mixed.
+
+For our purposes, this category will be tests that
+* require the Android system to function (otherwise, just use a Unit Test)
+* do not require the UI (otherwise they belong in the next section).
+
+## ExampleInstrumentedTest
+
+Let's take a look at what was auto-generated.
+
+Open the `app/java/com (androidTest)/aboutobjects/curriculum/readinglist/ExampleInstrumentedTest`.  You'll notice that the breadcrumb points to `app/src/androidTest/java` not `app/src/main/java`.
+
+You'll also notice upon opening the file that some of the auto-generated code is already marked as deprecated (strikethrough).  Well, that's not ideal.
+
+Before we go changing anything, run that test.  This time, unlike during the Unit Tests, it will ask you which device to run the test on.  We'll run it on our emulator.
+
+## Fixing the Deprecation
+
+Now let's see what we can do about that deprecation.
+
+If you hover your mouse over `AndroidJunit4` in `@RunWith(AndroidJUnit4::class)` you will see that it says `'AndroidJunit4' is deprecated. Deprecated in Java.`.
+
+If we look at the [JavaDocs](https://developer.android.com/reference/androidx/test/runner/AndroidJUnit4) we see that it says `use androidx.test.ext.junit.runners.AndroidJUnit4 instead.`
+
+Remember our earlier discussion about the state of Android Testing and the other discussion about Expect Change?  If you go to the current documentation for [the Junit Runner](https://developer.android.com/training/testing/junit-runner), it still tells you to use `androidTestImplementation 'androidx.test:runner:1.1.0'`.  However, if you go further down the page and click on the [Release Notes](https://developer.android.com/training/testing/release-notes) you will see that it says `Deprecate androidx.test.runner.AndroidJUnit4 and replace with androidx.test.ext.junit.runners.AndroidJUnit4`.
+
+Lesson here - documentation is not always up to date.
+
+So how do we fix it?  This is the type of case where [StackOverflow](https://stackoverflow.com/questions/52776716/androidjunit4-class-is-deprecated-how-to-use-androidx-test-ext-junit-runners-an) can be your friend.  If you have not started using it yet, be sure to bookmark the site.
+
+According to that S.O. answer, we will replace `androidTestImplementation 'androidx.test:runner:1.1.0'` with `androidTestImplementation "androidx.test.ext:junit:1.0.0"`.
+
+Once you have done that, and Sync'd your project, go back to `ExampleInstrumentedTest`.  Remove the `AndroidJunit4` import, and when prompted select the `ext` one.
+
+Now, what about the `InstrumentationRegistry`?  Let's take a shortcut this time.  Ctrl+Click (or Command+Click on a Mac) on the struck-through word `InstrumentationRegistry`.  You will notice in the Javadocs provided there that it says:
+
+```java
+ * @deprecated use {@link androidx.test.core.app.ApplicationProvider} or {@link
+ *     androidx.test.platform.app.InstrumentationRegistry} instead
+```
+Ok, so that is helpful - but which one to use?
+
+This time, go back to `ExampleInstrumentedTest` and Ctrl+Click on the `getTargetContext` function itself.  
+
+Now it is more explicit.
+
+```java
+   * @deprecated use {@link androidx.test.core.app.ApplicationProvider#getApplicationContext()}
+   *     instead.
+```
+
+Go back to your module-level `build.gradle` and add two more dependencies (which I found [here](https://developer.android.com/training/testing/unit-testing/local-unit-tests#android-builders))
+```gradle
+    androidTestImplementation 'androidx.test:core:1.0.0'
+    androidTestImplementation 'org.mockito:mockito-core:2.18.3'
+```
+
+In `ExampleInstrumentedTest` replace `val appContext = InstrumentationRegistry.getTargetContext()` with the information from above:
+```kotlin
+val appContext = androidx.test.core.app.ApplicationProvider.getApplicationContext<Application>()
+```
+Note that we have to specify the default Application as the type here.  If we were to have our own custom Application class, we could use it instead -- but we have to specify _something_ that is or extends Application.
+
+Place your cursor on `getApplicationContext` and use Alt+Enter (Option+Enter on a Mac) and select "Add import for androidx.test.core.app.ApplicationProvider.getApplicationContext"
+
+End result will look something like this:
+```kotlin
+import androidx.test.core.app.ApplicationProvider.getApplicationContext
+...
+val appContext = getApplicationContext<Application>()
+```
+
+If you have not already done so, optimize your imports with Ctrl+Alt+O (or Ctrl+Option+O on a Mac).
+
+Run that test.
+
 
 # UI Tests
 
