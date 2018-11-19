@@ -173,6 +173,26 @@ Remember - you can run individual tests, or entire packages (recursively).
 
 You can find out more about JUnit tests [here](https://junit.org/junit5/).
 
+## Assertions
+
+Above, we are using stock JUnit assertions.  There are other libraries that could be more intuitive for you.
+
+### Hamcrest
+
+In your module-level `build.gradle`
+```gradle
+androidTestImplementation 'org.hamcrest:hamcrest-library:1.3'
+```
+
+### Truth
+
+In your module-level `build.gradle`
+```gradle
+  androidTestImplementation 'androidx.test.ext:junit:1.0.0'
+  androidTestImplementation 'androidx.test.ext:truth:1.0.0'
+  androidTestImplementation 'com.google.truth:truth:0.42'
+```
+
 # Integration and Instrumentation Tests
 
 First, let's talk conceptually about the difference between integration tests and instrumentation tests.  This can be a confusing area because many devs talk about them interchangeably.
@@ -640,6 +660,22 @@ There are, of course, other things you can do with Espresso.  If we had buttons 
 One thing to keep in mind when you start doing these kinds of tests is the amount of time it takes to perform those tests will affect whether the next steps succeed or fail.  Often, developers will turn off animation on a device so that transitions happen more quickly.  It's also common to extend the functionality to wait for certain views to be on the screen before they move to the next step - which can lead to a deadlock.
 
 You can find more on Espresso testing [here](https://developer.android.com/training/testing/espresso/).
+
+Some additional Espresso dependencies you might find useful:
+```gradle
+  androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.0'
+  androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.1.0'
+  androidTestImplementation 'androidx.test.espresso:espresso-intents:3.1.0'
+  androidTestImplementation 'androidx.test.espresso:espresso-accessibility:3.1.0'
+  androidTestImplementation 'androidx.test.espresso:espresso-web:3.1.0'
+  androidTestImplementation 'androidx.test.espresso.idling:idling-concurrent:3.1.0'
+
+  // The following Espresso dependency can be either "implementation"
+  // or "androidTestImplementation", depending on whether you want the
+  // dependency to appear on your APK's compile classpath or the test APK
+  // classpath.
+  androidTestImplementation 'androidx.test.espresso:espresso-idling-resource:3.1.0'
+```
 
 # End-2-End Tests
 
