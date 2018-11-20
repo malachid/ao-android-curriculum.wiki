@@ -6,6 +6,7 @@ Add some common UI elements and learn about databinding.
 * [Layout Changes](#Layout-Changes)
   * [findViewById](#findViewById)
 * [RecyclerView](#RecyclerView)
+  * [RecyclerView.ViewHolder](#RecyclerView.ViewHolder)
   * [Adapters](#Adapters)
   * [Adding Models](#Adding-Models)
 * [EditText](#EditText)
@@ -136,9 +137,65 @@ If you ever catch yourself writing `findViewById`, stop and ask yourself if it c
 
 It's time to try to do something more useful with our application.
 
-A RecyclerView is like a list, but when rows are off-screen, it removes them from memory.  As such, they suffer less from large amounts of data than a normal list would.
+A `RecyclerView` is like a list, but when rows are off-screen, it removes them from memory.  As such, they suffer less from large amounts of data than a normal list would.
 
-There are multiple parts to setting up a RecyclerView.  While it is one of the more complicated UI elements, it is also one of the most used.
+There are multiple parts to setting up a `RecyclerView`.  While it is one of the more complicated UI elements, it is also one of the most used.
+
+## RecyclerView.ViewHolder
+
+The first thing a `RecyclerView` needs is an extension of `RecyclerView.ViewHolder` to hold references to each view.
+
+But wait... doesn't our auto-generated binding class already do that?
+
+It does, but it doesn't extend the class required by the framework.  However, we can cheat.  Since we know that everything we need will be auto-generated, we can create a small proxy class that will wrap the binding class and just look like a ViewHolder.  The beauty of this approach is that we only need one no matter how many different ViewHolders the framework expects.
+
+Right-click on the `readinglist` package and let's make a new subpackage called `ui`. It should be a sibling to your `model` package.
+
+In it, create a new class called `DataboundViewHolder`.  We are going to rely on the fact that we are using Databinding to create a generic ViewModel.
+```kotlin
+package com.aboutobjects.curriculum.readinglist.ui
+
+import android.content.Context
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.annotation.LayoutRes
+import androidx.annotation.NonNull
+import androidx.databinding.DataBindingUtil
+import androidx.databinding.ViewDataBinding
+import androidx.recyclerview.widget.RecyclerView
+
+class DataboundViewHolder<BINDING : ViewDataBinding> : RecyclerView.ViewHolder {
+    val binding: BINDING
+    fun context(): Context = binding.root.context
+
+    constructor(binding: BINDING) : super(binding.root) {
+        this.binding = binding
+    }
+
+    constructor(@LayoutRes layoutId: Int, @NonNull parent: ViewGroup)
+            : this(
+        DataBindingUtil.inflate<BINDING>(
+            LayoutInflater.from(parent.context),
+            layoutId,
+            parent,
+            false
+        )
+    )
+}
+```
+Although short, it looks a little complicated.  Let's walk through it.
+
+First, the DataboundViewHolder class has a generic defined.  Normally, you see these as simply `T`.  We are using `BINDING` here so it is more obvious when using it.  That parameter references the auto-generated binding class, like `ActivityBookListBinding` from earlier.
+
+Next, we specify a val (not var) to store the `binding` variable.  This is possible, even though it is not set on that line, because it is set from the constructors.  If you had a constructor that did not set it, you would not be able to do this.
+
+We then specify a convenience function for anyone using this class to get the `Context` associated with the root view.  This could be a DecorView or some other class, but should be sufficient for things like `getString`.
+
+We then specify two constructors.  The first constructor takes an already constructed binding class (like `ActivityBookListBinding`) and just passes it in.
+
+The second constructor is a little more complicated.  It asks for the layout id and parent, inflates the xml, creates the binding class, then continues as normal.
+
+Now, how do we use this?
 
 ## Adapters
 ## Adding Models
