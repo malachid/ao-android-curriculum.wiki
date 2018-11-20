@@ -11,6 +11,7 @@ Add some common UI elements and learn about databinding.
   * [View Models](#View-Models)
   * [Adapter](#Adapter)
   * [Setting up the RecyclerView](#Setting-up-the-RecyclerView)
+  * [Divider](#Divider)
 * [EditText](#EditText)
 * [Buttons](#Buttons)
 
@@ -613,6 +614,20 @@ Deploy the application.
 
 [![Adapter Populated](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter2.png)
 
+## Divider
+
+That's starting to look a lot better. Can we add a divider in between the rows?
+
+Edit the `recycler` closure in our `BookListActivity` and add a DividerItemDecoration
+```kotlin
+        binding.recycler.apply {
+            setHasFixedSize(true)
+            layoutManager = viewManager
+            addItemDecoration(DividerItemDecoration(this@BookListActivity, DividerItemDecoration.VERTICAL))
+            adapter = viewAdapter
+        }
+```
+We specify `this@BookListActivity` because `this` refers to the `binding.recycler` itself.
 
 # EditText
 # Buttons
