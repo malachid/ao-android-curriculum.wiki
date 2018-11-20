@@ -394,6 +394,8 @@ When you extend `RecyclerView.Adapter`, you will notice that your new `ReadingLi
 
 Use the IDE to help us.  Click on `ReadingListAdapter` and Alt+Enter (or Option+Enter on Mac) to use the IDE quick fix.  
 
+[![IDE QuickFix](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter1.png)
+
 Select all of the method it recommends and check the `Copy JavaDoc` then click OK.
 
 # EditText
