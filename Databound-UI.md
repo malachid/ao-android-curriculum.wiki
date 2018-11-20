@@ -8,6 +8,7 @@ Add some common UI elements and learn about databinding.
 * [RecyclerView](#RecyclerView)
   * [RecyclerView.ViewHolder](#RecyclerView.ViewHolder)
   * [Reading List UI](#Reading-List-UI)
+  * [View Models](#View-Models)
   * [Adapters](#Adapters)
 * [EditText](#EditText)
 * [Buttons](#Buttons)
@@ -350,6 +351,31 @@ End result should look like this:
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
 ```
+## View Models
+
+Currently, if we wanted to populate this layout we would need to set the title, author and year.  Wouldn't it be nice if we could just set the Book model instead?
+
+We can.
+
+Inside the data block, let's specify a variable.  Remember, auto-completion is your friend here.
+```xml
+    <data>
+        <variable
+            name="book"
+            type="com.aboutobjects.curriculum.readinglist.model.Book" />
+    </data>
+```
+> Note that the type is fully-qualified
+
+Now, inside the title view, add a new attribute
+```xml
+android:text="@{book.title}"
+```
+The `@{...}` format tells the framework to execute that instruction; thus, it gets the title from the book variable.  Technically, if you are familiar with Java, it is calling `book.getTitle()`.  Kotlin in our model just hides that syntax.
+
+Do the same with the author and year.
+
+Now, we can just set the `book` and everything else will fall into line.
 
 ## Adapters
 # EditText
