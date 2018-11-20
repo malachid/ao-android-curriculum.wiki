@@ -398,5 +398,80 @@ Use the IDE to help us.  Click on `ReadingListAdapter` and Alt+Enter (or Option+
 
 Select all of the method it recommends and check the `Copy JavaDoc` then click OK.
 
+Take a moment to look at what was generated.
+
+Before we replace the TODOs that were created, we need some data to work with.  Our adapter will use our `ReadingList` model that we created earlier.
+
+At the top of the class, let's add a new variable to hold that model.
+
+```kotlin
+    var readingList: ReadingList? = null
+        set(value) {
+            readingList = value
+            notifyDataSetChanged()
+        }
+```
+Here, we set it to `null` by default since it is not loaded yet.  Then, whenever the data is set, we notify listeners that the data has changed.
+
+### getItemCount
+
+Now, looking at our three TODO, it seems that the `getItemCount` might be the easiest?  We are just going to return the number of books in our list.
+
+We can replace
+```kotlin
+    override fun getItemCount(): Int {
+        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+    }
+```
+with
+```kotlin
+    override fun getItemCount(): Int {
+        return readingList?.books.orEmpty().size
+    }
+```
+And actually, we can even reduce it a _little_ more...
+```kotlin
+    override fun getItemCount(): Int = readingList?.books.orEmpty().size
+```
+
+### onCreateViewHolder
+
+What about the `onCreateViewHolder`?  This method is used to create a new view holder for each row.
+
+For this one, we want to take an extra preparatory step.
+
+Let's add another method first.  Using Ctrl+O for Override, double click on `getItemViewType`.
+
+What we want is a unique integer that represents how we want to display the item at a specific index.  What better way than to return the layout resource id?
+
+For now, we only have one row type, so just return it.
+```kotlin
+    override fun getItemViewType(position: Int): Int =  R.layout.item_book
+```
+> Later, we will look at how to intermix different types.
+
+Now, back to `onCreateViewHolder`.  The viewType passed into that method will now be our layout id, which means we can do this:
+```kotlin
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DataboundViewHolder<ItemBookBinding> {
+        return DataboundViewHolder(layoutId = viewType, parent = parent)
+    }
+```
+
+### onBindViewHolder
+
+That leaves the `onBindViewHolder`.  This one takes the view holder created above and binds our data to it.
+
+```kotlin
+    override fun onBindViewHolder(holder: DataboundViewHolder<ItemBookBinding>, position: Int) {
+        readingList?.let {
+            holder.binding.book = it.books[position]
+        } // else... what do we do?
+    }
+```
+If the reading list is loaded, we get the specified book model and set it on the binding class that was auto-generated.
+
+> I left a question there for us to evaluate once the new UI is deployed to the emulator.
+
+
 # EditText
 # Buttons
