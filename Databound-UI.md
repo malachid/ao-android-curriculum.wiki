@@ -133,6 +133,13 @@ binding.loginText.text = resources.getString(R.string.last_login, displayFormat.
 If you ever catch yourself writing `findViewById`, stop and ask yourself if it could be databound instead.
 
 # RecyclerView
+
+It's time to try to do something more useful with our application.
+
+A RecyclerView is like a list, but when rows are off-screen, it removes them from memory.  As such, they suffer less from large amounts of data than a normal list would.
+
+There are multiple parts to setting up a RecyclerView.  While it is one of the more complicated UI elements, it is also one of the most used.
+
 ## Adapters
 ## Adding Models
 # EditText
