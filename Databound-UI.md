@@ -561,5 +561,54 @@ Lastly, inside our `loadJson()?.let {` closure, call
 viewAdapter.readingList = it
 ```
 
+## Debugging Databinding
+
+Try to deploy the app.
+
+You will notice an error that looks like this
+```
+Found data binding errors.
+****/ data binding error ****msg:Cannot find the setter for attribute 'android:text' with parameter type com.aboutobjects.curriculum.readinglist.model.Author on android.widget.TextView. file:/home/malachid/work/curriculum/ReadingList/app/src/main/res/layout/item_book.xml loc:34:28 - 34:38 ****\ data binding error ****
+```
+
+So what does this mean?
+
+It says that you are calling `android:text` on a `TextView`, but passing an `Author` model.  An `Author` model is not a String, so it doesn't know what to do.
+
+There are a couple options on how to address this.  If the object you are referencing is a simple one, you might get away to `toString()`, but in our case that wouldn't look very good.
+
+You can also use BindingAdapters so that the system knows how to use `Author` models in `TextView` classes.  While this can seem really tempting, it is best to leave those to things that are used often (like converting colors or urls, etc).  Otherwise it starts to grow out of hand very quickly.
+
+Another option for us is to write a function that handles it specifically.  These are often contained in the view model classes, or within extension functions.
+
+Let's take a simpler approach.  Update our `Author` model.
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+data class Author(
+    val firstName: String? = null,
+    val lastName: String? = null
+) {
+    companion object {
+        const val UNKNOWN = "Unknown"
+    }
+
+    fun displayName(): String? {
+        return when {
+            firstName == null && lastName == null -> UNKNOWN
+            firstName == null -> lastName
+            lastName == null -> firstName
+            else -> "$firstName $lastName"
+        }
+    }
+}
+```
+Then in our `item_book.xml` and change the author binding to
+```xml
+android:text="@{book.author.displayName()}"
+```
+
+Deploy the application.
+
 # EditText
 # Buttons
