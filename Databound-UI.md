@@ -11,3 +11,13 @@ Add some common UI elements and learn about databinding.
   * [Adapters](#Adapters)
 * [EditText](#EditText)
 * [Buttons](#Buttons)
+
+# Enable Databinding
+# Layout Changes
+## findViewById
+# Adding Models
+## ObservableField
+# RecyclerView
+## Adapters
+# EditText
+# Buttons
