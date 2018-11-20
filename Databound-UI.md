@@ -5,10 +5,9 @@ Add some common UI elements and learn about databinding.
 * [Enable Databinding](#Enable-Databinding)
 * [Layout Changes](#Layout-Changes)
   * [findViewById](#findViewById)
-* [Adding Models](#Adding-Models)
-  * [ObservableField](#ObservableField)
 * [RecyclerView](#RecyclerView)
   * [Adapters](#Adapters)
+  * [Adding Models](#Adding-Models)
 * [EditText](#EditText)
 * [Buttons](#Buttons)
 
@@ -131,11 +130,10 @@ with
 binding.loginText.text = resources.getString(R.string.last_login, displayFormat.format(time))
 ```
 
-We'll see more uses of the binding classes later.  For now, if you ever catch yourself writing `findViewById`, stop and ask yourself if it could be databound instead.
+If you ever catch yourself writing `findViewById`, stop and ask yourself if it could be databound instead.
 
-# Adding Models
-## ObservableField
 # RecyclerView
 ## Adapters
+## Adding Models
 # EditText
 # Buttons
