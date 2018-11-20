@@ -44,7 +44,7 @@ Currently, it looks like this:
         android:layout_height="match_parent"
         android:background="@android:color/black"
         tools:context=".BookListActivity">
-...
+...your text and image views...
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
 We are going to make a new top-level element, and this ConstraintLayout will become a child of it (remember, only one top-level element can be present).
@@ -76,7 +76,7 @@ When we make the layout a child, and move the xmlns from the ConstraintLayout to
         android:layout_height="match_parent"
         android:background="@android:color/black"
         tools:context=".BookListActivity">
-...
+...your text and image views...
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
 ```
