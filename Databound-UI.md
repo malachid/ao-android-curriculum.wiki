@@ -285,6 +285,72 @@ The author view has a left margin, but no bottom margin.  Click that `+` sign wh
 
 In your Component Tree view, you will notice that the red exclamations have been replaced with yellow warnings.  The new warning is telling us that we should be using `@string` resources, as we learned earlier.
 
+It's time to switch back to the `Text` view and do some final editing.
+
+You will notice that those three strings are highlighted by the IDE as needing attention.  We don't ever want to show those values to the end-user.  What we DO want, however, is to continue showing them in the designer.
+
+On those three views, change the `android:text` to `tools:text`.
+
+The highlights will go away, indicating that the problem has been dealt with.  In the design view, everything looks the same, except the warnings are now gone as well.
+
+Back in the Text view, inside the `<layout>` tag, but above our `<ConstraintLayout>` tag, add in our empty data block:
+```xml
+<data>
+</data>
+```
+End result should look like this:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            tools:text="A Fake Book Title"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/author"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="16dp"
+            tools:text="Fake Author"
+            android:textStyle="italic"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/year"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            tools:text="1999"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/author"
+            app:layout_constraintTop_toBottomOf="@+id/title" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+```
+
 ## Adapters
 # EditText
 # Buttons
