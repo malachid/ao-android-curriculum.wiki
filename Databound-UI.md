@@ -247,6 +247,8 @@ In the same way, drag a `Text`|`TextView` into the top-left corner of the white 
 
 The Attributes view has been updated to reflect the information about this particular view.  Let's tweak some of that.
 
+[![Fake Title](https://github.com/malachid/ao-android-curriculum/wiki/images/layout4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout4.png)
+
 Let's change the ID from `textView` to `title`. Let's also temporarily change the text from `TextView` to `A Fake Book Title`.  Where you see textSize, change that from `14sp` to `18sp`.  Lastly, click on the little `B`old symbol.
 
 In a similar way, let's create another TextView below it. This one will have the ID `author`, text will be `Fake Author`. We'll leave the size at `14sp` but click on `I`talic.
@@ -254,6 +256,8 @@ In a similar way, let's create another TextView below it. This one will have the
 > Note that the designer will show guidelines to help you line things up.
 
 Lastly, make one more TextView next to the author.  Give it an ID `year`, set the text to `1999`, leave it at `14sp` and do not click either bold or italic.
+
+[![Laid Out](https://github.com/malachid/ao-android-curriculum/wiki/images/layout5.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout5.png)
 
 
 ## Adapters
