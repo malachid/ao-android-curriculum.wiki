@@ -9,7 +9,8 @@ Add some common UI elements and learn about databinding.
   * [RecyclerView.ViewHolder](#RecyclerView.ViewHolder)
   * [Reading List UI](#Reading-List-UI)
   * [View Models](#View-Models)
-  * [Adapters](#Adapters)
+  * [Adapter](#Adapter)
+  * [Setting up the RecyclerView](#Setting-up-the-RecyclerView)
 * [EditText](#EditText)
 * [Buttons](#Buttons)
 
@@ -377,7 +378,7 @@ Do the same with the author and year.
 
 Now, we can just set the `book` and everything else will fall into line.
 
-## Adapters
+## Adapter
 
 The next step is to create our Adapter.  Create a new class in our `ui` package called `ReadingListAdapter`.  It has to extend `RecyclerView.Adapter<T>`, but we have our new `DataboundViewHolder` so what we end up with is:
 ```kotlin
@@ -471,6 +472,11 @@ That leaves the `onBindViewHolder`.  This one takes the view holder created abov
 If the reading list is loaded, we get the specified book model and set it on the binding class that was auto-generated; which will in turn set the title, author and year.
 
 > I left a question there for us to evaluate once the new UI is deployed to the emulator.
+
+## Setting up the RecyclerView
+
+Now that all the pieces are in place, it's time for us to actually use them.
+
 
 
 # EditText
