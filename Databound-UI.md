@@ -629,5 +629,7 @@ Edit the `recycler` closure in our `BookListActivity` and add a DividerItemDecor
 ```
 We specify `this@BookListActivity` because `this` refers to the `binding.recycler` itself.
 
+[![Adapter with Divider](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter3.png)
+
 # EditText
 # Buttons
