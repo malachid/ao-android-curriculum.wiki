@@ -237,6 +237,25 @@ You will notice that it starts in the Design view.  If it didn't, click on the D
 
 ### Designing with Blueprints
 
+While we did all of our editing through the text editor earlier, we will use the Designer this time.
+
+On the top-left of the designer, you will see a section called "Palette" that is divided into two columns.  Below that is a "Component Tree".  On the right side of the designer is the "Attributes".  There is also a small toolbar above the designer.  The designer itself is split into two views, the Design and the Blueprint.
+
+In the Palette, select `Layouts` from the first column and `ConstraintLayout` in the second column.  Now, click-drag the `ConstraintLayout` into the large white section of the Design view.  The first thing you will notice is that there is now a border around both the Design and Blueprint.  The attributes now have some information in them.  The Component Tree now shows that the Constraint Layout is a child of the root layout element.
+
+In the same way, drag a `Text`|`TextView` into the top-left corner of the white section of the Design view.  You can leave a little bit of padding to make it look nice.  Like before, the Component Tree now shows the TextView is a child of the Constraint Layout.
+
+The Attributes view has been updated to reflect the information about this particular view.  Let's tweak some of that.
+
+Let's change the ID from `textView` to `title`. Let's also temporarily change the text from `TextView` to `A Fake Book Title`.  Where you see textSize, change that from `14sp` to `18sp`.  Lastly, click on the little `B`old symbol.
+
+In a similar way, let's create another TextView below it. This one will have the ID `author`, text will be `Fake Author`. We'll leave the size at `14sp` but click on `I`talic.
+
+> Note that the designer will show guidelines to help you line things up.
+
+Lastly, make one more TextView next to the author.  Give it an ID `year`, set the text to `1999`, leave it at `14sp` and do not click either bold or italic.
+
+
 ## Adapters
 # EditText
 # Buttons
