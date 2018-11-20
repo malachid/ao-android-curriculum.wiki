@@ -408,7 +408,7 @@ At the top of the class, let's add a new variable to hold that model.
 ```kotlin
     var readingList: ReadingList? = null
         set(value) {
-            readingList = value
+            field = value
             notifyDataSetChanged()
         }
 ```
@@ -518,6 +518,7 @@ Open your `activity_book_list.xml` and replace the ImageView with the new Recycl
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recycler"
+            android:background="@color/cornsilk"
             android:scrollbars="vertical"
             android:layout_width="match_parent"
             android:layout_height="0dp"
