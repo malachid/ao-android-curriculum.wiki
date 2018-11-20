@@ -259,6 +259,17 @@ Lastly, make one more TextView next to the author.  Give it an ID `year`, set th
 
 [![Laid Out](https://github.com/malachid/ao-android-curriculum/wiki/images/layout5.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout5.png)
 
+If you look at the Component Tree, you will notice a red exclamation mark on each of the new views.  Hovering your mouse over these will tell you that `This view is not constrained.  It only has designtime positions, so it will jump to (0,0) at runtime unless you add the constraints`
+
+Let's do that.
+
+Click on your `A Fake Book Title` view.  In the design toolbar, you will see some icons.  
+
+First, you will see something that looks like a magnet with a line through it.  It has a tooltip about "Autoconnect"  Click it once to remove the line and enable auto-connect.  
+
+The other icon looks like a magic wand shooting sparks, with a tooltip that says "Infer Constraints". With your text view selected, click that icon.
+
+
 
 ## Adapters
 # EditText
