@@ -7,8 +7,8 @@ Add some common UI elements and learn about databinding.
   * [findViewById](#findViewById)
 * [RecyclerView](#RecyclerView)
   * [RecyclerView.ViewHolder](#RecyclerView.ViewHolder)
+  * [Reading List UI](#Reading-List-UI)
   * [Adapters](#Adapters)
-  * [Adding Models](#Adding-Models)
 * [EditText](#EditText)
 * [Buttons](#Buttons)
 
@@ -197,7 +197,40 @@ The second constructor is a little more complicated.  It asks for the layout id 
 
 Now, how do we use this?
 
+## Reading List UI
+
+Since it requires us specify the layout id, maybe we should create the layout next?  
+
+Open your `Book` model and let's re-review.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+data class Book(
+    val title: String? = null,
+    val author: Author? = null,
+    val year: String? = null
+)
+```
+
+Each row in our new UI will represent a book, and thus the information in our Book model - title, author and year.
+
+Right-click on your `res/layout` folder and `New | Layout resource file`.
+
+Since we are creating a layout that represents a single book, we want to name it as such.  We will use `item_` to represent single rows since we could end up with different types over time.  How about `item_book.xml`?
+
+There are different types of layouts available, however we are going to be using databinding anyway.  For the 'Root element' put `layout`. Note that it will provide suggestions as you type.
+
+At this stage, we are only using the `main` source set; but this is where you would specify that a layout is only for your debug build, for example.
+
+> While we are not going to add any qualifiers at this time, it is a good opportunity for you to learn about them.  Find the `Orientation` in the list and click it.  Then click the `>>` button.  If it is too collapsed to make out, you can drag the bottom right corner of the window to make it larger.  You will notice that as you change between `Portrait` and `Landscape`, it changes the Directory name to `layout-land` and `layout-port`.  Click the '<<' to get rid of the qualifier and your directory should go back to `layout`.  In this way you can specify that your UI looks different in different orientations, on different screen sizes, in different countries, on different mobile carriers, or even on different versions of Android.  You can play around with these.  When you are done, make sure none are selected for this exercise.
+
+With Directory name set to `layout` go ahead and click `OK`.
+
+You will notice that it starts in the Design view.
+
+
+
 ## Adapters
-## Adding Models
 # EditText
 # Buttons
