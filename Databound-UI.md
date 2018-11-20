@@ -249,7 +249,7 @@ The Attributes view has been updated to reflect the information about this parti
 
 [![Fake Title](https://github.com/malachid/ao-android-curriculum/wiki/images/layout4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout4.png)
 
-Let's change the ID from `textView` to `title`. Let's also temporarily change the text from `TextView` to `A Fake Book Title`.  Where you see textSize, change that from `14sp` to `18sp`.  Lastly, click on the little `B`old symbol.
+Let's change the ID from `textView` to `title`. Let's also temporarily change the text from `TextView` to `A Fake Book Title` (or it will auto-collapse and be hard to adjust).  Where you see textSize, change that from `14sp` to `18sp`.  Lastly, click on the little `B`old symbol.
 
 In a similar way, let's create another TextView below it. This one will have the ID `author`, text will be `Fake Author`. We'll leave the size at `14sp` but click on `I`talic.
 
@@ -265,11 +265,21 @@ Let's do that.
 
 Click on your `A Fake Book Title` view.  In the design toolbar, you will see some icons.  
 
+[![Toolbar](https://github.com/malachid/ao-android-curriculum/wiki/images/layout6.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout6.png)
+
 First, you will see something that looks like a magnet with a line through it.  It has a tooltip about "Autoconnect"  Click it once to remove the line and enable auto-connect.  
 
 The other icon looks like a magic wand shooting sparks, with a tooltip that says "Infer Constraints". With your text view selected, click that icon.
 
+You might have also noticed that the ConstraintLayout takes up the entire screen real estate.  In reality, if this is just one row, we need that to collapse down.  Click on the white background (which selects the Constraint Layout in the Component Tree) and change the layout_height in the Attributes panel to `wrap_content`.
 
+That looks better?  It would be nice if the top margin and bottom margin matched though...
+
+If you click on the title view, you will see in the Attributes panel that it has a `16` top margin.
+
+The author view has a left margin, but no bottom margin.  Click that `+` sign which will give you a new drop-down box.  Change it from `0` to `16`.  Do the same for the year view.
+
+In your Component Tree view, you will notice that the red exclamations have been replaced with yellow warnings.  The new warning is telling us that we should be using `@string` resources, as we learned earlier.
 
 ## Adapters
 # EditText
