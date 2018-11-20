@@ -277,7 +277,11 @@ That looks better?  It would be nice if the top margin and bottom margin matched
 
 If you click on the title view, you will see in the Attributes panel that it has a `16` top margin.
 
+[![Before Margin](https://github.com/malachid/ao-android-curriculum/wiki/images/layout7.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout7.png) [![After Margin](https://github.com/malachid/ao-android-curriculum/wiki/images/layout8.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout8.png)
+
 The author view has a left margin, but no bottom margin.  Click that `+` sign which will give you a new drop-down box.  Change it from `0` to `16`.  Do the same for the year view.
+
+[![Margin Fix](https://github.com/malachid/ao-android-curriculum/wiki/images/layout9.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout9.png)
 
 In your Component Tree view, you will notice that the red exclamations have been replaced with yellow warnings.  The new warning is telling us that we should be using `@string` resources, as we learned earlier.
 
