@@ -215,7 +215,11 @@ data class Book(
 
 Each row in our new UI will represent a book, and thus the information in our Book model - title, author and year.
 
+[![New Layout](https://github.com/malachid/ao-android-curriculum/wiki/images/layout1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout1.png)
+
 Right-click on your `res/layout` folder and `New | Layout resource file`.
+
+[![New Layout Config](https://github.com/malachid/ao-android-curriculum/wiki/images/layout2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout2.png)
 
 Since we are creating a layout that represents a single book, we want to name it as such.  We will use `item_` to represent single rows since we could end up with different types over time.  How about `item_book.xml`?
 
@@ -226,6 +230,8 @@ At this stage, we are only using the `main` source set; but this is where you wo
 > While we are not going to add any qualifiers at this time, it is a good opportunity for you to learn about them.  Find the `Orientation` in the list and click it.  Then click the `>>` button.  If it is too collapsed to make out, you can drag the bottom right corner of the window to make it larger.  You will notice that as you change between `Portrait` and `Landscape`, it changes the Directory name to `layout-land` and `layout-port`.  Click the '<<' to get rid of the qualifier and your directory should go back to `layout`.  In this way you can specify that your UI looks different in different orientations, on different screen sizes, in different countries, on different mobile carriers, or even on different versions of Android.  You can play around with these.  When you are done, make sure none are selected for this exercise.
 
 With Directory name set to `layout` go ahead and click `OK`.
+
+[![Design View](https://github.com/malachid/ao-android-curriculum/wiki/images/layout3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout3.png)
 
 You will notice that it starts in the Design view.  If it didn't, click on the Design tab now.
 
