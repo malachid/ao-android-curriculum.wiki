@@ -83,6 +83,56 @@ When we make the layout a child, and move the xmlns from the ConstraintLayout to
 Make sure `app` is selected and redeploy your application. Let's make sure we haven't broken anything yet.
 
 ## findViewById
+
+So what can it do for us?
+
+Remember our conversation about `findViewById`?  The way that function works is by iterating over all your views until it finds the one with the correct identifier.  When your application calls that function over and over and over again, you introduce a lot of lag.
+
+We can improve the speed and readability at the same time using databinding.
+
+When we modified that layout, we instructed the build to auto-generate a new class, `ActivityBookListBinding` (based on `activity_book_list.xml`).  This auto-generated class acts as a view holder for any variables defined in the layout and keeps a list of all the ids we specified.
+
+Let's see how we can use it.
+
+Open your `BookListActivity`.  First we are going to add a new variable
+```kotlin
+private lateinit var binding: ActivityBookListBinding
+```
+
+This tells the system that we _will_ give it a value later.  It's not set yet, but we can not set it to null.
+
+Then, in our `onCreate`, replace this line
+```kotlin
+setContentView(R.layout.activity_book_list)
+```
+with
+```kotlin
+binding = DataBindingUtil.setContentView(this, R.layout.activity_book_list)
+```
+While we didn't really _have_ to save that binding for later, it can come in really handy.
+
+Now, our first findViewById looks like this:
+```kotlin
+findViewById<TextView>(R.id.hello_text).text = getBooksLoadedMessage(it.books.size)
+```
+We are going to replace that line with
+```kotlin
+binding.helloText.text = getBooksLoadedMessage(it.books.size)
+```
+Notice that it replaced the underscores with camel cases.
+
+Let's do the next one.
+Replace
+```kotlin
+findViewById<TextView>(R.id.login_text).text = resources.getString(R.string.last_login, displayFormat.format(time))
+```
+with
+```kotlin
+binding.loginText.text = resources.getString(R.string.last_login, displayFormat.format(time))
+```
+
+We'll see more uses of the binding classes later.  For now, if you ever catch yourself writing `findViewById`, stop and ask yourself if it could be databound instead.
+
 # Adding Models
 ## ObservableField
 # RecyclerView
