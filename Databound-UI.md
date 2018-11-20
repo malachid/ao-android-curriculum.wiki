@@ -556,6 +556,10 @@ Now, in our `onCreate`, immediately after we define `binding` let's define the `
 ```
 The other common layoutManager is the GridLayoutManager; but LinearLayoutManager is by far the most common.
 
+Lastly, inside our `loadJson()?.let {` closure, call
+```kotlin
+viewAdapter.readingList = it
+```
 
 # EditText
 # Buttons
