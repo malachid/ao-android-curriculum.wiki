@@ -378,5 +378,23 @@ Do the same with the author and year.
 Now, we can just set the `book` and everything else will fall into line.
 
 ## Adapters
+
+The next step is to create our Adapter.  Create a new class in our `ui` package called `ReadingListAdapter`.  It has to extend `RecyclerView.Adapter<T>`, but we have our new `DataboundViewHolder` so what we end up with is:
+```kotlin
+package com.aboutobjects.curriculum.readinglist.ui
+
+import androidx.recyclerview.widget.RecyclerView
+import com.aboutobjects.curriculum.readinglist.databinding.ItemBookBinding
+
+class ReadingListAdapter : RecyclerView.Adapter<DataboundViewHolder<ItemBookBinding>>() {
+}
+```
+
+When you extend `RecyclerView.Adapter`, you will notice that your new `ReadingListAdapter` is underlined in red.  Move your mouse over it and it will tell you that your class is not abstract and it doesn't implement certain functions.
+
+Use the IDE to help us.  Click on `ReadingListAdapter` and Alt+Enter (or Option+Enter on Mac) to use the IDE quick fix.  
+
+Select all of the method it recommends and check the `Copy JavaDoc` then click OK.
+
 # EditText
 # Buttons
