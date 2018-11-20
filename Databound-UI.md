@@ -533,5 +533,20 @@ We borrow the constraints from the old ImageView, and make sure to adjust the co
 
 > layout_height of `0dp` tells it to use the remaining space.
 
+Open your `BookListActivity`.
+
+First, add two more variables
+```kotlin
+    private val adapter = ReadingListAdapter()
+    private lateinit var layoutManager: RecyclerView.LayoutManager
+```
+We are able to define the adapter already because we chose to allowing setting the ReadingList in it after the fact.
+
+Now, in our `onCreate`, immediately after we define `binding` let's define the `layoutManager`.
+```kotlin
+layoutManager = LinearLayoutManager(this)
+```
+The other common one is the GridLayoutManager; but LinearLayoutManager is by far the most common.
+
 # EditText
 # Buttons
