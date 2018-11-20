@@ -227,9 +227,9 @@ At this stage, we are only using the `main` source set; but this is where you wo
 
 With Directory name set to `layout` go ahead and click `OK`.
 
-You will notice that it starts in the Design view.
+You will notice that it starts in the Design view.  If it didn't, click on the Design tab now.
 
-
+### Designing with Blueprints
 
 ## Adapters
 # EditText
