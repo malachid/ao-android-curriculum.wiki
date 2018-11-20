@@ -80,6 +80,7 @@ When we make the layout a child, and move the xmlns from the ConstraintLayout to
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
 ```
+Make sure `app` is selected and redeploy your application. Let's make sure we haven't broken anything yet.
 
 ## findViewById
 # Adding Models
