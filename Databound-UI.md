@@ -611,5 +611,8 @@ android:text="@{book.author.displayName()}"
 
 Deploy the application.
 
+[![Adapter Populated](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter2.png)
+
+
 # EditText
 # Buttons
