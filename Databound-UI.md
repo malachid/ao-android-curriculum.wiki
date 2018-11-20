@@ -477,7 +477,61 @@ If the reading list is loaded, we get the specified book model and set it on the
 
 Now that all the pieces are in place, it's time for us to actually use them.
 
+Open your `activity_book_list.xml` and replace the ImageView with the new RecyclerView:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <data>
+
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        tools:context=".BookListActivity">
+
+        <TextView
+            android:id="@+id/hello_text"
+            style="@style/LightTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/hello"
+            app:layout_constraintBottom_toTopOf="@+id/login_text"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/login_text"
+            style="@style/LightInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="@string/last_login"
+            app:layout_constraintBottom_toTopOf="@+id/recycler"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/hello_text"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler"
+            android:scrollbars="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/login_text"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+```
+We borrow the constraints from the old ImageView, and make sure to adjust the constraint on the  login text to point to the new recycler.
+
+> layout_height of `0dp` tells it to use the remaining space.
 
 # EditText
 # Buttons
