@@ -468,7 +468,7 @@ That leaves the `onBindViewHolder`.  This one takes the view holder created abov
         } // else... what do we do?
     }
 ```
-If the reading list is loaded, we get the specified book model and set it on the binding class that was auto-generated.
+If the reading list is loaded, we get the specified book model and set it on the binding class that was auto-generated; which will in turn set the title, author and year.
 
 > I left a question there for us to evaluate once the new UI is deployed to the emulator.
 
