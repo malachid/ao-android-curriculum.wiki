@@ -834,6 +834,38 @@ Then update our `onCreate`
 
 We can deploy our application successfully now, and it's looking a lot better.  But we are missing something.  Do you know what it is?
 
+[![Cleanup](https://github.com/malachid/ao-android-curriculum/wiki/images/cleanup1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleanup1.png)
+
+### Unit Tests
+
+Right-click on your `com (test)` folder and `Run 'Tests in 'com''`.
+
+Good news, they all pass.
+
+You should make a habit of running these tests regularly.
+
+### Integration and UI Tests
+
+Right-click on your `com (androidTest)` folder and `Run 'Tests in 'com''`.
+
+```
+/home/malachid/work/curriculum/ReadingList/app/src/androidTest/java/com/aboutobjects/curriculum/readinglist/BookListActivityUITests.kt: (31, 28): Unresolved reference: login_text
+```
+Our UI tests made assumptions that `login_text` existed - but it no longer does.
+
+Open `BookListActivityUITests`.  You'll notice that, like in our `BookListActivity`, `login_text` is now red because it no longer exists.
+
+Although not a very useful test, let's replace `lastLogin_isDisplayed` with one that will pass for now
+```kotlin
+    @Test
+    fun recycler_isDisplayed() {
+        val scenario = ActivityScenario.launch(BookListActivity::class.java)
+
+        onView(withId(R.id.recycler))
+            .check(matches(isDisplayed()))
+    }
+```
+Run your tests and verify everything passes now.
 
 # EditText
 # Buttons
