@@ -12,6 +12,7 @@ Add some common UI elements and learn about databinding.
   * [Adapter](#Adapter)
   * [Setting up the RecyclerView](#Setting-up-the-RecyclerView)
   * [Divider](#Divider)
+  * [Multiple View Types](#Multiple-View-Types)
 * [EditText](#EditText)
 * [Buttons](#Buttons)
 
@@ -630,6 +631,75 @@ Edit the `recycler` closure in our `BookListActivity` and add a DividerItemDecor
 We specify `this@BookListActivity` because `this` refers to the `binding.recycler` itself.
 
 [![Adapter with Divider](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter3.png)
+
+## Multiple View Types
+
+It's starting to look pretty good.  Our ReadingList model also has its' own title.  Maybe we can add that to our list?
+
+To do that, we are going to update our ReadingListAdapter to handle more than one type of row.
+
+Like before, let's start with defining the layout for the new row.  Let's call it `item_title.xml` with a `layout` Root element.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="readinglist"
+            type="com.aboutobjects.curriculum.readinglist.model.ReadingList" />
+    </data>
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@{readinglist.title}"
+        tools:text="ReadingList Title"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+</layout>
+```
+
+Next we will make some tweaks to our `ReadingListAdapter`.
+
+Starting with `getItemCount`, we know that we will have 1 extra element for the title.
+```kotlin
+    override fun getItemCount(): Int {
+        return readingList?.let { 
+            it.books.size + 1 // +1 for title
+        } ?: 0 // no title if not loaded
+    } 
+```
+Next we look at `getItemViewType`.  We know that the first (item 0) will be the title and that any other item will be a book.
+```kotlin
+    override fun getItemViewType(position: Int): Int {
+        return when(position) {
+            0 -> R.layout.item_title
+            else -> R.layout.item_book
+        }
+    }
+```
+Since we are using the `getItemViewType` to specify the layout id, the `onCreateViewHolder` doesn't have to change.  The `onBindViewHolder` does, however.
+```kotlin
+    override fun onBindViewHolder(holder: DataboundViewHolder<ItemBookBinding>, position: Int) {
+        readingList?.let {
+            when(holder.binding) {
+                is ItemTitleBinding -> holder.binding.readinglist = it
+                is ItemBookBinding -> holder.binding.book = it.books[position]
+                else -> {
+                    // @TODO add logging
+                }
+            }
+        } // else... what do we do?
+    }
+```
+Here, we are relying on our `DataboundViewHolder` having knowledge of what type it is. We _could_ use the position index like in `getItemViewType`, but why duplicate logic?
+
+Also, the IDE is telling you that `is ItemBookBinding` is always true.  So why not just make that row the `else` instead of having the TODO section?  Down the road, if you were to add additional types (say, Magazines) this approach would help catch a bug that would cause it to be shown with the wrong layout.
+
+We'll get to how to add logging in the next chapter.
 
 # EditText
 # Buttons
