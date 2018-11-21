@@ -1099,6 +1099,33 @@ What we have done so far is one-way databinding.  We let the XML view the data i
 
 What we want to do now is also have the model update when the data in the UI changes.  We call that two-way databinding.
 
-In our edit UI, we have three fields (title, author, year) that are editable.
+In our edit UI, we have three fields (title, author, year) that are editable.  Let's create a view model to handle this.
+
+In your `model` package, create a new class called `EditableBook`. We'll seed it with the `Book` we want to edit.
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+class EditableBook(val source: Book) {
+}
+```
+Now, we need to mimic the three pieces of data that we want to have edited.  This will be especially interesting for the `Author` field because we have a single text input for two `Book.Author` fields.
+
+To do this, we are going to use `ObservableField`.  The Android databinding library has a few [handy classes](https://developer.android.com/topic/libraries/data-binding/observability) to use when you want to allow the XML to observe data changes.  By far, the most useful one is `ObservableField` which allows us to specify a generic, like `String` as the type.
+
+The ObservableField variables themselves will never change - the contents _inside_ those variables will, so we will use `val` instead of `var`.
+
+We will also initialize them with values from our source Book.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+import androidx.databinding.ObservableField
+
+class EditableBook(val source: Book) {
+    val title = ObservableField<String>(source.title)
+    val author = ObservableField<String>(source.author?.displayName())
+    val year = ObservableField<String>(source.year)
+}
+```
 
 # Buttons
