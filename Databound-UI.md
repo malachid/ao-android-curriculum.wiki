@@ -1020,6 +1020,25 @@ You'll notice our warning about the three strings.  Let's fix that with the Quic
 
 We'll give them reasonable resource names that won't conflict down the line, like `book_title_label`.
 
+[![Extract String](https://github.com/malachid/ao-android-curriculum/wiki/images/edit2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/edit2.png)
+
+When you have fixed all three strings, rebuild to regenerate the binding classes.
+
+#### Back to EditBookActivity
+
+Update the `EditBookActivity` to show the new UI.
+
+```kotlin
+    private lateinit var binding: ActivityEditBookBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = DataBindingUtil.setContentView(this, R.layout.activity_edit_book)
+    }
+```
+
+Now, how are we going to tell it _which_ book to display information about?  We need some way to pass the `Book` model from our `BookListActivity` to our `EditBookActivity`.
+
 
 
 # EditText
