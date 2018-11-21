@@ -951,6 +951,62 @@ Let's do that now.
         }
     )
 ```
+We need to create a new screen to launch when the book is clicked.
+
+> For now we will have the click launch a new Activity. When we get to the Animation chapter, we will update this code to use Fragments instead.
+
+#### EditBookActivity
+
+Make a new class in the same package as `BookListActivity` called `EditBookActivity`.  Like our `BookListActivity`, it will also extend `AppCompatActivity`.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import androidx.appcompat.app.AppCompatActivity
+
+class EditBookActivity: AppCompatActivity() {
+}
+```
+You'll notice that EditBookActivity is highlighted.  Hovering over it tells you that it is not in the manifest. Click on `EditBookActivity` once.  You'll see a lightbulb appear to the left of the editor.  Click it then choose `Add activity to manifest`.
+
+> Note: You could have used the Quick Fix shortcut (Alt+Enter or Option+Enter on Mac) instead of clicking the lightbulb.
+
+If you look at your `AndroidManifest.xml` you will notice that it added
+```xml
+<activity android:name=".EditBookActivity" />
+```
+It did not, however, add the MAIN LAUNCHER intent filter, which is why it doesn't look like an additional application in your app drawer.
+
+#### activity_edit_book.xml
+
+We'll need a new UI to edit the book.  We have a couple options on how to do the new layout.  We could mimic what we have just done and create a new item type for each piece of information (title, author, year) that we want to edit.  
+
+Let's use the Designer for quick prototyping.
+
+Start by creating another layout file `activity_edit_book.xml` with a `layout` root element (because we are using databinding).
+
+We know we want to be able to edit 3 fields. We probably also want labels for those 3 fields. So, we probably want 3 rows with 2 columns each.
+
+Let's try adding a `Layouts | TableLayout`.  Now, although there are TableRows automatically added, they may not show up in the designer.  If that's the case, go ahead and drop a `Layouts | TableRow` onto the `TableLayout` in the Component Tree.  That should force them to expand.
+
+Drag a `Text | TextView` onto the first `TableRow` in the Component Tree. Do the same thing to the second and third `TableRow`.
+
+Now, drag a `Text | Plain Text` onto the `textView` in the first `TableRow`. Do the same thing to the other two.
+
+Click on the 4th `TableRow` and click your delete button. Do the same for the 5th one.
+
+Now we are going to go down the list and start styling.
+
+Click the `textView` in the first row, give it an id of `title_label`, set the text to `Title`, make it `18sp` and `B`old.  
+
+The second one will be `author_label` and `Author`. The third `year_label` and `year`.
+
+Now, the `editText` entries.
+
+The first one will be `title`. Change the `inputType` to text (make sure to unselect any other options). Remove the value in the `text` field. 
+
+Do the same for the `author` and `year` fields.
+
 
 # EditText
 # Buttons
