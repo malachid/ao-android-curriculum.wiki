@@ -1178,8 +1178,21 @@ We could automatically persist any changes you make as soon as you make them, bu
 
 A more intuitive approach might be to have a save button, and continue to allow leaving without saving result in cancellation.
 
-To add a save button we have a few choices.  A common approach might be to add a big button at the bottom of the page.  A less disruptive approach might be to add something to the action bar.  Let's go with that approach.
+To add a save button we have a few choices.  A common approach might be to add a big button at the bottom of the page.  A less disruptive approach might be to add something to the toolbar.  Let's go with that approach.
 
+### menu_edit_book.xml
+
+Right-click on your `res` folder and select `New | Android Resource Directory`.
+
+On the next screen, change the Resource type from `values` to `menu`.
+
+> Note: We could specify qualifiers here as well.
+
+Click `OK`.
+
+Right-click on the new `menu` folder and select `New | Menu resource file`.
+
+Select `menu_edit_book.xml` and click `OK`.
 
 
 ## Add new entries
