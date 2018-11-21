@@ -15,7 +15,8 @@ Add some common UI elements and learn about databinding.
   * [Multiple View Types](#Multiple-View-Types)
 * [Click Handling](#Click-Handling)
 * [Two-Way Databinding with EditText](#Two-Way-Databinding-with-EditText)
-* [Buttons](#Buttons)
+* [Saving Changes](#Saving-Changes)
+  * [Add new entries](#Add-new-entries)
 
 Up until now, our application has still resembled a Hello World app.  Throughout this chapter, you will transform it into our Reading List application.
 
@@ -1169,4 +1170,16 @@ Rebuild and deploy your application.
 
 [![Two-way DB](https://github.com/malachid/ao-android-curriculum/wiki/images/twoway1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/twoway1.png)
 
-# Buttons
+# Saving Changes
+
+It now populates and lets you make changes; but those changes are lost when you leave the screen.
+
+We could automatically persist any changes you make as soon as you make them, but then how would you change your mind / Cancel?
+
+A more intuitive approach might be to have a save button, and continue to allow leaving without saving result in cancellation.
+
+To add a save button we have a few choices.  A common approach might be to add a big button at the bottom of the page.  A less disruptive approach might be to add something to the action bar.  Let's go with that approach.
+
+
+
+## Add new entries
