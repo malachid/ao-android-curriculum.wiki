@@ -1403,6 +1403,10 @@ While it looks overly complex, half of it is comments.  We grab the `Book` that 
 
 Look through it and see if you know what the problem is at the TODO.
 
+> I'll give you a hint.  Edit one of the books.  Change the title.  Hit the save button.  Go back through the list and look for your updated book.  Did you find it?  Did you also find the original?
 
+We added a book, but we didn't remove the original book.
+
+@TODO
 
 ## Add new entries
