@@ -1334,7 +1334,34 @@ Now, we can update our `bookClicked` handler.
     )
 ```
 
+Go ahead and redeploy just to make sure nothing has broken.
+
 ### Back to EditBookActivity
+
+Now we can update our `onOptionsItemSelected` to return the result.
+
+```kotlin
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return when(item?.itemId) {
+            R.id.action_save -> {
+                binding.book?.let {
+                    setResult(RESULT_OK, getIntent(
+                        context = this,
+                        book = it.book()
+                    ))
+                    finish()
+                }
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+```
+If the `binding.book` (our `EditableBook`) is not null, we set the result to OK and call the function we created earlier to serialize it.
+
+### And back to BookListActivity
+
+Override the method `onActivityResult`.
 
 
 
