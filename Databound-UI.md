@@ -14,7 +14,7 @@ Add some common UI elements and learn about databinding.
   * [Divider](#Divider)
   * [Multiple View Types](#Multiple-View-Types)
 * [Click Handling](#Click-Handling)
-* [EditText](#EditText)
+* [Two-Way Databinding with EditText](#Two-Way-Databinding-with-EditText)
 * [Buttons](#Buttons)
 
 Up until now, our application has still resembled a Hello World app.  Throughout this chapter, you will transform it into our Reading List application.
@@ -1005,7 +1005,7 @@ Now, the `editText` entries.
 
 The first one will be `title`. Change the `inputType` to text (make sure to unselect any other options). Remove the value in the `text` field. 
 
-Do the same for the `author` and `year` fields.
+Do the same for the `author` and `year` fields, except make the `year` field a `number` instead of `text`.
 
 [![Edit UI](https://github.com/malachid/ao-android-curriculum/wiki/images/edit1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/edit1.png)
 
@@ -1039,7 +1039,66 @@ Update the `EditBookActivity` to show the new UI.
 
 Now, how are we going to tell it _which_ book to display information about?  We need some way to pass the `Book` model from our `BookListActivity` to our `EditBookActivity`.
 
+We will add a function to our `companion object` that can be called statically (before we create the EditBookActivity instance).
+```kotlin
+    companion object {
+        val EXTRA_BOOK = "${EditBookActivity::class.java}.name::book"
 
+        fun getIntent(context: Context, book: Book): Intent {
+            val gson = (context.applicationContext as ReadingListApp).gson
+            return Intent(context, EditBookActivity::class.java).apply {
+                putExtra(EXTRA_BOOK, gson.toJson(book))
+            }
+        }
+    }
+```
 
-# EditText
+Here, we ask the caller to provide their context (because we do not have one yet) and the `Book` they would like to edit.  Since the Intent doesn't know how to handle that type of model, we are converting it to something it can handle, in this case a json string.  
+
+> You could also convert it to a Parcelable or a Serializable, if that would be more convenient for you -- but since we have already examined how to do this conversion, we'll use it.
+
+We need to update our `BookListActivity` to call it
+```kotlin
+    private val viewAdapter = ReadingListAdapter(
+        bookClicked = {
+            startActivity(EditBookActivity.getIntent(
+                context = this,
+                book = it
+            ))
+        }
+    )
+```
+> Note that in the IDE, the `bookClicked = {` line also includes a hint that says `it: Book`.
+
+That will suffice to call the new edit activity.  But we still need to consume it.
+
+Back in the `EditBookActivity` we add a new variable to read the new parameter from the intent.
+```kotlin
+    private val extraBook: String? by lazy { intent?.getStringExtra(EXTRA_BOOK) }
+```
+That, of course, is still reading it as a String.
+
+Add our convenience variable from before
+```kotlin
+    private val app: ReadingListApp by lazy { application as ReadingListApp }
+```
+
+Then in `onCreate` we can do
+```
+        extraBook?.let {
+            val book = app.gson.fromJson(it, Book::class.java)
+            // @TODO use the book
+        }
+```
+
+We could just bind that book to our xml like before, but then it is just readable.  We want it to be editable.  How are we going to do that?
+
+# Two-Way Databinding with EditText
+
+What we have done so far is one-way databinding.  We let the XML view the data in our model.
+
+What we want to do now is also have the model update when the data in the UI changes.  We call that two-way databinding.
+
+In our edit UI, we have three fields (title, author, year) that are editable.
+
 # Buttons
