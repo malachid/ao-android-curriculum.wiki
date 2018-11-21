@@ -13,6 +13,7 @@ Add some common UI elements and learn about databinding.
   * [Setting up the RecyclerView](#Setting-up-the-RecyclerView)
   * [Divider](#Divider)
   * [Multiple View Types](#Multiple-View-Types)
+* [Click Handling](#Click-Handling)
 * [EditText](#EditText)
 * [Buttons](#Buttons)
 
@@ -866,6 +867,53 @@ Although not a very useful test, let's replace `lastLogin_isDisplayed` with one 
     }
 ```
 Run your tests and verify everything passes now.
+
+# Click Handling
+
+Now that we can see a list of books, it would be nice if we could click on one. Maybe to edit it?
+
+While it is possible to use a generic click handler on UI elements; with databinding we can make it a bit more manageable.
+
+Let's start by defining a new interface to be used when a `Book` model is clicked.
+
+### BookClickListener
+
+Right-click on your `ui` package and select `New | Kotlin File/Class` and name it `BookClickListener` but this time choose `Interface` instead of `Class`.  We then define the callback method we want to be used.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.ui
+
+import android.view.View
+import com.aboutobjects.curriculum.readinglist.model.Book
+
+interface BookClickListener {
+    fun onBookClicked(view: View, book: Book)
+}
+```
+
+### item_book.xml
+
+We'll update our xml to use the callback.
+
+Add a new variable in the `data` block
+```xml
+        <variable
+            name="listener"
+            type="com.aboutobjects.curriculum.readinglist.ui.BookClickListener" />
+```
+Then we will update our layout
+```xml
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:clickable="true"
+        android:onClick="@{(view) -> listener.onBookClicked(view, book)}">
+```
+
+> Note, if we only wanted access to the `view` and not the `book`, there is a much simpler way of doing it using method references, but the `Book` model is what really matters to us.
+
+
 
 # EditText
 # Buttons
