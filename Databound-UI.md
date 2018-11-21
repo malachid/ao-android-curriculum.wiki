@@ -664,7 +664,12 @@ Like before, let's start with defining the layout for the new row.  Let's call i
 
 Next we will make some tweaks to our `ReadingListAdapter`.
 
-Starting with `getItemCount`, we know that we will have 1 extra element for the title.
+First, we will now be referencing both `ItemBookBinding` and `ItemTitleBinding`, so change our class signature to be more generic:
+```kotlin
+class ReadingListAdapter : RecyclerView.Adapter<DataboundViewHolder<ViewDataBinding>>() {
+```
+
+Now, starting with `getItemCount`, we know that we will have 1 extra element for the title.
 ```kotlin
     override fun getItemCount(): Int {
         return readingList?.let { 
@@ -681,9 +686,16 @@ Next we look at `getItemViewType`.  We know that the first (item 0) will be the 
         }
     }
 ```
-Since we are using the `getItemViewType` to specify the layout id, the `onCreateViewHolder` doesn't have to change.  The `onBindViewHolder` does, however.
+Since we are using the `getItemViewType` to specify the layout id, the `onCreateViewHolder` doesn't have to change anything but the signature.  
 ```kotlin
-    override fun onBindViewHolder(holder: DataboundViewHolder<ItemBookBinding>, position: Int) {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DataboundViewHolder<ViewDataBinding> {
+        return DataboundViewHolder(layoutId = viewType, parent = parent)
+    }
+```
+
+The `onBindViewHolder` has to change both the signature and the implementation.
+```kotlin
+    override fun onBindViewHolder(holder: DataboundViewHolder<ViewDataBinding>, position: Int) {
         readingList?.let {
             when(holder.binding) {
                 is ItemTitleBinding -> holder.binding.readinglist = it
@@ -700,6 +712,8 @@ Here, we are relying on our `DataboundViewHolder` having knowledge of what type 
 Also, the IDE is telling you that `is ItemBookBinding` is always true.  So why not just make that row the `else` instead of having the TODO section?  Down the road, if you were to add additional types (say, Magazines) this approach would help catch a bug that would cause it to be shown with the wrong layout.
 
 We'll get to how to add logging in the next chapter.
+
+
 
 # EditText
 # Buttons
