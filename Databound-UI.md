@@ -1099,6 +1099,8 @@ What we have done so far is one-way databinding.  We let the XML view the data i
 
 What we want to do now is also have the model update when the data in the UI changes.  We call that two-way databinding.
 
+### EditableBook
+
 In our edit UI, we have three fields (title, author, year) that are editable.  Let's create a view model to handle this.
 
 In your `model` package, create a new class called `EditableBook`. We'll seed it with the `Book` we want to edit.
@@ -1127,5 +1129,43 @@ class EditableBook(val source: Book) {
     val year = ObservableField<String>(source.year)
 }
 ```
+
+### activity_edit_book.xml
+
+Add a `EditableBook` variable to the `activity_edit_book.xml` called `book`.
+
+```xml
+    <data>
+        <variable
+            name="book"
+            type="com.aboutobjects.curriculum.readinglist.model.EditableBook" />
+    </data>
+```
+Like before, we will update the `android:text` value for each of the `EditText` classes; however, this time we will add an equals sign to signify two-way databinding.
+```xml
+                android:text="@={book.title}"
+...
+                android:text="@={book.author}"
+...
+                android:text="@={book.year}"
+```
+
+Rebuild to regenerate the binding classes.
+
+### EditBookActivity
+
+`EditBookActivity` can now be updated to bind the new `EditableBook` model.
+
+Then update our `onCreate`
+```kotlin
+        extraBook?.let {
+            binding.book = EditableBook(
+                source = app.gson.fromJson(it, Book::class.java)
+            )
+        }
+```
+
+Rebuild and deploy your application.
+
 
 # Buttons
