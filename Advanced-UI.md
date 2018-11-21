@@ -1363,7 +1363,7 @@ If the `binding.book` (our `EditableBook`) is not null, we set the result to OK 
 
 Override the method `onActivityResult`.
 
-```
+```kotlin
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         // We ignore any other request we see
         if (requestCode == EDIT_REQUEST_CODE) {
