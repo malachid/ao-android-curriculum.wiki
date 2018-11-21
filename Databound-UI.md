@@ -1007,6 +1007,7 @@ The first one will be `title`. Change the `inputType` to text (make sure to unse
 
 Do the same for the `author` and `year` fields.
 
+[![Edit UI](https://github.com/malachid/ao-android-curriculum/wiki/images/edit1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/edit1.png)
 
 # EditText
 # Buttons
