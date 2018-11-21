@@ -1,5 +1,5 @@
 ### Goal
-Add some common UI elements and learn about databinding.
+Add some common UI elements, learn about databinding and multi-page applications.
 
 ### Table of Contents
 * [Enable Databinding](#Enable-Databinding)
