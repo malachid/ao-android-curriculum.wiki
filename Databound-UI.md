@@ -878,7 +878,7 @@ Let's start by defining a new interface to be used when a `Book` model is clicke
 
 ### BookClickListener
 
-Right-click on your `ui` package and select `New | Kotlin File/Class` and name it `BookClickListener` but this time choose `Interface` instead of `Class`.  We then define the callback method we want to be used.
+Right-click on your `ui` package and select `New | Kotlin File/Class` and name it `BookClickListener`.  We then define the callback method we want to be used.
 
 ```kotlin
 package com.aboutobjects.curriculum.readinglist.ui
@@ -886,10 +886,13 @@ package com.aboutobjects.curriculum.readinglist.ui
 import android.view.View
 import com.aboutobjects.curriculum.readinglist.model.Book
 
-interface BookClickListener {
-    fun onBookClicked(view: View, book: Book)
+class BookClickListener(val bookClicked: (Book) -> Unit) {
+    fun onBookClicked(book: Book) {
+        bookClicked.invoke(book)
+    }
 }
 ```
+The weird constructor here allows us to pass a Kotlin lambda function.  Similar redirects can be used to wrap generics, for example, to simplify the definitions in the XML.
 
 ### item_book.xml
 
@@ -908,12 +911,46 @@ Then we will update our layout
         android:layout_height="wrap_content"
         android:focusable="true"
         android:clickable="true"
-        android:onClick="@{(view) -> listener.onBookClicked(view, book)}">
+        android:onClick="@{() -> listener.onBookClicked(book)}">
 ```
 
-> Note, if we only wanted access to the `view` and not the `book`, there is a much simpler way of doing it using method references, but the `Book` model is what really matters to us.
+> Note, if we only wanted access to the `view` and not the `book`, there is a much simpler way of doing it using [method references](https://developer.android.com/topic/libraries/data-binding/expressions), but the `Book` model is what really matters to us.
 
+Redeploy your application to make sure the binding classes are re-generated.
 
+### ReadingListAdapter.kt
+
+Our adapter now needs updated to populate the new `listener` variable.
+
+First, we'll update our class definition to take a lambda in the constructor.
+```kotlin
+class ReadingListAdapter(
+    val bookClicked: (View, Book) -> Unit
+) : RecyclerView.Adapter<DataboundViewHolder<ViewDataBinding>>() {
+```
+And then update the `onBindViewHolder` for the book case (we don't currently allow clicking on the title)
+```kotlin
+                is ItemBookBinding -> {
+                    holder.binding.book = it.books[position]
+                    holder.binding.listener = BookClickListener(bookClicked)
+                }
+```
+
+### BookListActivity
+
+Now, the our `BookListActivity` will actually do something when the book is clicked.  You are probably wondering why all the levels of indirection?  Each piece of the puzzle has their own job to do, and we don't want any one class becoming either a kitchen sink or a bottleneck. Anotherwords, only ask those classes to do what they were meant to do.  The `ReadingListAdapter` is only meant to select which layout to show.
+
+If you look closely at our line that says `private val viewAdapter = ReadingListAdapter()` you will notice that there is now a red mark in the parens.  Hovering over it will tell you that `No value passed for parameter 'bookClicked'`. 
+
+Let's do that now.
+
+```kotlin
+    private val viewAdapter = ReadingListAdapter(
+        bookClicked = {
+            // @TODO do something with `it`
+        }
+    )
+```
 
 # EditText
 # Buttons
