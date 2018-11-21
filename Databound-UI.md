@@ -1009,5 +1009,18 @@ Do the same for the `author` and `year` fields.
 
 [![Edit UI](https://github.com/malachid/ao-android-curriculum/wiki/images/edit1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/edit1.png)
 
+Back in the Text view, add our empty data block
+```xml
+    <data>
+        
+    </data>
+```
+
+You'll notice our warning about the three strings.  Let's fix that with the Quick Fix (either the keyboard shortcut or the lightbulb) by clicking in the string itself (ie inside the word `Title`, not just anywhere on the line) and choosing `Extract string resource`.
+
+We'll give them reasonable resource names that won't conflict down the line, like `book_title_label`.
+
+
+
 # EditText
 # Buttons
