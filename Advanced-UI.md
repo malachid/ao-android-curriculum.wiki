@@ -1202,5 +1202,140 @@ Right-click on the new `menu` folder and select `New | Menu resource file`.
 
 Select `menu_edit_book.xml` and click `OK`.
 
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_save"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Save"
+        app:showAsAction="always" />
+</menu>
+```
+The icon is built into Android.  If you don't have your own, a good starting place is the ones that start with `ic_`.
+
+Let the IDE help you convert the hardcoded `Save` text into a string resource named `save`, resulting in:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_save"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="@string/save"
+        app:showAsAction="always" />
+</menu>
+```
+
+### EditBookActivity
+
+To make your new menu show up, edit your `EditBookActivity`.
+
+Use the Override command (`Code | Override Methods` in the toolbar, or Ctrl+O) to implement `onCreateOptionsMenu`.
+
+```kotlin
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu_edit_book, menu)
+        return true
+    }
+```
+The `R.menu` just means the `res/menu` folder, and `menu_edit_book` is the name of our xml. The last `menu` is the parent to add it to, which was passed into the function.
+
+Redeploy your application.  When you go to the edit screen, you'll now see a save icon.  It doesn't do anything yet, but it is there.
+
+For that, we need to override another method.
+```kotlin
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return when(item?.itemId) {
+            R.id.action_save -> {
+                // @TODO do something
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+```
+Here we are referencing the `android:id` we set in the menu file.  We return `true` to signify that we handled the event.  If we didn't, we rely on the underlying framework to make a decision.
+
+So... what should we do when it is clicked?
+
+We want to take the `EditableBook` and convert it to a `Book` model, and return it back to the calling activity, which has a reference to the entire reading list.
+
+Converting the title and year should be no problem.  How are we going to convert the `Author`?  We have a single string but the `Author` object takes two.
+
+### Author
+
+What we can do is build that business logic into the `companion object` of the `Author` model itself, which can then be used to create instances of the `Author` class.
+
+Open your `Author` class.  We will add a new function inside the `companion object`
+
+```kotlin
+        fun from(name: String?): Author {
+            return when {
+                name.isNullOrEmpty()-> Author()
+                name.contains(",") -> {
+                    val index = name.indexOf(",")
+                    Author(
+                        firstName = name.substring(index + 1),
+                        lastName = name.substring(0, index)
+                    )
+                }
+                name.contains(" ") -> {
+                    val index = name.indexOf(" ")
+                    Author(
+                        firstName = name.substring(0, index),
+                        lastName = name.substring(index + 1)
+                    )
+                }
+                else -> Author(lastName = name)
+            }
+        }
+```
+> Are there any missing use cases?  What would happen if the comma was at the end of the `name`?  This is a very good example of something you might want to write unit tests for.  There is no need for integration or ui tests here -- you just want to validate the business logic.
+
+### EditableBook
+
+Let's add one more convenience for ourselves.  Open `EditableBook`.
+Add a new function
+```kotlin
+    fun book(): Book {
+        return Book(
+            title = title.get(),
+            author = Author.from(author.get()),
+            year = year.get()
+        )
+    }
+```
+What we are doing here is converting the ObservableField values into a new `Book` model and returning it. The ObservableField class has a `set(value)` and a `get(): value` function which we are utilizing. We are also using our new `Author.from(name)` function that we just created.
+
+### BookListActivity
+
+How do we return a value to `BookListActivity`?
+
+Open it up and look at our `bookClicked` method.  Instead of `startActivity` we are going to want to use `startActivityForResult`.  It requires that we specify a request code.  
+
+Add a request code to your `companion object`
+```kotlin
+        const val EDIT_REQUEST_CODE = 1234 
+```
+> The number can be somewhat arbitrary.  Just be aware that it is a 16-bit number, so do not use hashCode() directly.
+
+Now, we can update our `bookClicked` handler.
+
+```kotlin
+    private val viewAdapter = ReadingListAdapter(
+        bookClicked = {
+            startActivityForResult(EditBookActivity.getIntent(
+                context = this,
+                book = it
+            ), EDIT_REQUEST_CODE)
+        }
+    )
+```
+
+### Back to EditBookActivity
+
+
 
 ## Add new entries
