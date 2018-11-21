@@ -701,7 +701,7 @@ The `onBindViewHolder` has to change both the signature and the implementation.
         readingList?.let {
             when(holder.binding) {
                 is ItemTitleBinding -> holder.binding.readinglist = it
-                is ItemBookBinding -> holder.binding.book = it.books[position]
+                is ItemBookBinding -> holder.binding.book = it.books[position - 1]
                 else -> {
                     // @TODO add logging
                 }
@@ -712,6 +712,8 @@ The `onBindViewHolder` has to change both the signature and the implementation.
 Here, we are relying on our `DataboundViewHolder` having knowledge of what type it is. We _could_ use the position index like in `getItemViewType`, but why duplicate logic?
 
 Also, the IDE is telling you that `is ItemBookBinding` is always true.  So why not just make that row the `else` instead of having the TODO section?  Down the road, if you were to add additional types (say, Magazines) this approach would help catch a bug that would cause it to be shown with the wrong layout.
+
+Note that we changed the array position from `position` to `position - 1` to account for position 0 now being the title.
 
 We'll get to how to add logging in the next chapter.
 
@@ -932,7 +934,7 @@ class ReadingListAdapter(
 And then update the `onBindViewHolder` for the book case (we don't currently allow clicking on the title)
 ```kotlin
                 is ItemBookBinding -> {
-                    holder.binding.book = it.books[position]
+                    holder.binding.book = it.books[position - 1]
                     holder.binding.listener = BookClickListener(bookClicked)
                 }
 ```
@@ -1397,7 +1399,7 @@ Override the method `onActivityResult`.
     }
 }
 ```
-While it looks overly complex, half of it is comments.
+While it looks overly complex, half of it is comments.  We grab the `Book` that was returned to us and make a new `ReadingList` model to contain that book.  We then save our new list locally and update our UI.
 
 Look through it and see if you know what the problem is at the TODO.
 
