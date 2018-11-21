@@ -1182,7 +1182,11 @@ To add a save button we have a few choices.  A common approach might be to add a
 
 ### menu_edit_book.xml
 
+[![Menu Folder 1](https://github.com/malachid/ao-android-curriculum/wiki/images/menu1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/menu1.png)
+
 Right-click on your `res` folder and select `New | Android Resource Directory`.
+
+[![Menu Folder 2](https://github.com/malachid/ao-android-curriculum/wiki/images/menu2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/menu2.png)
 
 On the next screen, change the Resource type from `values` to `menu`.
 
@@ -1190,7 +1194,11 @@ On the next screen, change the Resource type from `values` to `menu`.
 
 Click `OK`.
 
+[![Menu Resource 1](https://github.com/malachid/ao-android-curriculum/wiki/images/menu3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/menu3.png)
+
 Right-click on the new `menu` folder and select `New | Menu resource file`.
+
+[![Menu Resource 2](https://github.com/malachid/ao-android-curriculum/wiki/images/menu4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/menu4.png)
 
 Select `menu_edit_book.xml` and click `OK`.
 
