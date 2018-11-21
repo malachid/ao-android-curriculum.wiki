@@ -713,6 +713,126 @@ Also, the IDE is telling you that `is ItemBookBinding` is always true.  So why n
 
 We'll get to how to add logging in the next chapter.
 
+Deploy your application.
+
+[![Multiple View Types](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter4.png)
+
+## Cleanup
+
+It's starting to look a lot better... let's remove our early work from the top of the page.
+
+### activity_book_list.xml
+
+Update your `activity_book_list.xml`
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/cornsilk"
+        tools:context=".BookListActivity">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler"
+            android:scrollbars="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+```
+Try (unsuccessfully) to deploy your application so that it re-generates the `ActivityBookListBinding`.
+
+### BookListActivity.kt
+
+Open the `BookListActivity`.  You'll notice that the `helloText` and `loginText` are now red.  That's because these fields are no longer available.
+
+Remove:
+```kotlin
+            binding.helloText.text = getBooksLoadedMessage(it.books.size)
+```
+Since we are no longer showing the timestamp, you can also remove:
+```kotlin
+        prefs.getString(KEY_TIMESTAMP, null)?.let {
+            val time = timestampFormat.parse(it)
+            binding.loginText.text = resources.getString(R.string.last_login, displayFormat.format(time))
+        }
+
+        prefs.edit {
+            putString(KEY_TIMESTAMP, timestamp())
+        }
+```
+Now, scrolling up to the top of the page, you will notice some variables (like `timestamp`) are grayed out.  That's because they are no longer in use.  Let's remove some more.  Remove these.
+```kotlin
+    private val displayFormat: SimpleDateFormat by lazy {
+        SimpleDateFormat(displayPattern, Locale.getDefault())
+    }
+
+    private fun timestamp(): String {
+        return timestampFormat.format(Calendar.getInstance().time)
+    }
+
+    private val prefs: SharedPreferences by lazy {
+        getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
+    }
+```
+More is grayed out, remove this:
+```kotlin
+    private val timestampFormat: SimpleDateFormat by lazy {
+        // Don't set Locale.getDefault() in companion because user may change it at runtime
+        SimpleDateFormat(timestampPattern, Locale.getDefault())
+    }
+```
+If you look at the `companion object` some of those variables are also grayed out. Remove these.
+```kotlin
+        // from https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
+        const val timestampPattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+        const val displayPattern = "yyyy.MM.dd 'at' HH:mm:ss z"
+        val KEY_TIMESTAMP = "${BookListActivity::class.java.name}::timestamp"
+```
+We're almost done with this file.
+
+Your imports are probably collapsed to look like `import ...`. Click on those dots to expand that section.  You'll notice quite a few of those imports are also no longer required.  We'll take a shortcut to clean those up.  Use Ctrl+Alt+O (or Ctrl+Option+O on Mac) to Optimize Imports.
+
+Let's do one last piece of cleanup while we are here.
+
+You'll notice that we have `loadJson` as its' own method, but the save json logic is inline. Let' move that out.
+
+First, we will copy the logic from `onCreate` into a new method
+```kotlin
+    private fun saveJson(readingList: ReadingList) {
+        try{
+            val writer = FileWriter(File(filesDir, JSON_FILE))
+            app.gson.toJson(readingList, writer)
+            writer.flush()
+            writer.close()
+        }catch(e: Exception){
+            // @TODO introduce logging
+        }
+    }
+```
+
+Then update our `onCreate`
+```kotlin
+        loadJson()?.let {
+            viewAdapter.readingList = it
+            saveJson(it)
+        }
+```
+
+We can deploy our application successfully now, and it's looking a lot better.  But we are missing something.  Do you know what it is?
 
 
 # EditText
