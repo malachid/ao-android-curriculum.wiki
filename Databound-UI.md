@@ -1167,5 +1167,6 @@ Then update our `onCreate`
 
 Rebuild and deploy your application.
 
+[![Two-way DB](https://github.com/malachid/ao-android-curriculum/wiki/images/twoway1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/twoway1.png)
 
 # Buttons
