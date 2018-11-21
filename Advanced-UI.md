@@ -1363,6 +1363,44 @@ If the `binding.book` (our `EditableBook`) is not null, we set the result to OK 
 
 Override the method `onActivityResult`.
 
+```
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        // We ignore any other request we see
+        if (requestCode == EDIT_REQUEST_CODE) {
+            // We ignore any canceled result
+            if (resultCode == Activity.RESULT_OK) {
+                // Grab the book from the data
+                data?.getStringExtra(EditBookActivity.EXTRA_BOOK)?.let {
+                    app.gson.fromJson(it, Book::class.java)?.let { book ->
+                        // Grab the old reading list since it is read-only
+                        viewAdapter.readingList?.let { oldReadingList ->
+                            // Make a writable copy of the books
+                            val booklist = oldReadingList.books.toMutableList()
+                            // and add the new book to the list -- @TODO what's wrong here?
+                            booklist.add(book)
+                            // Create a new ReadingList
+                            val newReadingList = ReadingList(
+                                title = oldReadingList.title,
+                                books = booklist
+                            )
+                            // Save the results
+                            saveJson(newReadingList)
+                            // And update our view
+                            viewAdapter.readingList = newReadingList
+                        }
+                    }
+                }
+
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+}
+```
+While it looks overly complex, half of it is comments.
+
+Look through it and see if you know what the problem is at the TODO.
+
 
 
 ## Add new entries
