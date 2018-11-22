@@ -1581,3 +1581,7 @@ This will call `loadJsonFromFiles()` and return the results; however, if the res
 Redeploy your application. Make some changes, exit the app and relaunch it.
 
 ## Add new entries
+
+To finish off this chapter, let's add the ability to not just edit existing books, but add entirely new ones.
+
+First, we'll need a button to click.
