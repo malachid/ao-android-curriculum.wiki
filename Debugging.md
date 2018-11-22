@@ -13,6 +13,10 @@ We're going to spend some time looking at a couple of these.
 
 # TODO
 
+Let's first click on the `TODO` tab.
+
+
+
 # Logging
 
 # Debugger
