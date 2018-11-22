@@ -1748,3 +1748,7 @@ With the new changes, our `source` could be null.  We need to allow that use cas
 ```
 
 Deploy it and try clicking the new FAB button.
+
+Make a new book and save it.  Verify that it is in the list.
+
+Now, just to be sure, exit the application and restart it.  Is the book still there?
