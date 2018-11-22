@@ -15,8 +15,178 @@ We're going to spend some time looking at a couple of these.
 
 Let's first click on the `TODO` tab.
 
+[![TODO](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging2.png)
 
+As we were coding, we left a couple of `// @TODO` comments in the code to remind us to come back and do something later.
+
+This window allows us to quickly find all of them throughout the codebase.
+
+> If you are using an issue tracker like JIRA, best practice is to include the ticket number at the beginning of the comment, like `// @TODO [MYAPP-1234] Remove this once server is ready`.  That will greatly simplify cross-correlation.
+
+It's important to note that only the _first_ line of text will show up here, so on multi-line comments, make sure to make the first line count.
+
+If you double-click on one of those entries, it will take you directly to that line of code in the editor.  We'll be using that feature in the next section.
+
+> One word of caution: The TODO are only useful if you actually look at them.  Adding hundreds of them might lead you to ignoring them.  Recommendation would be to add them (with issue tracking identifiers) with the goal of removing them as soon as feasible.
 
 # Logging
+
+There are multiple logging libraries available (like Timber, log4j, etc).  We're going to focus on Log.d, which is built into Android.
+
+Double-click on the `BookListActivity` TODOs.  Pick the `loadJsonFromAssets` one.
+
+We're going to replace `// @TODO introduce logging` with a log statement.
+
+There are [multiple log methods](https://developer.android.com/reference/android/util/Log) available.  For now, we will focus on `d`ebug-level logging. It takes the form of `Log.d(tag, message, throwable)`.
+
+> Most of the documentation you find out there will encourage you to specify a tag based on the class name.  As such every class in your application has a different tag.  While that can be very helpful for you to differentiate different parts of your application, it is extremely annoying to any developer that is trying to filter out the noise.  They have to filter out every single tag that they don't want to listen to, but there is a character limit.
+>
+>Generally, it is recommended that your application not expose any logs in release builds - but if you have ever used logcat on your device, you will know that almost every application from every vendor spams you.
+>
+> As such, we will take a different approach. We will use a single tag for our entire application.  A single filter can be used to filter our logs, or everything but our logs.
+
+Let's start by adding a new value to your `ReadingListApp`
+```kotlin
+val TAG = "ReadingListApp"
+```
+
+Ok, back in our BookListActivity, we can construct our new log message.
+```kotlin
+    private fun loadJsonFromAssets(): ReadingList? {
+        return try{
+            val reader = InputStreamReader(assets.open(JSON_FILE))
+            app.gson.fromJson(reader, ReadingList::class.java)
+        } catch (e: Exception) {
+            Log.d(app.TAG, "Failed to load Json from assets/$JSON_FILE",e)
+            null
+        }
+    }
+```
+You will notice that the TODO no longer shows up on the bottom of the screen.
+
+Let's go ahead and update the other two in this class as well.
+```kotlin
+            Log.d(app.TAG, "Failed to load Json from files/$JSON_FILE",e)
+```
+and
+```kotlin
+            Log.d(app.TAG, "Failed to save Json to files/$JSON_FILE",e)
+```
+
+While we are at it, let's add an `i`nformational log as well.  The format is basically the same as the debug log.  Add a log to your `onCreate`.
+
+```kotlin
+        loadJson()?.let {
+            Log.i(app.TAG, "${it.books.size} books loaded")
+            viewAdapter.readingList = it
+            saveJson(it)
+        }
+```
+
+To see these logs, click on the `Logcat` button on the bottom of the screen.
+
+In the search bar, enter your TAG, ie `ReadingListApp`
+
+Deploy your application.
+
+You should see a log like this:
+```
+2018-11-22 11:34:32.202 10761-10761/com.aboutobjects.curriculum.readinglist I/ReadingListApp: 19 books loaded
+```
+This gives you your timestamp, process information, package name, log level (`I`nfo in this case), the tag (`ReadingListApp`) and your message (`19 books loaded`, because I have one that I added through our UI).
+
+How would we validate the failure message?
+
+We can temporarily force ourselves to mis-save it.
+
+Update our save routine.
+```kotlin
+    private fun saveJson(readingList: ReadingList) {
+        try{
+            val writer = FileWriter(File(filesDir, JSON_FILE))
+            app.gson.toJson(readingList, writer)
+            writer.append("XYZ") // @TODO temporary for testing - REMOVE
+            writer.flush()
+            writer.close()
+        }catch(e: Exception){
+            Log.d(app.TAG, "Failed to save Json to files/$JSON_FILE",e)
+        }
+    }
+```
+This will output an additional invalid `XYZ` at the end of the json.
+
+Deploy the application with Logcat visible.
+
+The first pass through, everything will seem OK because we are saving not reading the failure.
+
+If you wish to look at the results that were saved, you can see those in the Device File Explorer in the bottom right corner, as before.
+
+Now that we have corrupted our saved data, Deploy the application again with Logcat visible.
+
+```
+2018-11-22 11:43:41.182 11275-11275/com.aboutobjects.curriculum.readinglist D/ReadingListApp: Failed to load Json from files/BooksAndAuthors.json
+    com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 157 column 3 path $
+        at com.google.gson.Gson.assertFullConsumption(Gson.java:903)
+        at com.google.gson.Gson.fromJson(Gson.java:866)
+        at com.aboutobjects.curriculum.readinglist.BookListActivity.loadJsonFromFiles(BookListActivity.kt:57)
+        at com.aboutobjects.curriculum.readinglist.BookListActivity.loadJson(BookListActivity.kt:65)
+        at com.aboutobjects.curriculum.readinglist.BookListActivity.onCreate(BookListActivity.kt:99)
+        at android.app.Activity.performCreate(Activity.java:7136)
+        at android.app.Activity.performCreate(Activity.java:7127)
+        at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1271)
+        at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2893)
+        at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3048)
+        at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:78)
+        at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:108)
+        at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:68)
+        at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1808)
+        at android.os.Handler.dispatchMessage(Handler.java:106)
+        at android.os.Looper.loop(Looper.java:193)
+        at android.app.ActivityThread.main(ActivityThread.java:6669)
+        at java.lang.reflect.Method.invoke(Native Method)
+        at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+        at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:858)
+     Caused by: com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 157 column 3 path $
+        at com.google.gson.stream.JsonReader.syntaxError(JsonReader.java:1568)
+        at com.google.gson.stream.JsonReader.checkLenient(JsonReader.java:1409)
+        at com.google.gson.stream.JsonReader.doPeek(JsonReader.java:542)
+        at com.google.gson.stream.JsonReader.peek(JsonReader.java:425)
+        at com.google.gson.Gson.assertFullConsumption(Gson.java:899)
+        at com.google.gson.Gson.fromJson(Gson.java:866) 
+        at com.aboutobjects.curriculum.readinglist.BookListActivity.loadJsonFromFiles(BookListActivity.kt:57) 
+        at com.aboutobjects.curriculum.readinglist.BookListActivity.loadJson(BookListActivity.kt:65) 
+        at com.aboutobjects.curriculum.readinglist.BookListActivity.onCreate(BookListActivity.kt:99) 
+        at android.app.Activity.performCreate(Activity.java:7136) 
+        at android.app.Activity.performCreate(Activity.java:7127) 
+        at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1271) 
+        at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2893) 
+        at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3048) 
+        at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:78) 
+        at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:108) 
+        at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:68) 
+        at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1808) 
+        at android.os.Handler.dispatchMessage(Handler.java:106) 
+        at android.os.Looper.loop(Looper.java:193) 
+        at android.app.ActivityThread.main(ActivityThread.java:6669) 
+        at java.lang.reflect.Method.invoke(Native Method) 
+        at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493) 
+        at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:858) 
+2018-11-22 11:43:41.184 11275-11275/com.aboutobjects.curriculum.readinglist I/ReadingListApp: 18 books loaded
+```
+You'll notice that it told us specifically which one failed (thanks to our unique messages): `Failed to load Json from files/BooksAndAuthors.json`.
+
+It also told us where it failed: `BookListActivity.loadJsonFromFiles(BookListActivity.kt:57)` as well as the full stack trace that got it there.  This part may be more or less useful depending on the interaction between various threads.
+
+In this case, it also told us the `Caused by` was `malformed JSON at line 157 column 3`
+
+Remove the bad line we added from the `saveJson` and re-deploy.
+
+So why did it still fail?
+
+Like last time, it attempted to read the un-corrected json first. That failed, so it read the assets version.
+
+This time, however, it saved a good copy over the top of the bad one.  If you re-deploy again, everything should be fine.
+
+> It's important that you keep this in mind if you are deploying changes to your customers that affect how the data is saved and restored.
 
 # Debugger
