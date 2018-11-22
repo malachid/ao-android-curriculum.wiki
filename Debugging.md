@@ -211,4 +211,15 @@ Other times, you want to step through the code and try to understand what is hap
 
 Let's look at an example.
 
-Open `BookListActivity`.  
+Open `BookListActivity` and scroll down to `onActivityResult`.
+
+In the margin near the line numbers, click here to set a breakpoint
+[![Set Breakpoint](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging3.png)
+
+When set it will look like this
+[![Breakpoint Set](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging4.png)
+
+You can click it again to turn it on/off.  Leave it on for now.
+
+A breakpoint indicates where you would like execution to pause, so that you can inspect what is going on.  In this case, we want the program to pause when we have an `edited` book that we are about to save.
+
