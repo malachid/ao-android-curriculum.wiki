@@ -1448,8 +1448,8 @@ And finally our `onOptionsItemSelected`
                 binding.book?.let {
                     setResult(RESULT_OK, getIntent(
                         context = this,
-                        source = it.edited(),
-                        edited = it.source
+                        source = it.source,
+                        edited = it.edited()
                     ))
                     finish()
                 }
@@ -1501,16 +1501,17 @@ So we can now tweak our onActivityResult
                 if (source != null && edited != null) {
                     // Grab the old reading list since it is read-only
                     viewAdapter.readingList?.let { oldReadingList ->
-                        // Make a writable copy of the books
-                        val booklist = oldReadingList.books.toMutableList()
-                        // remove the original book from the list
-                        booklist.remove(source)
-                        // and add the edited book to the list
-                        booklist.add(edited)
                         // Create a new ReadingList
                         val newReadingList = ReadingList(
                             title = oldReadingList.title,
-                            books = booklist
+                            books = oldReadingList.books
+                                .toMutableList()
+                                .filterNot {
+                                    it.title == source.title
+                                    && it.author == source.author
+                                    && it.year == source.year
+                                }.plus(edited)
+                                .toList()
                         )
                         // Save the results
                         saveJson(newReadingList)
@@ -1523,8 +1524,15 @@ So we can now tweak our onActivityResult
         super.onActivityResult(requestCode, resultCode, data)
     }
 ```
-If the `source` and `edited` are both null, then we go ahead and remove the old book and add the new one.
+If neither the `source` or `edited` are null, then we go ahead and remove the old book and add the new one. Since we do not have some database identifier, we are filtering based off of all the data fields. Not the most efficient, but it will do for now.
 
 Since we have currently corrupted the data, clear your application data before re-deploying your application.
+
+Edit a book, save it, and double check your list.
+
+All looks good, right?
+
+Close the application and re-launch it.  Where's your changes?
+
 
 ## Add new entries
