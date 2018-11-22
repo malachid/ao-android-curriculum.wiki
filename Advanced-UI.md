@@ -16,6 +16,7 @@ Add some common UI elements, learn about databinding and multi-page applications
 * [Click Handling](#Click-Handling)
 * [Two-Way Databinding with EditText](#Two-Way-Databinding-with-EditText)
 * [Saving Changes](#Saving-Changes)
+  * [Reloading changes](#Reloading-changes)
   * [Add new entries](#Add-new-entries)
 
 Up until now, our application has still resembled a Hello World app.  Throughout this chapter, you will transform it into our Reading List application.
@@ -1534,5 +1535,49 @@ All looks good, right?
 
 Close the application and re-launch it.  Where's your changes?
 
+Take a look at the `BookListActivity.loadJson`.  Do you see the problem?
+
+## Reloading changes
+
+Our application reloads the UI when we change data, but when we restart the application, it starts over from the version of the data distributed with the application.
+
+Let's change this to only fallback to the assets, and use our saved version by default.
+
+We'll start by making a copy of `loadJson()` called `loadJsonFromAssets()`.
+```kotlin
+    private fun loadJsonFromAssets(): ReadingList? {
+        return try{
+            val reader = InputStreamReader(assets.open(JSON_FILE))
+            app.gson.fromJson(reader, ReadingList::class.java)
+        } catch (e: Exception) {
+            // @TODO introduce logging
+            null
+        }
+    }
+```
+
+Then we'll make a `loadJsonFromFiles()`.
+```kotlin
+    private fun loadJsonFromFiles(): ReadingList? {
+        return try {
+            val reader = FileReader(File(filesDir, JSON_FILE))
+            app.gson.fromJson(reader, ReadingList::class.java)
+        } catch (e: Exception) {
+            // @TODO introduce logging
+            null
+        }
+    }
+```
+You'll notice that it's almost identical - but we change the reader to reflect our prior `saveJson` method.
+
+Finally, update our `loadJson()` function to call both of these.
+```kotlin
+    private fun loadJson(): ReadingList? {
+        return loadJsonFromFiles() ?: loadJsonFromAssets()
+    }
+```
+This will call `loadJsonFromFiles()` and return the results; however, if the results are null, then it will instead return the results of `loadJsonFromAssets()`.
+
+Redeploy your application. Make some changes, exit the app and relaunch it.
 
 ## Add new entries
