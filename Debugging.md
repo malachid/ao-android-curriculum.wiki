@@ -203,5 +203,12 @@ Now, if we add a new type to `getItemViewType` and forget to update `onBindViewH
 ```
 2018-11-22 12:30:26.455 11888-11888/com.aboutobjects.curriculum.readinglist W/ReadingListApp: Trying to bind to unknown type: com.aboutobjects.curriculum.readinglist.databinding.ItemFakeBindingImpl@967fcda
 ```
+> No matter how good our tools get, you will always rely on some amount of logging.  If you use services like Fabric or Google Play, the logs may be all you have to go on to debug a customer issue.  Sometimes it's all about seeing something out of place or comparing two logs and noticing that something looks different between them.
 
 # Debugger
+
+Other times, you want to step through the code and try to understand what is happening.
+
+Let's look at an example.
+
+Open `BookListActivity`.  
