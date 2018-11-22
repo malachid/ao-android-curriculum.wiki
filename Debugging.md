@@ -47,7 +47,9 @@ There are [multiple log methods](https://developer.android.com/reference/android
 
 Let's start by adding a new value to your `ReadingListApp`
 ```kotlin
-val TAG = "ReadingListApp"
+    companion object {
+        const val TAG = "ReadingListApp"
+    }
 ```
 
 Ok, back in our BookListActivity, we can construct our new log message.
@@ -57,7 +59,7 @@ Ok, back in our BookListActivity, we can construct our new log message.
             val reader = InputStreamReader(assets.open(JSON_FILE))
             app.gson.fromJson(reader, ReadingList::class.java)
         } catch (e: Exception) {
-            Log.d(app.TAG, "Failed to load Json from assets/$JSON_FILE",e)
+            Log.d(ReadingListApp.TAG, "Failed to load Json from assets/$JSON_FILE",e)
             null
         }
     }
@@ -66,18 +68,18 @@ You will notice that the TODO no longer shows up on the bottom of the screen.
 
 Let's go ahead and update the other two in this class as well.
 ```kotlin
-            Log.d(app.TAG, "Failed to load Json from files/$JSON_FILE",e)
+            Log.d(ReadingListApp.TAG, "Failed to load Json from files/$JSON_FILE",e)
 ```
 and
 ```kotlin
-            Log.d(app.TAG, "Failed to save Json to files/$JSON_FILE",e)
+            Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE",e)
 ```
 
 While we are at it, let's add an `i`nformational log as well.  The format is basically the same as the debug log.  Add a log to your `onCreate`.
 
 ```kotlin
         loadJson()?.let {
-            Log.i(app.TAG, "${it.books.size} books loaded")
+            Log.i(ReadingListApp.TAG, "${it.books.size} books loaded")
             viewAdapter.readingList = it
             saveJson(it)
         }
@@ -188,5 +190,18 @@ Like last time, it attempted to read the un-corrected json first. That failed, s
 This time, however, it saved a good copy over the top of the bad one.  If you re-deploy again, everything should be fine.
 
 > It's important that you keep this in mind if you are deploying changes to your customers that affect how the data is saved and restored.
+
+If you look at your TODO list, we have one more. Let's complete that.  It's in your `ReadingListAdapter.onBindViewHolder`.  This one would only happen when we are trying to bind an item that we hadn't already accounted for.  Currently, it would never happen - but it could down the road as you are making tweaks.
+
+Let's use a `w`arning log statement this time.
+```kotlin
+                else -> {
+                    Log.w(ReadingListApp.TAG, "Trying to bind to unknown type: ${holder.binding}")
+                }
+```
+Now, if we add a new type to `getItemViewType` and forget to update `onBindViewHolder`, we'll get a warning; which looks something like this:
+```
+2018-11-22 12:30:26.455 11888-11888/com.aboutobjects.curriculum.readinglist W/ReadingListApp: Trying to bind to unknown type: com.aboutobjects.curriculum.readinglist.databinding.ItemFakeBindingImpl@967fcda
+```
 
 # Debugger
