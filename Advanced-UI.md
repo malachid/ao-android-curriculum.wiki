@@ -1585,3 +1585,166 @@ Redeploy your application. Make some changes, exit the app and relaunch it.
 To finish off this chapter, let's add the ability to not just edit existing books, but add entirely new ones.
 
 First, we'll need a button to click.
+
+In your module-level `build.gradle` add a new dependency on the material components
+```gradle
+implementation 'com.google.android.material:material:1.1.0-alpha01'
+```
+
+Then, in your `activity_book_list.xml`, we'll insert a new `FloatingActionButton` at the end
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/cornsilk"
+        tools:context=".BookListActivity">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler"
+            android:scrollbars="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            android:src="@android:drawable/ic_input_add"
+            android:layout_margin="16dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+```
+That will add our FAB icon to the bottom right corner using the `colorAccent` specified in our styles.
+
+Deploy to see what it looks like.
+
+Now, we need to handle the button click.  Let's go ahead and define this one programmatically.
+
+Open `BookListActivity`.
+
+In your `companion object` add another request code.
+```kotlin
+const val NEW_REQUEST_CODE = 1235
+```
+This will allow us to differentiate between new book requests vs edit book requests.
+
+In your `onCreate`, after configuring the `recycler` let's add a snippet.
+```kotlin
+        binding.fab.setOnClickListener {
+            startActivityForResult(EditBookActivity.getIntent(
+                context = this
+            ), NEW_REQUEST_CODE)
+        }
+```
+Uh oh, there is a red warning. What does it say?  `No value passed for parameter source`.
+
+Ctrl+Clicking on `getIntent` will take you to that method in `EditBookActivity`.  We can see that the `source: Book` is currently listed as required.  Let's make some changes so that can be optional.
+
+First, add a `?` to the `Book`; then we will need to wrap the `putExtra` in a check like we did for `edited`.
+```kotlin
+        fun getIntent(context: Context, source: Book? = null, edited: Book? = null): Intent {
+            val gson = (context.applicationContext as ReadingListApp).gson
+            return Intent(context, EditBookActivity::class.java).apply {
+                source?.let {
+                    putExtra(EXTRA_SOURCE_BOOK, gson.toJson(source))
+                }
+                edited?.let {
+                    putExtra(EXTRA_EDITED_BOOK, gson.toJson(edited))
+                }
+            }
+        }
+```
+If we follow the trail, we will see that `extraBook` already handles being null
+```kotlin
+    private val extraBook: String? by lazy { intent?.getStringExtra(EXTRA_SOURCE_BOOK) }
+```
+However, inside `onCreate` does not.  We'll need to adjust that.
+```kotlin
+        extraBook?.let {
+            binding.book = EditableBook(
+                source = app.gson.fromJson(it, Book::class.java)
+            )
+        } ?: let {
+            binding.book = EditableBook()
+        }
+```
+There's another one. `EditableBook` requires the `source` to be non-null. Let's fix that as well.
+
+Changing the constructor to take a `Book?` makes red errors appear in the ObservableFields.  We need to add null checks there as well.
+```kotlin
+class EditableBook(val source: Book? = null) {
+    val title = ObservableField<String>(source?.title)
+    val author = ObservableField<String>(source?.author?.displayName())
+    val year = ObservableField<String>(source?.year)
+```
+
+So what's missing?
+
+Go back to `BookListActivity`.  Notice that our `onActivityResult` will only handle `EDIT_REQUEST_CODE`.  
+
+We could make a new section to handle `NEW_REQUEST_CODE`, but for now it seems like the code can handle both use cases.
+```kotlin
+        if (requestCode == EDIT_REQUEST_CODE || requestCode == NEW_REQUEST_CODE) {
+```
+If we do start having if/else here, we might consider switching to a `when` clause instead.
+
+There is one more caveat here as well. Notice this line
+```kotlin
+if (source != null && edited != null) {
+```
+With the new changes, our `source` could be null.  We need to allow that use case; which means adding more `?`s down below.
+
+```kotlin
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        // We ignore any other request we see
+        if (requestCode == EDIT_REQUEST_CODE || requestCode == NEW_REQUEST_CODE) {
+            // We ignore any canceled result
+            if (resultCode == Activity.RESULT_OK) {
+                // Grab the books from the data
+                val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
+                val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
+                if (edited != null) {
+                    // Grab the old reading list since it is read-only
+                    viewAdapter.readingList?.let { oldReadingList ->
+                        // Create a new ReadingList
+                        val newReadingList = ReadingList(
+                            title = oldReadingList.title,
+                            books = oldReadingList.books
+                                .toMutableList()
+                                .filterNot {
+                                    it.title == source?.title
+                                    && it.author == source?.author
+                                    && it.year == source?.year
+                                }.plus(edited)
+                                .toList()
+                        )
+                        // Save the results
+                        saveJson(newReadingList)
+                        // And update our view
+                        viewAdapter.readingList = newReadingList
+                    }
+                }
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+}
+```
+
+Deploy it and try clicking the new FAB button.
