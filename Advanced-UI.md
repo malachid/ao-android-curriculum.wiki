@@ -1301,7 +1301,7 @@ Open your `Author` class.  We will add a new function inside the `companion obje
 Let's add one more convenience for ourselves.  Open `EditableBook`.
 Add a new function
 ```kotlin
-    fun book(): Book {
+    fun edited(): Book {
         return Book(
             title = title.get(),
             author = Author.from(author.get()),
@@ -1349,7 +1349,7 @@ Now we can update our `onOptionsItemSelected` to return the result.
                 binding.book?.let {
                     setResult(RESULT_OK, getIntent(
                         context = this,
-                        book = it.book()
+                        book = it.edited()
                     ))
                     finish()
                 }
@@ -1405,8 +1405,126 @@ Look through it and see if you know what the problem is at the TODO.
 
 > I'll give you a hint.  Edit one of the books.  Change the title.  Hit the save button.  Go back through the list and look for your updated book.  Did you find it?  Did you also find the original?
 
-We added a book, but we didn't remove the original book.
+We added a book, but we didn't remove the original book.  How can we know which book to remove?
 
-@TODO
+In general, there are two ways.  We either _also_ return the original source book, or we alter the data to include identifiers.
+
+For now, let's take the first approach.  When we get to networking, we can revisit the second approach.
+
+To do this, we only need to alter our two activities.
+
+#### EditBookActivity
+
+First, let's alter the `EditBookActivity`.
+
+We use `EXTRA_BOOK` as the key the incoming source `Book`. Let's change this to use two keys.
+
+Replace `EXTRA_BOOK` with:
+```kotlin
+        val EXTRA_SOURCE_BOOK = "${EditBookActivity::class.java}.name::source"
+        val EXTRA_EDITED_BOOK = "${EditBookActivity::class.java}.name::edited"
+```
+Then we'll update the `getIntent` to handle both parameters. Since we are using this method both coming into the editing as well as returning from it, we'll make the `edited` book optional.
+```kotlin
+        fun getIntent(context: Context, source: Book, edited: Book? = null): Intent {
+            val gson = (context.applicationContext as ReadingListApp).gson
+            return Intent(context, EditBookActivity::class.java).apply {
+                putExtra(EXTRA_SOURCE_BOOK, gson.toJson(source))
+                edited?.let {
+                    putExtra(EXTRA_EDITED_BOOK, gson.toJson(edited))
+                }
+            }
+        }
+```
+Cleaning up any of the red error messages, we update our `extraBook`
+```kotlin
+    private val extraBook: String? by lazy { intent?.getStringExtra(EXTRA_SOURCE_BOOK) }
+```
+And finally our `onOptionsItemSelected`
+```kotlin
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return when(item?.itemId) {
+            R.id.action_save -> {
+                binding.book?.let {
+                    setResult(RESULT_OK, getIntent(
+                        context = this,
+                        source = it.edited(),
+                        edited = it.source
+                    ))
+                    finish()
+                }
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+```
+
+#### BookListActivity
+
+Now to clean up the errors in `BookListActivity` caused by our changes.
+```kotlin
+    private val viewAdapter = ReadingListAdapter(
+        bookClicked = {
+            startActivityForResult(EditBookActivity.getIntent(
+                context = this,
+                source = it
+            ), EDIT_REQUEST_CODE)
+        }
+    )
+```
+Next, `onActivityResult` will get more complicated, so let's extract some of that functionality to make it easier.  
+
+Let's start by moving the logic out that gets the Json from the `Intent` and converts it to a `Book` object.
+```kotlin
+    private fun getBook(data: Intent?, key: String): Book? {
+        return data?.getStringExtra(key)?.let {
+            app.gson.fromJson(it, Book::class.java)
+        }
+    }
+```
+That's going to allow us to do
+```kotlin
+                val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
+                val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
+```
+So we can now tweak our onActivityResult
+```kotlin
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        // We ignore any other request we see
+        if (requestCode == EDIT_REQUEST_CODE) {
+            // We ignore any canceled result
+            if (resultCode == Activity.RESULT_OK) {
+                // Grab the books from the data
+                val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
+                val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
+                if (source != null && edited != null) {
+                    // Grab the old reading list since it is read-only
+                    viewAdapter.readingList?.let { oldReadingList ->
+                        // Make a writable copy of the books
+                        val booklist = oldReadingList.books.toMutableList()
+                        // remove the original book from the list
+                        booklist.remove(source)
+                        // and add the edited book to the list
+                        booklist.add(edited)
+                        // Create a new ReadingList
+                        val newReadingList = ReadingList(
+                            title = oldReadingList.title,
+                            books = booklist
+                        )
+                        // Save the results
+                        saveJson(newReadingList)
+                        // And update our view
+                        viewAdapter.readingList = newReadingList
+                    }
+                }
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+```
+If the `source` and `edited` are both null, then we go ahead and remove the old book and add the new one.
+
+Since we have currently corrupted the data, clear your application data before re-deploying your application.
 
 ## Add new entries
