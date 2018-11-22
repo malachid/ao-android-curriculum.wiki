@@ -223,3 +223,4 @@ You can click it again to turn it on/off.  Leave it on for now.
 
 A breakpoint indicates where you would like execution to pause, so that you can inspect what is going on.  In this case, we want the program to pause when we have an `edited` book that we are about to save.
 
+... MALACHI: TODO... show stepping through debugger...
