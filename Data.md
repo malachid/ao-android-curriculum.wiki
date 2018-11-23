@@ -694,9 +694,7 @@ Much better, right?
 
 # Note about Databases
 
-There are many other ways to save and restore data.  A common way, locally, has been sqlite3.  There are also graph database options like Neo4j that work quite well on Android.  
-
-Google recently introduced Room, which is a persistence library and acts in much the same way.  That is a larger topic that could be discussed in another class.
+There are many other ways to save and restore data.  A common way, locally, has been sqlite3.  There are also graph database options like Neo4j that work quite well on Android.  Google recently introduced Room, which is a persistence library and acts in much the same way.  Those are all larger topics that could be discussed in other classes.
 
 It's also quite common for the server to be the source of data.  We'll be talking about that during the chapter on Networking.
 
