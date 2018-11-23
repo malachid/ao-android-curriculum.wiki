@@ -231,3 +231,6 @@ Click that button to launch a debugging session.
 
 This will deploy your application.  Edit a book and click save.
 
+[![Debugger Active](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging6.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging6.png)
+
+When the breakpoint is activated, the IDE will show a lot of useful information.
