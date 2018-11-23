@@ -5,6 +5,7 @@ Learn about debugging and logging.
 * [TODO](#TODO)
 * [Logging](#Logging)
 * [Debugger](#Debugger)
+* [Profilers](#Profilers)
 
 At the bottom of your IDE you will see some tabs that look like this
 [![Debugging Tabs](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging1.png)
@@ -325,11 +326,11 @@ There are also some controls across the top of the window.
 
 If you have ever used a debugger before, these will be familiar.  The most useful ones to you will most likely be `Step Over`, `Step Into` and `Step Out`.  If you are ever unsure which icon is which, hover over them for the tooltips.
 
-Step Over will allow you to go to the next line.
+`Step Over` will allow you to go to the next line.
 
-Step Into will let you go into the method and examine it.
+`Step Into` will let you go into the method and examine it.
 
-Step Out will allow you to return from a Step Into.
+`Step Out` will allow you to return from a Step Into.
 
 Let's take a look at a couple of these.
 
@@ -346,3 +347,32 @@ Finally, press the `Resume Program`.  Since we have no more breakpoints, the app
 
 ## Attaching the Debugger
 
+What if you already have the program running and you want to attach the debugger without restarting the application?
+
+We can do that.
+
+First, let's get ourselves into that state.
+
+If your application is currently running, click the red stop button at the top of the screen so we can start this exercise from scratch.
+
+Deploy (not Debug) your application.
+
+Edit a book and confirm that the debugger doesn't interject.
+
+From the Toolbar, click on `Run | Attach debugger to Android process`. It's probably at the bottom of the menu.
+
+--TODO debugging13--
+
+It should auto-select your application.  If not, select it.
+
+Click `OK`.
+
+Edit another book and save.
+
+The debugger should have interrupted your saving process.  Go ahead and click on `Resume program`.
+
+> Note: If you attach and stop the debugger repeatedly, this dialog may eventually not show your application as an option.  If that happens, you will have to stop your application and restart it.
+
+# Profilers
+
+While outside the scope of this class, you can find more information about the profilers available in the IDE on the [Android Site](https://developer.android.com/studio/profile/).
