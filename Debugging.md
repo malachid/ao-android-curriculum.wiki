@@ -271,7 +271,7 @@ Go ahead and close that window.
 
 ## Frames
 
---TODO debugging9--
+[![Frames](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging9.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging9.png)
 
 To the left of the `Variables` is a tabbed section within another tabbed section.  The top tabbed section has `Debugger` and `Console`.  When `Debugger` is selected, the inside one has `Frames` and `Threads`.
 
@@ -287,7 +287,7 @@ Go ahead and click back on the first `onActivityResult` line to go back to where
 
 ## Threads
 
---TODO debugging10--
+[![Threads](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging10.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging10.png)
 
 If you click on the Threads tab, and collapse `main`, you will see a list of threads.  
 
@@ -305,13 +305,13 @@ Switch back to the `Debugging` tab.
 
 ## Debugging Controls
 
---TODO debugging11--
+[![Debugging Controls](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging11.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging11.png)
 
 On the far left of the screen you will see your debugging controls.
 
 There is a green `Resume Program` button.  This should _**NOT**_ be confused with the green play button at the top of the screen.  If you click the play button instead, it will stop the debugging session and redeploy your application.
 
-The Resume Program button will continue execution until it finds another breakpoint.
+The `Resume Program` button will continue execution until it finds another breakpoint.
 
 There is also a `Pause Program` and `Stop 'app'` button.
 
@@ -319,7 +319,7 @@ There is also a `Pause Program` and `Stop 'app'` button.
 
 `Stop 'app'` will disconnect the debugger from your application.
 
--- TODO debugging12 --
+[![Debugging Controls](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging12.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging12.png)
 
 There are also some controls across the top of the window.
 
