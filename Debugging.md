@@ -234,3 +234,36 @@ This will deploy your application.  Edit a book and click save.
 [![Debugger Active](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging6.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging6.png)
 
 When the breakpoint is activated, the IDE will show a lot of useful information.
+
+## Editor
+
+First, you will notice that the IDE highlights the line where you set the breakpoint.
+
+You will also notice that it shows some hints about values.  For example, next to the `source` and `edited` lines, it tells you what those values are.
+
+## Variables
+
+Below the editor, you will see a `Variables` window.
+
+It contains a tree-view of all the variables currently in scope. Expand `edited`, then expand `author`. Notice how it shows the values of your nested models.
+
+### New Watch
+
+What if you wanted to know about some variable that wasn't displayed?
+
+Right-click in that window, and choose `New Watch`.  In the new box, type `ReadingListApp.TAG` and hit enter.
+
+### Evaluate Expression
+
+What if you want to evaluate some expression?
+
+--TODO debugging7 --
+
+Click this button. The tooltip says `Evaluate Expression`.
+
+--TODO debugging8--
+
+Enter `app.gson.toJson(source)` and click `Evaluate`.
+
+You'll notice that the results look more like our `Variables` window than the pretty printing that `Gson` would normally provide for us.
+
