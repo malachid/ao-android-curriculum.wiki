@@ -257,11 +257,11 @@ Right-click in that window, and choose `New Watch`.  In the new box, type `Readi
 
 What if you want to evaluate some expression?
 
---TODO debugging7 --
+[![Evaluate](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging7.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging7.png)
 
 Click this button. The tooltip says `Evaluate Expression`.
 
---TODO debugging8--
+[![Evaluate Window](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging8.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging8.png)
 
 Enter `app.gson.toJson(source)` and click `Evaluate`.
 
