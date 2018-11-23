@@ -12,6 +12,12 @@ Do some processing on the background thread then update the UI thread.
 
 # Main Thread
 
+You might recall that our `onActivityResult` [is being called on the main (UI) thread](https://github.com/malachid/ao-android-curriculum/wiki/Debugging#frames).
+
+Let's discuss for a moment what that means.
+
+Each thread in the system is given a name.
+
 ## ANR
 
 # Background Thread
