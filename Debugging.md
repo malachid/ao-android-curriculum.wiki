@@ -267,3 +267,82 @@ Enter `app.gson.toJson(source)` and click `Evaluate`.
 
 You'll notice that the results look more like our `Variables` window than the pretty printing that `Gson` would normally provide for us.
 
+Go ahead and close that window.
+
+## Frames
+
+--TODO debugging9--
+
+To the left of the `Variables` is a tabbed section within another tabbed section.  The top tabbed section has `Debugger` and `Console`.  When `Debugger` is selected, the inside one has `Frames` and `Threads`.
+
+The `Frames` tab shows the stack trace that got us to the current line of code.
+
+Here, we can see that are currently in the `main`(UI) thread and that we are in `onActivityResult` line 124 of `BookListActivity`.
+
+Further, we can see it was called from `dispatchActivityResult` line 7454 of `Activity`.  Click it.
+
+Notice how it takes you directly to that source code?
+
+Go ahead and click back on the first `onActivityResult` line to go back to where we were.
+
+## Threads
+
+--TODO debugging10--
+
+If you click on the Threads tab, and collapse `main`, you will see a list of threads.  
+
+> While you may not be creating a lot of threads yet, there are still multiple threads being created behind the scenes.  It's important to realize that _all_ apps are multi-threaded, whether you intend them to be or not.
+
+You'll use the `Frames` tab most of the time. Switch back to it.
+
+## Console
+
+The `Console` tab is similar to logcat.  It also includes information about the `adb` commands the IDE is executing on your behalf.
+
+If you start working from the command line, this can be a useful view to understand why your commands may not be working the same way.
+
+Switch back to the `Debugging` tab.
+
+## Debugging Controls
+
+--TODO debugging11--
+
+On the far left of the screen you will see your debugging controls.
+
+There is a green `Resume Program` button.  This should _**NOT**_ be confused with the green play button at the top of the screen.  If you click the play button instead, it will stop the debugging session and redeploy your application.
+
+The Resume Program button will continue execution until it finds another breakpoint.
+
+There is also a `Pause Program` and `Stop 'app'` button.
+
+`Pause Program` will allow you to pause execution wherever it is right now.  That can be useful if you want to figure out what it is doing.
+
+`Stop 'app'` will disconnect the debugger from your application.
+
+-- TODO debugging12 --
+
+There are also some controls across the top of the window.
+
+If you have ever used a debugger before, these will be familiar.  The most useful ones to you will most likely be `Step Over`, `Step Into` and `Step Out`.  If you are ever unsure which icon is which, hover over them for the tooltips.
+
+Step Over will allow you to go to the next line.
+
+Step Into will let you go into the method and examine it.
+
+Step Out will allow you to return from a Step Into.
+
+Let's take a look at a couple of these.
+
+Press the `Step Over` and notice that it took you to the next line (outside of the lambda):
+```kotlin
+super.onActivityResult(requestCode, resultCode, data)
+```
+
+Press the `Step Into` and notice it took you into the `FragmentActivity.onActivityResult`.
+
+Press the `Step Out` and notice it takes us back to where we were (actually to the `}` right after).
+
+Finally, press the `Resume Program`.  Since we have no more breakpoints, the application is running normally and won't trigger again unless you edit another book.
+
+## Attaching the Debugger
+
