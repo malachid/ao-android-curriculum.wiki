@@ -62,7 +62,13 @@ At this stage, it is up to the user whether to wait or close your application.  
 
 If they do close the application, Google will report the crash in your dashboard and it is up to you to figure out why it is happening.
 
+Go ahead and remove the new line of code.
+
 # Background Thread
+
+Since the "main" thread is our foreground UI thread, you can think of all other threads as background threads.  They are useful if you want to do some long running process without causing an ANR or slowing down the UI.
+
+So why wouldn't we just put everything in a background thread?
 
 ## Updating from the wrong thread
 
