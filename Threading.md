@@ -9,7 +9,7 @@ Do some processing on the background thread then update the UI thread.
     * [Handler](#Handler)
 * [AsyncTask](#AsyncTask)
 * [Anko](#Anko)
-* [RxJava](#RxJava)
+* [Rx](#Rx)
 
 # Main Thread
 
@@ -182,4 +182,14 @@ Since JetBrains wrote Kotlin and they also wrote Anko, you may be tempted to [gi
 
 Unfortunately, as of this writing, [Issue #650](https://github.com/Kotlin/anko/issues/650) shows that it is not yet compatible with AndroidX and assumes the legacy Android Support library packages.
 
-# RxJava
+# Rx
+
+The [ReactiveX website](http://reactivex.io/) says:
+> ReactiveX is a combination of the best ideas from the Observer pattern, the Iterator pattern, and functional programming
+
+There are multiple Rx libraries available to us.
+* [RxJava](https://github.com/ReactiveX/RxJava) - primary library used to implement ReactiveX on Java-based platforms
+* [RxKotlin](https://github.com/ReactiveX/RxKotlin) - additional Kotlin extension functions
+* [RxAndroid](https://github.com/ReactiveX/RxAndroid) - Android specific extensions, like the `mainThread`
+* [RxBinding](https://github.com/JakeWharton/RxBinding) - Android UI specific extensions
+
