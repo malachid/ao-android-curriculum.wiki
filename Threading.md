@@ -379,3 +379,6 @@ In `onActivityResult` it's a different story.  If we fail to save the changes, t
 ```
 
 Now, this introduces an interesting side effect.  If it takes a long time to save the file, it would then take a long time for their newly edited book to appear in the list.  A better approach would probably be to add it with some indicator that it is pending; then update it once it is complete.  We'll leave that as an exercise for you to do at your leisure.
+
+
+We've changed our method signatures pretty drastically.  Maybe we should run our `test` and `androidTest`?
