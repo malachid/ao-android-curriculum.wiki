@@ -73,9 +73,9 @@ class CustomDivider(context: Context): RecyclerView.ItemDecoration() {
 }
 ```
 
-[![onDraw Methods](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing2.png)
-
 If you attempt to override any methods at that point, you will notice that we have a few `onDraw` methods available to us.  Unfortunately, it does _NOT_ tell you which ones are deprecated.
+
+[![onDraw Methods](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing2.png)
 
 Select all of the `ItemDecoration` methods, make sure `Copy Javadoc` is selected and click `OK`.
 
