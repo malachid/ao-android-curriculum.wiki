@@ -18,7 +18,7 @@ Android allows us to specify drawable resources in XML.
 
 Right-click on your `res/drawable` folder and choose `New | Drawable resource file`. 
 
-TODO
+[![XML Drawables](https://github.com/malachid/ao-android-curriculum/wiki/images/drawable1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/drawable1.png)
 
 Name it `bg_title.xml` and click `OK`.
 
