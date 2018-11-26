@@ -126,6 +126,41 @@ Before we remove that temporary block...
 
 ## Handler
 
+One possible way of throwing items onto the UI queue is using the `Handler`.  While it _can_ be used for background threads, it's generally used for the UI thread.
+
+Define a new variable
+```kotlin
+private val handler = Handler(Looper.getMainLooper())
+```
+
+Then, update our `thread` block
+```kotlin
+        thread {
+            Log.d(ReadingListApp.TAG, "On thread: ${Thread.currentThread().name}")
+            TimeUnit.SECONDS.sleep(2L)
+            handler.post {
+                Log.d(ReadingListApp.TAG, "Now on thread: ${Thread.currentThread().name}")
+                viewAdapter.readingList = ReadingList(
+                    title ="Empty Book List"
+                )
+            }
+        }
+```
+Set your `Logcat` filter back to `ReadingListApp` and redeploy.
+
+You'll see that your application loads the original list of books, then after 2 seconds, switches to the empty list of books.
+
+In logcat, you'll see
+```
+2018-11-26 08:47:44.883 9442-9442/com.aboutobjects.curriculum.readinglist I/ReadingListApp: 18 books loaded
+2018-11-26 08:47:44.905 9442-9460/com.aboutobjects.curriculum.readinglist D/ReadingListApp: On thread: Thread-4
+2018-11-26 08:47:46.919 9442-9442/com.aboutobjects.curriculum.readinglist D/ReadingListApp: Now on thread: main
+```
+
+Seems simple enough.  Let's look at a couple of different ways to handle this.
+
+Remove the `thread` block as well as the `handler` variable.
+
 # AsyncTask
 
 # RxJava
