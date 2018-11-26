@@ -8,6 +8,7 @@ Do some processing on the background thread then update the UI thread.
   * [CalledFromWrongThreadException](#CalledFromWrongThreadException)
     * [Handler](#Handler)
 * [AsyncTask](#AsyncTask)
+* [Anko](#Anko)
 * [RxJava](#RxJava)
 
 # Main Thread
@@ -174,5 +175,11 @@ The common use case was downloading data from the internet in the background thr
 Unfortunately, common patterns of usage led to unnecessary calls on the UI thread (remember what happens when it gets clogged up?) as well as calls being made on objects that no longer existed (because the network calls took so long to execute).
 
 If you run into it in legacy code, I would highly recommend tagging it for refactoring.  If you would like more information on `AsyncTask` you can review the [JavaDocs](https://developer.android.com/reference/android/os/AsyncTask).
+
+# Anko
+
+Since JetBrains wrote Kotlin and they also wrote Anko, you may be tempted to [give it a try](https://medium.com/coding-blocks/making-asynctask-obsolete-with-kotlin-5fe1d944d69).  After all it looks like a trivial implementation of what `AsyncTask` was supposed to do.
+
+Unfortunately, as of this writing, [Issue #650](https://github.com/Kotlin/anko/issues/650) shows that it is not yet compatible with AndroidX and assumes the legacy Android Support library packages.
 
 # RxJava
