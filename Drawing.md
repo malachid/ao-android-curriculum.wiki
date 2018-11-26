@@ -98,6 +98,35 @@ What did you notice?
 
 These methods get called so frequently, we want to make sure that they execute very fast.  There is more to it than that.  Any memory leak in this code can also skyrocket quickly.
 
+Open your `CustomDivider`.
+
+#### getItemOffsets
+
+First, let's adjust our `getItemOffsets`.  If you copied the Javadoc, read through it first.
+
+```kotlin
+    override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+        Log.d(ReadingListApp.TAG, "getItemOffsets called")
+
+        // Let `super` setup the defaults
+        super.getItemOffsets(outRect, view, parent, state)
+
+        val left = parent.paddingLeft
+        val right = parent.width - parent.paddingRight
+        val position = parent.getChildAdapterPosition(view)
+
+        // We don't want a divider above the top row
+        if (position == 0) return
+
+        // Add space for our divider
+        outRect.top = 100 // arbitrary at the moment
+    }
+```
+
+Here we are making sure we respect the left/right padding.  We avoid adding anything before the first item.  Currently, we are adding an arbitrarily large blank space for a divider.
+
+Deploy your application to see that.
+
 
 
 # Advanced Graphics
