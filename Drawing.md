@@ -61,7 +61,17 @@ Let's try some custom drawing.
 
 Create a new class in your `ui` package called `CustomDivider`.
 
-We'll extend the `RecyclerView.ItemDecoration` class.
+We'll extend the `RecyclerView.ItemDecoration` class.  We'll also pass a `Context` in as a parameter.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.ui
+
+import android.content.Context
+import androidx.recyclerview.widget.RecyclerView
+
+class CustomDivider(context: Context): RecyclerView.ItemDecoration() {
+}
+```
 
 [![onDraw Methods](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing2.png)
 
@@ -87,7 +97,7 @@ addItemDecoration(DividerItemDecoration(this@BookListActivity, DividerItemDecora
 ```
 with
 ```kotlin
-addItemDecoration(CustomDivider())
+addItemDecoration(CustomDivider(context = this@BookListActivity))
 ```
 
 Enable `Logcat` and watch for your `ReadingListApp` tag.  
