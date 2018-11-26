@@ -96,7 +96,7 @@ Deploy your application and scroll through the reading list.
 
 What did you notice?
 
-These methods get called so frequently, we want to make sure that they execute very fast.  There is more to it than that.  Any memory leak in this code can also skyrocket quickly.
+These methods get called so frequently, we want to make sure that they execute very fast.  There is more to it than that.  Any memory leak in this code can also skyrocket quickly.  Some of the blogs will tell you that `onDraw` is only called once - but Logcat has just shown you otherwise.
 
 Open your `CustomDivider`.
 
