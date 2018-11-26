@@ -5,7 +5,7 @@ Do some processing on the background thread then update the UI thread.
 * [Main Thread](#Main-Thread)
   * [ANR](#ANR)
 * [Background Thread](#Background-Thread)
-  * [Updating from the wrong thread](#Updating-from-the-wrong-thread)
+  * [CalledFromWrongThreadException](#CalledFromWrongThreadException)
   * [Handler](#Handler)
 * [AsyncTask](#AsyncTask)
 * [RxJava](#RxJava)
@@ -31,7 +31,6 @@ We'll add the code change inside `saveJson` to mimic a long write operation.
 Inside the `try` block, we will introduce a 20-second delay (it's taking a VERY long time to write!).
 
 ```kotlin
-
     private fun saveJson(readingList: ReadingList) {
         try{
             val writer = FileWriter(File(filesDir, JSON_FILE))
@@ -70,7 +69,58 @@ Since the "main" thread is our foreground UI thread, you can think of all other 
 
 So why wouldn't we just put everything in a background thread?
 
-## Updating from the wrong thread
+## CalledFromWrongThreadException
+
+Inside the end of your `onCreate`, add this snippet
+```kotlin
+        thread {
+            Log.d(ReadingListApp.TAG, "On thread: ${Thread.currentThread().name}")
+            TimeUnit.SECONDS.sleep(2L)
+            viewAdapter.readingList = ReadingList(
+                title ="Empty Book List"
+            )
+        }
+```
+The intention here is to start a new thread, log which thread it is, wait 2 seconds then update the adapter.
+
+Open your `Logcat` tab and clear your filtering.
+
+Deploy your application.  The app should crash.
+
+You'll have to scroll through your (unfortunately verbose) logs, but you should see
+```
+2018-11-26 08:36:51.461 8666-8666/com.aboutobjects.curriculum.readinglist I/ReadingListApp: 18 books loaded
+2018-11-26 08:36:51.478 8666-8684/com.aboutobjects.curriculum.readinglist D/ReadingListApp: On thread: Thread-4
+```
+followed by
+```
+    --------- beginning of crash
+2018-11-26 08:36:53.479 8666-8684/com.aboutobjects.curriculum.readinglist E/AndroidRuntime: FATAL EXCEPTION: Thread-4
+    Process: com.aboutobjects.curriculum.readinglist, PID: 8666
+    android.view.ViewRootImpl$CalledFromWrongThreadException: Only the original thread that created a view hierarchy can touch its views.
+        at android.view.ViewRootImpl.checkThread(ViewRootImpl.java:7753)
+        at android.view.ViewRootImpl.requestLayout(ViewRootImpl.java:1225)
+        at android.view.View.requestLayout(View.java:23093)
+        at android.view.View.requestLayout(View.java:23093)
+        at android.view.View.requestLayout(View.java:23093)
+        at android.view.View.requestLayout(View.java:23093)
+        at android.view.View.requestLayout(View.java:23093)
+        at android.view.View.requestLayout(View.java:23093)
+        at androidx.constraintlayout.widget.ConstraintLayout.requestLayout(ConstraintLayout.java:3249)
+        at android.view.View.requestLayout(View.java:23093)
+        at androidx.recyclerview.widget.RecyclerView.requestLayout(RecyclerView.java:4202)
+        at androidx.recyclerview.widget.RecyclerView$RecyclerViewDataObserver.onChanged(RecyclerView.java:5286)
+        at androidx.recyclerview.widget.RecyclerView$AdapterDataObservable.notifyChanged(RecyclerView.java:11997)
+        at androidx.recyclerview.widget.RecyclerView$Adapter.notifyDataSetChanged(RecyclerView.java:7070)
+        at com.aboutobjects.curriculum.readinglist.ui.ReadingListAdapter.setReadingList(ReadingListAdapter.kt:22)
+        at com.aboutobjects.curriculum.readinglist.BookListActivity$onCreate$4.invoke(BookListActivity.kt:112)
+        at com.aboutobjects.curriculum.readinglist.BookListActivity$onCreate$4.invoke(BookListActivity.kt:27)
+        at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+```
+
+This error tells us `CalledFromWrongThreadException: Only the original thread that created a view hierarchy can touch its views.`
+
+So, we can't just always use the background threads either.  While we usually want to do any processing in a background thread, we often have to update the UI from the `main` thread.
 
 ## Handler
 
