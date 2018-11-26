@@ -253,4 +253,12 @@ Do the same thing to `loadJsonFromFiles`.
 
 #### loadJson
 
-For `loadJson`, we again want to return a `Maybe<ReadingList?>`
+For `loadJson`, we again want to return a `Maybe<ReadingList>` but this time we will rely on the `switchIfEmpty` keyword to complete the logic.
+
+```kotlin
+    private fun loadJson(): Maybe<ReadingList> {
+        return loadJsonFromFiles()
+            .switchIfEmpty(loadJsonFromAssets())
+    }
+```
+
