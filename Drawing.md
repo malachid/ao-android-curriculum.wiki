@@ -63,4 +63,8 @@ Create a new class in your `ui` package called `CustomDivider`.
 
 We'll extend the `RecyclerView.ItemDecoration` class.
 
+[![onDraw Methods](https://github.com/malachid/ao-android-curriculum/wiki/images/drawable2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/drawable2.png)
+
+If you attempt to override any methods at that point, you will notice that we have a few `onDraw` methods available to us.
+
 # Advanced Graphics
