@@ -22,6 +22,42 @@ Each thread in the system is given a name.  We saw [some of these](Debugging#thr
 
 ## ANR
 
+An ANR (or Application Not Responding) happens when the delay is so great that your application does not respond to a request in a timely fashion (generally about 5 seconds).
+
+Let's introduce an arbitrary delay so that you can see how this happens.
+
+We'll add the code change inside `saveJson` to mimic a long write operation.
+
+Inside the `try` block, we will introduce a 20-second delay (it's taking a VERY long time to write!).
+
+```kotlin
+
+    private fun saveJson(readingList: ReadingList) {
+        try{
+            val writer = FileWriter(File(filesDir, JSON_FILE))
+            app.gson.toJson(readingList, writer)
+            writer.flush()
+            writer.close()
+
+            TimeUnit.SECONDS.sleep(20L)
+        }catch(e: Exception){
+            Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE",e)
+        }
+    }
+```
+
+> Note that this delay is _inside_ a try/catch block.
+
+Deploy your application.  You will see that you will see a mostly-blank screen for a long time, then it will eventually load.
+
+Why didn't it crash?
+
+Remember that the ANR is caused by failure to respond in time.  We need an additional event to be requested.
+
+Redeploy your application, but this time click the back button while the screen is mostly blank.  You will notice that the button stays highlighted before eventually the application throws up the ANR message.
+
+TODO-anr1
+
 # Background Thread
 
 ## Updating from the wrong thread
