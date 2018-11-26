@@ -58,6 +58,10 @@ Redeploy your application, but this time click the back button while the screen 
 
 [![ANR](https://github.com/malachid/ao-android-curriculum/wiki/images/anr1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/anr1.png)
 
+At this stage, it is up to the user whether to wait or close your application.  Some users will wait, in which case your application will continue.  Unfortunately, since applications that have this kind of problem tend to have it repeatedly, I think most people will just click close and some will even give you a negative review.
+
+If they do, Google will report the crash in your dashboard and it is up to you to figure out why it is happening.
+
 # Background Thread
 
 ## Updating from the wrong thread
