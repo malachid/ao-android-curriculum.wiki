@@ -16,13 +16,44 @@ Let's consider a real world example.  How about we customize your reading list?
 
 Android allows us to specify drawable resources in XML.
 
-Right-click on your `res/drawable` folder and choose `New | Drawable resource file`. 
+### colors.xml
+First, let's define a couple colors.  Open your `colors.xml`.  Add these
+```xml
+    <color name="cornflower">#6495ed</color>
+    <color name="lightGray">#d3d3d3</color>
+    <color name="hanBlue">#446ccf</color>
+```
+### bg_title.xml
+
+Now, right-click on your `res/drawable` folder and choose `New | Drawable resource file`. 
 
 [![XML Drawables](https://github.com/malachid/ao-android-curriculum/wiki/images/drawable1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/drawable1.png)
 
 Name it `bg_title.xml` and click `OK`.
 
+It may start you in `Design` mode. Switch to `Text` mode. We're going to replace the XML.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:startColor="@color/cornflower"
+        android:centerColor="@color/lightGray"
+        android:endColor="@color/hanBlue"
+        android:angle="90"/>
+    <corners
+        android:radius="0dp"/>
+</shape>
+```
 
+### item_title.xml
+
+Open your `item_title.xml` and  add a new background element to the TextView:
+```xml
+android:background="@drawable/bg_title"
+```
+> Remember that auto-complete it your friend.
+
+Deploy and see the change.
 
 # onDraw
 
