@@ -122,6 +122,8 @@ This error tells us `CalledFromWrongThreadException: Only the original thread th
 
 So, we can't just always use the background threads either.  While we usually want to do any processing in a background thread, we often have to update the UI from the `main` thread.
 
+Go ahead and remove the new `thread` block.
+
 ## Handler
 
 # AsyncTask
