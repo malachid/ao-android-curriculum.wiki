@@ -69,6 +69,14 @@ If you attempt to override any methods at that point, you will notice that we ha
 
 Select all of the `ItemDecoration` methods, make sure `Copy Javadoc` is selected and click `OK`.
 
+[![Deprecated Methods](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing3.png)
 
+Remove any method that has a strikethrough on it.  You should be left with only 3 methods.
+
+```kotlin
+override fun onDrawOver(c: Canvas, parent: RecyclerView, state: RecyclerView.State)
+override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State)
+override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State)
+```
 
 # Advanced Graphics
