@@ -90,6 +90,14 @@ with
 addItemDecoration(CustomDivider())
 ```
 
-Enable `Logcat` and watch for your `ReadingListApp` tag.  Deploy your application and scroll through the reading list.
+Enable `Logcat` and watch for your `ReadingListApp` tag.  
+
+Deploy your application and scroll through the reading list.
+
+What did you notice?
+
+These methods get called so frequently, we want to make sure that they execute very fast.  There is more to it than that.  Any memory leak in this code can also skyrocket quickly.
+
+
 
 # Advanced Graphics
