@@ -100,33 +100,5 @@ These methods get called so frequently, we want to make sure that they execute v
 
 Open your `CustomDivider`.
 
-#### getItemOffsets
-
-First, let's adjust our `getItemOffsets`.  If you copied the Javadoc, read through it first.
-
-```kotlin
-    override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
-        Log.d(ReadingListApp.TAG, "getItemOffsets called")
-
-        // Let `super` setup the defaults
-        super.getItemOffsets(outRect, view, parent, state)
-
-        // We don't want a divider above the top row
-        if (parent.getChildAdapterPosition(view) == 0) return
-
-        // Let's match the parent padding
-        outRect.left = parent.paddingLeft
-        outRect.right = parent.width - parent.paddingRight
-
-        // Add space for our divider
-        outRect.top = 100 // arbitrary at the moment
-    }
-```
-
-Here we are making sure we respect the left/right padding.  We avoid adding anything before the first item.  Currently, we are adding an arbitrarily large blank space for a divider.
-
-Deploy your application to see that.
-
-
 
 # Advanced Graphics
