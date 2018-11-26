@@ -6,7 +6,7 @@ Do some processing on the background thread then update the UI thread.
   * [ANR](#ANR)
 * [Background Thread](#Background-Thread)
   * [CalledFromWrongThreadException](#CalledFromWrongThreadException)
-  * [Handler](#Handler)
+    * [Handler](#Handler)
 * [AsyncTask](#AsyncTask)
 * [RxJava](#RxJava)
 
@@ -124,7 +124,7 @@ So, we can't just always use the background threads either.  While we usually wa
 
 Before we remove that temporary block...
 
-## Handler
+### Handler
 
 One possible way of throwing items onto the UI queue is using the `Handler`.  While it _can_ be used for background threads, it's generally used for the UI thread.
 
@@ -160,6 +160,8 @@ In logcat, you'll see
 Seems simple enough.  Let's look at a couple of different ways to handle this.
 
 Remove the `thread` block as well as the `handler` variable.
+
+> Don't forget to Optimize Imports whenever you remove blocks of code.
 
 # AsyncTask
 
