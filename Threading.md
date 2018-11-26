@@ -165,4 +165,14 @@ Remove the `thread` block as well as the `handler` variable.
 
 # AsyncTask
 
+Another possible method that used to be popular was the `AsyncTask`.  While we will not walk through an example of using it, we will briefly discuss it in case you run into it while examining legacy code.
+
+You would extend `AsyncTask` and provide a code block that would execute first on the UI thread, then another code block on a background thread, then another code block on the UI thread.
+
+The common use case was downloading data from the internet in the background thread, then updating the UI on the UI thread.
+
+Unfortunately, common patterns of usage led to unnecessary calls on the UI thread (remember what happens when it gets clogged up?) as well as calls being made on objects that no longer existed (because the network calls took so long to execute).
+
+If you run into it in legacy code, I would highly recommend tagging it for refactoring.  If you would like more information on `AsyncTask` you can review the [JavaDocs](https://developer.android.com/reference/android/os/AsyncTask).
+
 # RxJava
