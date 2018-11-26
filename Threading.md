@@ -56,7 +56,7 @@ Remember that the ANR is caused by failure to respond in time.  We need an addit
 
 Redeploy your application, but this time click the back button while the screen is mostly blank.  You will notice that the button stays highlighted before eventually the application throws up the ANR message.
 
-TODO-anr1
+[![ANR](https://github.com/malachid/ao-android-curriculum/wiki/images/anr1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/anr1.png)
 
 # Background Thread
 
