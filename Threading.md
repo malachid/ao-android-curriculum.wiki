@@ -292,5 +292,90 @@ Admittedly, this code snippet seems longer.  It is, however, doing a lot more.
 
 Here, we are using `RxAndroid` to specify that we want to load the json on a new background thread, but call the onSuccess method on the main UI thread.  If we successfully load _either_ of the json files, we log it, update the adapter and save it.  If there is an error, we are currently logging it and showing a snackbar at the bottom of the page.  If we fail to load any books, but there is no error (we are currently swallowing them after all) then it will just log a warning.
 
-Now, this exposes an interesting issue.  Other than the first time, we are loading the cached copy, then immediately re-saving over the top of it with an exact copy.  That's not ideal.  Wouldn't it be better if we only saved over the top when it has changed?
+#### saveJson
 
+You'll notice that we are still saving the json on the UI thread.  Let's change that.
+
+Looking at our `saveJson` method, we take a parameter, but don't return anything.  What we will want to use for this is `Completable` which allows us to specify success/error.
+
+```kotlin
+    private fun saveJson(readingList: ReadingList): Completable {
+        return try{
+            val writer = FileWriter(File(filesDir, JSON_FILE))
+            app.gson.toJson(readingList, writer)
+            writer.flush()
+            writer.close()
+            Completable.complete()
+        }catch(e: Exception){
+            Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE",e)
+            Completable.error(e)
+        }
+    }
+```
+We just specify that we are `complete` or that there was an `error` (as well as update the return type).
+
+We call this from two places.  
+
+#### onCreate
+
+```kotlin
+                    saveJson(it)
+                        .subscribeOn(Schedulers.newThread())
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribe()
+```
+We're already logging the failure, so we won't do any extra handling here.  Worst case scenario, next time we start the app it starts with the same content it did this time.
+
+#### onActivityResult
+
+In `onActivityResult` it's a different story.  If we fail to save the changes, then that book won't exist the next time we launch the app.  In this case, we will show a snackbar if there is an error, and we will only add the book to the UI if it succeeded.
+
+```kotlin
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        // We ignore any other request we see
+        if (requestCode == EDIT_REQUEST_CODE || requestCode == NEW_REQUEST_CODE) {
+            // We ignore any canceled result
+            if (resultCode == Activity.RESULT_OK) {
+                // Grab the books from the data
+                val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
+                val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
+                if (edited != null) {
+                    // Grab the old reading list since it is read-only
+                    viewAdapter.readingList?.let { oldReadingList ->
+                        // Create a new ReadingList
+                        val newReadingList = ReadingList(
+                            title = oldReadingList.title,
+                            books = oldReadingList.books
+                                .toMutableList()
+                                .filterNot {
+                                    it.title == source?.title
+                                    && it.author == source?.author
+                                    && it.year == source?.year
+                                }.plus(edited)
+                                .toList()
+                        )
+                        // Save the results
+                        saveJson(newReadingList)
+                            .subscribeOn(Schedulers.newThread())
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .subscribeBy(
+                                onComplete = {
+                                    // And update our view
+                                    viewAdapter.readingList = newReadingList
+                                },
+                                onError = {
+                                    it.message?.let {
+                                        Snackbar.make(binding.recycler, it, Snackbar.LENGTH_LONG)
+                                            .show()
+                                    }
+                                }
+                            )
+                    }
+                }
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+```
+
+Now, this introduces an interesting side effect.  If it takes a long time to save the file, it would then take a long time for their newly edited book to appear in the list.  A better approach would probably be to add it with some indicator that it is pending; then update it once it is complete.  We'll leave that as an exercise for you to do at your leisure.
