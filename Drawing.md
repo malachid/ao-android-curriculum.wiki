@@ -57,5 +57,10 @@ Deploy and see the change.
 
 # onDraw
 
+Let's try some custom drawing.
+
+Create a new class in your `ui` package called `CustomDivider`.
+
+We'll extend the `RecyclerView.ItemDecoration` class.
 
 # Advanced Graphics
