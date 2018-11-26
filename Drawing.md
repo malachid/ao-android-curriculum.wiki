@@ -79,4 +79,17 @@ override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State)
 override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State)
 ```
 
+Before we go too far off in the weeds, let's understand when these are called.  Add a log message to each function to tell you that the function was called.
+
+In your `BookListActivity` replace this line:
+```kotlin
+addItemDecoration(DividerItemDecoration(this@BookListActivity, DividerItemDecoration.VERTICAL))
+```
+with
+```kotlin
+addItemDecoration(CustomDivider())
+```
+
+Enable `Logcat` and watch for your `ReadingListApp` tag.  Deploy your application and scroll through the reading list.
+
 # Advanced Graphics
