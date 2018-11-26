@@ -111,12 +111,12 @@ First, let's adjust our `getItemOffsets`.  If you copied the Javadoc, read throu
         // Let `super` setup the defaults
         super.getItemOffsets(outRect, view, parent, state)
 
-        val left = parent.paddingLeft
-        val right = parent.width - parent.paddingRight
-        val position = parent.getChildAdapterPosition(view)
-
         // We don't want a divider above the top row
-        if (position == 0) return
+        if (parent.getChildAdapterPosition(view) == 0) return
+
+        // Let's match the parent padding
+        outRect.left = parent.paddingLeft
+        outRect.right = parent.width - parent.paddingRight
 
         // Add space for our divider
         outRect.top = 100 // arbitrary at the moment
