@@ -261,13 +261,20 @@ For `loadJson`, we again want to return a `Maybe<ReadingList>` but this time we 
             .switchIfEmpty(loadJsonFromAssets())
     }
 ```
+#### Disposable
+
+We are going to add a variable to hold a `Disposable`.
+```kotlin
+private var loadJsonDisposable: Disposable? = null
+```
+We'll get to this in just a moment.
 
 #### onCreate
 
 Now we need to update our `onCreate` to utilize the new method.
 
 ```kotlin
-        loadJson()
+        loadJsonDisposable = loadJson()
             .subscribeOn(Schedulers.newThread())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribeBy(
@@ -291,6 +298,21 @@ Now we need to update our `onCreate` to utilize the new method.
 Admittedly, this code snippet seems longer.  It is, however, doing a lot more.
 
 Here, we are using `RxAndroid` to specify that we want to load the json on a new background thread, but call the onSuccess method on the main UI thread.  If we successfully load _either_ of the json files, we log it, update the adapter and save it.  If there is an error, we are currently logging it and showing a snackbar at the bottom of the page.  If we fail to load any books, but there is no error (we are currently swallowing them after all) then it will just log a warning.
+
+Note that we assign the return value to our `loadJsonDisposable`?
+
+#### onDestroy
+
+Override `onDestroy`
+
+If that variable is set, we want to dispose of it.   This allows us to tell the system we no longer care about the results of that file being loaded if we are shutting down.
+
+```kotlin
+    override fun onDestroy() {
+        loadJsonDisposable?.dispose()
+        super.onDestroy()
+    }
+```
 
 #### saveJson
 
