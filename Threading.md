@@ -193,3 +193,64 @@ There are multiple Rx libraries available to us.
 * [RxAndroid](https://github.com/ReactiveX/RxAndroid) - Android specific extensions, like the `mainThread`
 * [RxBinding](https://github.com/JakeWharton/RxBinding) - Android UI specific extensions
 
+### build.gradle
+
+To get started, let's update our module-level `build.gradle`.
+```gradle
+    implementation "io.reactivex.rxjava2:rxjava:2.2.4"
+    implementation 'io.reactivex.rxjava2:rxkotlin:2.3.0'
+    implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
+```
+We won't be using the RxBinding at this time.
+
+Sync your project.
+
+### BookListActivity
+
+One of the biggest advantages of using Rx is the ability to chain events.  Let's try that out by making our load functions happen on a background thread. Of course, we'll have to switch back to the UI thread before we update the UI.
+
+Open `BookListActivity`.
+
+We're going to be modifying multiple methods here, so let's walk through them one at a time.
+
+#### loadJsonFromAssets
+
+Let's start with `loadJsonFromAssets`. Currently, this is called from the UI thread, which means we are reading this XML file on the UI thread.  That's unfortunate. Let's fix that.
+
+First, we we will change our return type.  Instead of returning a raw `ReadingList?` we want to return a `Maybe<ReadingList>`.  The `Maybe` rx class signifies that it might return 0 elements, 1 element or an error.
+
+Once we do that, we need to update our implementation to return a Maybe version.
+```kotlin
+    private fun loadJsonFromAssets(): Maybe<ReadingList> {
+        return try{
+            val reader = InputStreamReader(assets.open(JSON_FILE))
+            Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
+        } catch (e: Exception) {
+            Log.d(ReadingListApp.TAG, "Failed to load Json from assets/$JSON_FILE",e)
+            Maybe.empty<ReadingList>()
+        }
+    }
+```
+> You wouldn't normally swallow errors, but we explicitly do not want an error here killing the application.  If we wanted to throw an error instead, we could use `Maybe.error`.
+
+How is this version different than the previous version?  This version will allow us to control the threading.  We will see that shortly.
+
+#### loadJsonFromFiles
+
+Do the same thing to `loadJsonFromFiles`.
+
+```kotlin
+    private fun loadJsonFromFiles(): Maybe<ReadingList> {
+        return try {
+            val reader = FileReader(File(filesDir, JSON_FILE))
+            Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
+        } catch (e: Exception) {
+            Log.d(ReadingListApp.TAG, "Failed to load Json from files/$JSON_FILE",e)
+            Maybe.empty<ReadingList>()
+        }
+    }
+```
+
+#### loadJson
+
+For `loadJson`, we again want to return a `Maybe<ReadingList?>`
