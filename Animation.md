@@ -28,7 +28,7 @@ Right-click on your `res/layout/activity_edit_book.xml` and choose `Copy`.
 
 Right-click on your `res/layout` folder and choose `Paste`.
 
---todo fragment1--
+[![Copy Fragment](https://github.com/malachid/ao-android-curriculum/wiki/images/fragment1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/fragment1.png)
 
 Enter `fragment_edit_book.xml` and click `OK`.
 
