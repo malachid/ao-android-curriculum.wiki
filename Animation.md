@@ -417,7 +417,7 @@ Instead, we will create a static method to be called.  This is similar to what w
         val PARAM_SOURCE_BOOK = "${EditBookFragment::class.java}.name::source"
 
         @JvmStatic
-        fun newInstance(app: ReadingListApp, source: Book?): EditBookFragment {
+        fun newInstance(app: ReadingListApp, source: Book? = null): EditBookFragment {
             return EditBookFragment().apply {
                 arguments = Bundle().also { bundle ->
                     source?.let { book ->
@@ -436,7 +436,7 @@ private val paramSource: String? by lazy { arguments?.getString(PARAM_SOURCE_BOO
 private val sourceBook: Book? by lazy { app?.gson?.fromJson(paramSource, Book::class.java) }
 ```
 
-Continuing to copy over the logic from `onCreate`
+Continuing to copy over the logic from `onCreate` into `onCreateView`.
 ```kotlin
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_edit_book, container,false)
@@ -512,6 +512,74 @@ Since the `Context` and thus the `app` could be null, we have to account for tha
 
 Before, we used `.add` to put our current fragment into the `R.id.container`.  Now we will use `.replace` to swap it out for the editing page.  We are also using `.addToBackstack` so that our `popBackStack` will allow us to return to this page.
 
+Let's continue copying from `BookListActivity` to `BookListV2Activity`.
+
+As we start to copy our setup from `onCreate` into `onCreateView`, we'll notice that we are using the `Context`.  What's the best way of handling that?
+
+We'll setup some variables and initialize them in `onAttach`.
+
+```kotlin
+    private var viewManager: RecyclerView.LayoutManager? = null
+    private var customDivider: CustomDivider? = null
+...
+    override fun onAttach(context: Context?) {
+        super.onAttach(context)
+        context?.let {
+            app = it.applicationContext as? ReadingListApp
+            bookListService = app?.bookListService
+            viewManager = LinearLayoutManager(it)
+            customDivider = CustomDivider(context = it)
+        }
+    }
+```
+We make sure to check them for null when we reference them
+```kotlin
+        binding.recycler.apply {
+            setHasFixedSize(true)
+            viewManager?.let {  layoutManager = it }
+            customDivider?.let { addItemDecoration(it) }
+            adapter = viewAdapter
+        }
+```
+For the FAB, we want to mimic what we did for our `bookClicked` listener above
+```kotlin
+        binding.fab.setOnClickListener {
+            app?.let { readingListApp ->
+                childFragmentManager
+                    .beginTransaction()
+                    .replace(R.id.container, EditBookFragment.newInstance(app = readingListApp))
+                    .addToBackStack(null)
+                    .commit()
+            }
+        }
+```
+To monitor for books being loaded, we want to add our disposal variable
+```kotlin
+private var disposable: Disposable? = null
+```
+Then watch the `BehaviorSubject` for changes and update our `viewAdapter`.
+```kotlin
+        bookListService?.let { service ->
+            disposable = service.readingList
+                .toFlowable(BackpressureStrategy.LATEST)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe {
+                    Log.i(ReadingListApp.TAG, "${it.books.size} books loaded")
+                    viewAdapter.readingList = it
+                }
+        }
+```
+And lastly, make sure to dispose of it when we don't need it anymore.
+```kotlin
+    override fun onDetach() {
+        super.onDetach()
+        disposable?.dispose()
+        customDivider = null
+        viewManager = null
+        bookListService = null
+        app = null
+    }
+```
 
 # Cross Fades
 # Animating between layouts
