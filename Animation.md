@@ -433,8 +433,62 @@ You'll notice that we added a `@JvmStatic`.  This is a Kotlin annotation that te
 To retrieve the value, we add a couple more variables.
 ```kotlin
 private val paramSource: String? by lazy { arguments?.getString(PARAM_SOURCE_BOOK) }
-private val source: Book? by lazy { app?.gson?.fromJson(paramSource, Book::class.java) }
+private val sourceBook: Book? by lazy { app?.gson?.fromJson(paramSource, Book::class.java) }
 ```
+
+Continuing to copy over the logic from `onCreate`
+```kotlin
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_edit_book, container,false)
+        sourceBook?.let {
+            binding.book = EditableBook(source = it)
+        } ?: let {
+            binding.book = EditableBook()
+        }
+        return binding.root
+    }
+```
+Copy logic from `onCreateOptionsMenu` (note the signature is different)
+```kotlin
+    override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater?) {
+        inflater?.inflate(R.menu.menu_edit_book, menu)
+    }
+```
+
+Our `onOptionsItemSelected` will use the same _concept_ as before, but in a slightly different way.
+```kotlin
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return when(item?.itemId) {
+            R.id.action_save -> {
+                binding.book?.let { editableBook ->
+                    bookListService?.let { service ->
+                        service.edit(
+                            source = editableBook.source,
+                            edited = editableBook.edited()
+                        )
+                            .subscribeOn(Schedulers.newThread())
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .subscribeBy(
+                                onComplete = {
+                                    // It's updated, so we are done
+                                    childFragmentManager.popBackStack()
+                                },
+                                onError = { t ->
+                                    t.message?.let { msg ->
+                                        Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG)
+                                            .show()
+                                    }
+                                }
+                            )
+                    }
+                }
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+```
+If we successfully edit the book, we `popBackStack`, ie return back to the previous screen.  This is basically hitting the back arrow.
 
 #### Back to BookListFragment
 
