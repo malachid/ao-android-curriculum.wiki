@@ -430,9 +430,10 @@ Instead, we will create a static method to be called.  This is similar to what w
 ```
 You'll notice that we added a `@JvmStatic`.  This is a Kotlin annotation that tells the compiler to make sure it can be called statically from Java code as well.
 
-To retrieve the value, we add another variable.
+To retrieve the value, we add a couple more variables.
 ```kotlin
 private val paramSource: String? by lazy { arguments?.getString(PARAM_SOURCE_BOOK) }
+private val source: Book? by lazy { app?.gson?.fromJson(paramSource, Book::class.java) }
 ```
 
 #### Back to BookListFragment
