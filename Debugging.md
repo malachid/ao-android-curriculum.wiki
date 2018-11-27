@@ -361,7 +361,7 @@ Edit a book and confirm that the debugger doesn't interject.
 
 From the Toolbar, click on `Run | Attach debugger to Android process`. It's probably at the bottom of the menu.
 
---TODO debugging13--
+[![Attach Debugger](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging13.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging13.png)
 
 It should auto-select your application.  If not, select it.
 
