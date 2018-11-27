@@ -137,8 +137,61 @@ Since we have one method that will draw "under" and one that will draw "over", l
     }
 ```
 
-Here we setup two `Paint` objects and set the "under" one to BLUE and the "over" one to WHITE.  We are setting the thickness of the BLUE one to 5.5 dp and the WHITE one to 1/3rd of that.  Since both will be centered, the end result will be a WHITE line centered within a thicker BLUE line.
+Here we setup two `Paint` objects and set the "under" one to BLUE and the "over" one to WHITE.  We are setting the thickness of the BLUE one to 5.5 [dp](Basic-UI#ic_launcherpng-ic_launcher_roundpng-hdpi-mdpi-xhdpi-xxhdpi-xxxhdpi) and the WHITE one to 1/3rd of that.  Since both will be centered, the end result will be a WHITE line centered within a thicker BLUE line.
 
+#### getItemOffsets
 
+Let's start by updating our `getItemOffsets`.  We only want a line between items, not above or below our list.
+```kotlin
+    override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+        val position = parent.getChildAdapterPosition(view)
+
+        // and add a separator to any view but the first or last one
+        when {
+            position == 0 -> outRect.setEmpty()
+            position >= state.itemCount -> outRect.setEmpty()
+            else -> outRect.set(0, 0, 0, thickness.toInt())
+        }
+    }
+```
+The IDE will show you that this is `outRect.set(left, top, right, bottom)`.`
+
+#### drawLines, onDraw, onDrawOver
+
+Since both `onDraw` and `onDrawOver` are going to draw a centered line, and the only difference is the paint color... let's simplify rather than duplicate.
+
+First, we'll create a generic method that also takes a `Paint` variable.
+
+```kotlin
+    private fun drawLines(c: Canvas, parent: RecyclerView, paint: Paint) {
+        // this will iterate over every visible view
+        for (i in 1 until parent.childCount - 1) {
+            // get the view
+            val view = parent.getChildAt(i)
+
+            // and finally draw the separator
+            c.drawLine(view.left.toFloat(),
+                view.bottom.toFloat() + center,
+                view.right.toFloat(),
+                view.bottom.toFloat() + center,
+                paint)
+        }
+    }
+```
+Of note here is our for loop skips the first and last item.   The `c.drawLine(startX, startY, stopX, stopY, paint)` wants us to specify the center.  If startY and stopY are different, you will get a diagonal line. We are specifying that the startY/stopY should be below the previous view, at the center of our thickness.
+
+Now we can implement our `onDraw` and `onDrawOver`
+```kotlin
+    override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+        drawLines(c, parent, underPaint)
+    }
+
+    override fun onDrawOver(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+        drawLines(c, parent, overPaint)
+    }
+```
+Deploy your application.
+
+Note the lack of divider at the top and bottom of the list.
 
 # Advanced Graphics
