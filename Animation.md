@@ -368,7 +368,83 @@ And then set them up when the Fragment is attached.  Make sure to override the c
 ```
 It is important to understand that the `context` _can_ be null.  It's quite unfortunate and annoying.  If it is, we will simply not be able to setup our variables.  It's because of this that we can not use `lateinit`.  If we specify that the variables are `lateinit`, they must be initialized.  If the `context` is null, how would we do so?
 
+> If we were using dependency injection, we would just `@Inject val bookListService: BookListService` and be done with it -- but that is a talk in itself.
 
+#### Back to EditBookFragment
+
+Add the same variables and `onAttach` method to `EditBookFragment`.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.ui
+
+import android.content.Context
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
+import com.aboutobjects.curriculum.readinglist.R
+import com.aboutobjects.curriculum.readinglist.ReadingListApp
+import com.aboutobjects.curriculum.readinglist.databinding.FragmentEditBookBinding
+import com.aboutobjects.curriculum.readinglist.service.BookListService
+
+class EditBookFragment: Fragment() {
+
+    private var app: ReadingListApp? = null
+    private var bookListService: BookListService? = null
+    private lateinit var binding: FragmentEditBookBinding
+
+    override fun onAttach(context: Context?) {
+        super.onAttach(context)
+        app = context?.applicationContext as? ReadingListApp
+        bookListService = app?.bookListService
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_edit_book, container,false)
+        return binding.root
+    }
+}
+```
+
+We need a way to create an instance of this class with for a specified `Book`.  While we _could_ use the constructor, that causes problems when the system attempts to recreate the UI (say on low memory or rotation).
+
+Instead, we will create a static method to be called.  This is similar to what we did earlier for the `Intent`.
+
+```kotlin
+    companion object {
+        val PARAM_SOURCE_BOOK = "${EditBookFragment::class.java}.name::source"
+
+        @JvmStatic
+        fun newInstance(app: ReadingListApp, source: Book?): EditBookFragment {
+            return EditBookFragment().apply {
+                arguments = Bundle().also { bundle ->
+                    source?.let { book ->
+                        bundle.putString(PARAM_SOURCE_BOOK, app.gson.toJson(book))
+                    }
+                }
+            }
+        }
+    }
+```
+You'll notice that we added a `@JvmStatic`.  This is a Kotlin annotation that tells the compiler to make sure it can be called statically from Java code as well.
+
+To retrieve the value, we add another variable.
+```kotlin
+private val paramSource: String? by lazy { arguments?.getString(PARAM_SOURCE_BOOK) }
+```
+
+#### Back to BookListFragment
+
+Continuing to copy functionality over, we copy over our `viewAdapter`.
+```kotlin
+    private val viewAdapter = ReadingListAdapter(
+        bookClicked = {
+            // @TODO 
+        }
+    )
+```
 
 # Cross Fades
 # Animating between layouts
