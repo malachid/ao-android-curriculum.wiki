@@ -305,7 +305,7 @@ Next, we'll grab the logic that was in both `loadJson()` and `onCreate`.
             )
     }
 ```
-This will get executed before we have any UI, so we are not showing any UI errors. The `onSuccess` might look a little weird.  Here we are using a method reference shortcut to call `readingList.onNext(it)`.  We can't do the same thing for the logs because the parameters don't match.
+This might get executed before we have any UI, so we are not showing any UI errors. The `onSuccess` might look a little weird.  Here we are using a method reference shortcut to call `readingList.onNext(it)`.  We can't do the same thing for the logs because the parameters don't match.
 
 > You'll also notice that while we do grab the `loadDisposable`, we don't do anything with it.  We're grabbing it to keep the IDE from complaining, but there is no concept of application-level cleanup.  While there is a `onTerminate` function on our `ReadingListApp`, it will never get called in production.
 
