@@ -351,5 +351,24 @@ Lastly, let's copy the edit section from `onActivityResult` over.
 ```
 You might be wondering why we are stopping at the `save` call.  If you look at the original code, the next snippet updates the UI.  We will still want to do that in the caller.
 
+#### Back in BookListFragment
+
+Let's first create a couple variables to hold our new service.
+```kotlin
+    private var app: ReadingListApp? = null
+    private var bookListService: BookListService? = null
+```
+And then set them up when the Fragment is attached.  Make sure to override the correct method as there are two with the same name.
+```kotlin
+    override fun onAttach(context: Context?) {
+        super.onAttach(context)
+        app = context?.applicationContext as? ReadingListApp
+        bookListService = app?.bookListService
+    }
+```
+It is important to understand that the `context` _can_ be null.  It's quite unfortunate and annoying.  If it is, we will simply not be able to setup our variables.  It's because of this that we can not use `lateinit`.  If we specify that the variables are `lateinit`, they must be initialized.  If the `context` is null, how would we do so?
+
+
+
 # Cross Fades
 # Animating between layouts
