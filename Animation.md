@@ -236,9 +236,9 @@ In it, create a new class called `BookListService`.
 ```kotlin
 package com.aboutobjects.curriculum.readinglist.service
 
-import android.content.Context
+import com.aboutobjects.curriculum.readinglist.ReadingListApp
 
-class BookListService(context: Context) {
+class BookListService(val app: ReadingListApp) {
 }
 ```
 
@@ -247,9 +247,12 @@ class BookListService(context: Context) {
 Open your `ReadingListApp` and create a val for the new service.
 ```kotlin
     val bookListService: BookListService by lazy {
-        BookListService(this)
+        BookListService(app = this)
     }
 ```
+
+Now, we will copy a lot of the logic from the original `BookListActivity` into the new generic `BookListService`.
+
 
 # Cross Fades
 # Animating between layouts
