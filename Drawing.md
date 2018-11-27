@@ -110,5 +110,14 @@ These methods get called so frequently, we want to make sure that they execute v
 
 Open your `CustomDivider`.
 
+#### Reduce memory
+
+One of the ways we can reduce memory is by avoiding re-allocation of variables that don't change.  For example, instead of specifying a `Paint` object every single time the `onDraw` method is called, we can set it up once and re-use it on each call.
+
+Let's setup a couple variables to use.
+
+Since we have one method that will draw "under" and one that will draw "over", let's setup two sets of variables so that we can clearly see what is happening.
+
+
 
 # Advanced Graphics
