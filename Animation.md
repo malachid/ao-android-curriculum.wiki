@@ -104,5 +104,99 @@ class BookListFragment: Fragment() {
 }
 ```
 
+#### activity_book_list_v2.xml
+
+Create a new layout, `activity_book_list_v2.xml` with a `layout` root element.
+
+This one will be much simpler than our previous ones. It's just going to contain a single container.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+    <data>
+
+    </data>
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</layout>
+```
+
+Deploy your application to regenerate the binding files.
+
+#### BookListV2Activity
+
+Create a new `BookListV2Activity` in your `readinglist` package.
+
+This time, instead of extending `AppCompatActivity`, we will extend `FragmentActivity`.
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import androidx.fragment.app.FragmentActivity
+
+class BookListV2Activity: FragmentActivity() {
+}
+```
+Use the Quick Fix to add the activity to the manifest.
+
+#### AndroidManifest.xml
+
+Open your `AndroidManifest.xml` and copy the `intent-filter` from `.BookListActivity` to `.BookListV2Activity`.
+```xml
+        <activity android:name=".BookListV2Activity" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+```
+
+#### build.gradle
+
+In your module-level `build.gradle` add another KTX dependency.
+```gradle
+implementation 'androidx.fragment:fragment-ktx:1.0.0'
+```
+
+This dependency gives us extensions for managing fragment transactions more cleanly.
+
+Sync your application.
+
+#### back in BookListV2Activity
+
+Override the `onCreate(savedInstanceState: Bundle?)` method.  There are a lot of `onCreate` methods, so make sure you grab the correct one.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import android.os.Bundle
+import android.util.Log
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.FragmentActivity
+import com.aboutobjects.curriculum.readinglist.databinding.ActivityBookListV2Binding
+import com.aboutobjects.curriculum.readinglist.ui.BookListFragment
+
+class BookListV2Activity: FragmentActivity() {
+    private lateinit var binding: ActivityBookListV2Binding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = DataBindingUtil.setContentView(this, R.layout.activity_book_list_v2)
+
+        savedInstanceState?.let {
+            Log.d(ReadingListApp.TAG, "UI already loaded")
+        } ?: let {
+            supportFragmentManager
+                .beginTransaction()
+                .add(R.id.container, BookListFragment())
+                .commitAllowingStateLoss()
+        }
+    }
+}
+```
+Most of this should look pretty familiar to you by now.  What we are adding is the `supportFragmentManager` section, based on the KTX component we just added.  Here, we are telling it to add a new instance of our `BookListFragment` to the `@+id/container` in our `activity_book_list_v2.xml`.
+
+
+
 # Cross Fades
 # Animating between layouts
