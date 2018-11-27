@@ -192,6 +192,8 @@ Now we can implement our `onDraw` and `onDrawOver`
 ```
 Deploy your application.
 
+[![Custom Dividers](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing4.png)
+
 Note the lack of divider at the top and bottom of the list.
 
 # Advanced Graphics
