@@ -1,6 +1,8 @@
 ### Goal
 Explore some basic animations.
 
+_**This page to be refactored.**_
+
 ### Table of Contents
 * [Card Flips](#Card-Flips)
 * [Cross Fades](#Cross-Fades)
