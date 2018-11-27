@@ -197,3 +197,14 @@ Deploy your application.
 Note the lack of divider at the top and bottom of the list.
 
 # Advanced Graphics
+
+This just scratches the surface of custom drawing.  If you are interested in more advanced graphic development, here are some additional resources to look into.
+
+* [Sceneform/ARCore](https://developers.google.com/ar/develop/java/sceneform/)
+> Sceneform makes it straightforward to render realistic 3D scenes in AR and non-AR apps, without having to learn OpenGL.
+* [OpenGL](https://developer.android.com/guide/topics/graphics/opengl)
+> OpenGL is a cross-platform graphics API that specifies a standard software interface for 3D graphics processing hardware.
+* [Vulkan](https://developer.android.com/ndk/guides/graphics/)
+> Vulkan is a low-overhead, cross-platform API for high-performance, 3D graphics.
+* [LWJGL](https://github.com/LWJGL/android-test)
+> LWJGL is a Java library that enables cross-platform access to popular native APIs useful in the development of graphics (OpenGL, Vulkan), audio (OpenAL) and parallel computing (OpenCL) applications.
