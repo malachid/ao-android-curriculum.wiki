@@ -22,6 +22,8 @@ The Fragment design allows us to have one or more active at the same time.  We e
 
 Why does this matter?  Well, in our case specifically, we are going to ask the Fragment Manager to show the animation when switching between two fragments.
 
+Normally, you would refactor the activity to become a fragment; but in this case, we will make new classes to make it obvious what the differences are.
+
 #### fragment_edit_book.xml
 
 Right-click on your `res/layout/activity_edit_book.xml` and choose `Copy`.
