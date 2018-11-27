@@ -38,5 +38,23 @@ Enter `fragment_edit_book.xml` and click `OK`.
 
 Copy `activity_book_list.xml` to `fragment_book_list.xml`
 
+Deploy your application to regenerate binding files.
+
+#### EditBookFragment
+
+Now, it might be tempted to use the `New | Fragment | Fragment (Blank)` option here, but it adds a lot of unnecessary cruft that you don't need.  Let's do it by hand instead.
+
+Just like you've done before, create a new Kotlin class in your `ui` package called `EditBookFragment`. It will extend `Fragment`.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.ui
+
+import androidx.fragment.app.Fragment
+
+class EditBookFragment: Fragment() {
+}
+```
+
+
 # Cross Fades
 # Animating between layouts
