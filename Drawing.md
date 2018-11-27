@@ -118,6 +118,27 @@ Let's setup a couple variables to use.
 
 Since we have one method that will draw "under" and one that will draw "over", let's setup two sets of variables so that we can clearly see what is happening.
 
+```kotlin
+    private val overPaint = Paint()
+    private val underPaint = Paint()
+    private val thickness = TypedValue.applyDimension(
+        TypedValue.COMPLEX_UNIT_DIP,
+        5.5f,
+        context.resources.displayMetrics
+    )
+    private val center = thickness / 2
+
+    init {
+        overPaint.color = Color.WHITE
+        overPaint.strokeWidth = thickness / 3
+
+        underPaint.color = Color.BLUE
+        underPaint.strokeWidth = thickness
+    }
+```
+
+Here we setup two `Paint` objects and set the "under" one to BLUE and the "over" one to WHITE.  We are setting the thickness of the BLUE one to 5.5 dp and the WHITE one to 1/3rd of that.  Since both will be centered, the end result will be a WHITE line centered within a thicker BLUE line.
+
 
 
 # Advanced Graphics
