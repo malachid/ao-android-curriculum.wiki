@@ -141,9 +141,12 @@ Use the Quick Fix to add the activity to the manifest.
 
 #### AndroidManifest.xml
 
-Open your `AndroidManifest.xml` and copy the `intent-filter` from `.BookListActivity` to `.BookListV2Activity`.
+Open your `AndroidManifest.xml` and copy the `intent-filter` from `.BookListActivity` to `.BookListV2Activity`.  Let's also add a custom label to it.
+
 ```xml
-        <activity android:name=".BookListV2Activity" >
+        <activity
+            android:name=".BookListV2Activity"
+            android:label="ReadingList v2">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -196,7 +199,57 @@ class BookListV2Activity: FragmentActivity() {
 ```
 Most of this should look pretty familiar to you by now.  What we are adding is the `supportFragmentManager` section, based on the KTX component we just added.  Here, we are telling it to add a new instance of our `BookListFragment` to the `@+id/container` in our `activity_book_list_v2.xml`.
 
+Deploy your application.
 
+What do you see?
+
+Why do you think nothing has changed?
+
+#### Back in the AndroidManifest.xml
+
+Close the application and open your application drawer.  You'll notice there are currently two applications listed.  Currently, they live side-by-side, and either one can be run.  
+
+Open the `AndroidManifest.xml` and highlight the entire `intent-filter` block of code for the original `BookListActivity`.  Use `Ctrl+/` (or `Command+/` on a Mac) to comment out that block of code.
+
+Run your application.
+
+Ok, now only that one is active by default.
+
+> If you wanted to keep both active by default, you _could_ change your configuration under `Run | Edit Configurations` to specify which one should start up.
+
+### Decisions
+
+Before, where logic should exist was obvious.  Now, we have decisions to make.
+
+While it is clear that editing should be done in the `EditBookFragment`, should we read the `ReadingList` in the `BookListV2Activity` or in the `BookListFragment`?
+
+Surprisingly, it could be done either way and you will find that people will not always agree.  In fact, you might not agree with yourself a few months into the project.
+
+There may actually be another option for us.  What if neither does?
+
+#### BookListService
+
+Right-click on your `readinglist` package and create a `New | Package` called `service`.
+
+In it, create a new class called `BookListService`.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.service
+
+import android.content.Context
+
+class BookListService(context: Context) {
+}
+```
+
+> Note:  In a production application, it is recommended that you would use dependency injection using something like [Dagger](https://google.github.io/dagger/), but that is out of scope for this chapter.
+
+Open your `ReadingListApp` and create a val for the new service.
+```kotlin
+    val bookListService: BookListService by lazy {
+        BookListService(this)
+    }
+```
 
 # Cross Fades
 # Animating between layouts
