@@ -492,14 +492,26 @@ If we successfully edit the book, we `popBackStack`, ie return back to the previ
 
 #### Back to BookListFragment
 
-Continuing to copy functionality over, we copy over our `viewAdapter`.
+Continuing to copy functionality over, we are going to make a new version of our `viewAdapter`.
 ```kotlin
     private val viewAdapter = ReadingListAdapter(
-        bookClicked = {
-            // @TODO 
+        bookClicked = { book ->
+            app?.let { readingListApp ->
+                childFragmentManager
+                    .beginTransaction()
+                    .replace(R.id.container, EditBookFragment.newInstance(
+                        app = readingListApp,
+                        source= book))
+                    .addToBackStack(null)
+                    .commit()
+            }
         }
     )
 ```
+Since the `Context` and thus the `app` could be null, we have to account for that. 
+
+Before, we used `.add` to put our current fragment into the `R.id.container`.  Now we will use `.replace` to swap it out for the editing page.  We are also using `.addToBackstack` so that our `popBackStack` will allow us to return to this page.
+
 
 # Cross Fades
 # Animating between layouts
