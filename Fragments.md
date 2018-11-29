@@ -423,6 +423,16 @@ It is important to understand that the `context` _can_ be null.  It's quite unfo
 
 > If we were using dependency injection, we would just `@Inject val bookListService: BookListService` and be done with it -- but that is a talk in itself.
 
+We'll make sure to clean up when we are done.
+
+```kotlin
+    override fun onDetach() {
+        super.onDetach()
+        bookListService = null
+        app = null
+    }
+```
+
 #### newInstance
 
 
@@ -536,12 +546,14 @@ If we successfully edit the book, we `popBackStack`, ie return back to the previ
 
 ## BookListFragment
 
-#### Reference our Service
+#### Reference our Service and Fragment Manager
 
-Like with `EditBookFragment`, let's first create a couple variables to hold our new service.
+Like with `EditBookFragment`, let's first create a couple variables to hold our new service.  We'll also reference our Fragment Manager since we will be re-using it.
+
 ```kotlin
     private var app: ReadingListApp? = null
     private var bookListService: BookListService? = null
+    private var fragManager: FragmentManager? = null
 ```
 And then set them up when the Fragment is attached.  Make sure to override the correct method as there are two with the same name.
 ```kotlin
@@ -550,7 +562,18 @@ And then set them up when the Fragment is attached.  Make sure to override the c
         context?.let {
             app = it.applicationContext as? ReadingListApp
             bookListService = app?.bookListService
+            fragManager = (it as BookListV2Activity).supportFragmentManager
         }
+    }
+```
+Make sure to do our cleanup.
+```kotlin
+    override fun onDetach() {
+        super.onDetach()
+        disposable?.dispose()
+        bookListService = null
+        app = null
+        fragManager = null
     }
 ```
 
