@@ -24,5 +24,46 @@ Right-click on the new `animator` directory and choose `New | Animator resource 
 
 Give it a name of `card_flip_left_in.xml` and click `OK`.
 
+Copy over the snippet from the Android tutorial:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Before rotating, immediately set the alpha to 0. -->
+    <objectAnimator
+        android:valueFrom="1.0"
+        android:valueTo="0.0"
+        android:propertyName="alpha"
+        android:duration="0" />
+
+    <!-- Rotate. -->
+    <objectAnimator
+        android:valueFrom="-180"
+        android:valueTo="0"
+        android:propertyName="rotationY"
+        android:interpolator="@android:interpolator/accelerate_decelerate"
+        android:duration="@integer/card_flip_time_full" />
+
+    <!-- Half-way through the rotation (see startOffset), set the alpha to 1. -->
+    <objectAnimator
+        android:valueFrom="0.0"
+        android:valueTo="1.0"
+        android:propertyName="alpha"
+        android:startOffset="@integer/card_flip_time_half"
+        android:duration="1" />
+</set>
+```
+
+The IDE will give you an error because `@integer/card_flip_time_full` and `@integer/card_flip_time_half` are not defined.
+
+With a little bit of sleuthing, we can determine what the intention was for these values.  The AOSP [shows](https://android.googlesource.com/platform/development/+/01be9fd/samples/training/AnimationsDemo/res/values/integers.xml) that full should be 300 and half should be 150.
+
+#### integers.xml
+
+Let's create them.
+
+Click the `card_flip_time_full` and use the IDE Quick Fix to `Create integer value resource`.
+
+> Remember you can access the IDE quick-fix by clicking on the light bulb or pressing Alt+Enter ( Option+Enter on Mac) 
+
 # Cross Fades
 # Animating between layouts
