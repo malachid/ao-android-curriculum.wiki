@@ -1,5 +1,3 @@
-# This page to be refactored. - DO NOT USE YET
-
 ### Goal
 Explore some basic animations.
 
