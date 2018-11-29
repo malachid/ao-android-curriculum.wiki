@@ -52,6 +52,13 @@ Copy over the snippet from the Android tutorial:
         android:duration="1" />
 </set>
 ```
+There are three property changes that happen as part of this animation resource.  
+
+The first one changes the `alpha` (ie: transparency) from full (1.0) to none (0.0) with no delay (duration of 0).
+
+The second one rotates around the Y axis from -180 degrees to 0 degrees.  IE we are going to flip to the back of the card.
+
+The third one sets the alpha back to full, but with a duration, which means we'll see it happen.
 
 The IDE will give you an error because `@integer/card_flip_time_full` and `@integer/card_flip_time_half` are not defined.
 
