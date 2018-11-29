@@ -65,5 +65,14 @@ Click the `card_flip_time_full` and use the IDE Quick Fix to `Create integer val
 
 > Remember you can access the IDE quick-fix by clicking on the light bulb or pressing Alt+Enter ( Option+Enter on Mac) 
 
+[![Set value](https://github.com/malachid/ao-android-curriculum/wiki/images/anim2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/anim2.png)
+
+Set the value to `300`.  Note that this screen doesn't tell you which value you are editing, so if you are unsure, cancel and redo the process.
+
+Do the same process for the other value, setting it to `150`.
+
+To confirm what it created, Ctrl+Click on `card_flip_time_half` to open the new `integers.xml` file.
+
+
 # Cross Fades
 # Animating between layouts
