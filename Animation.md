@@ -162,5 +162,57 @@ Lastly, create the `card_flip_right_out.xml`.
 ```
 As you might expect, this one is similar to our second one, but uses -180 degrees instead of 180 degrees.
 
+### Update BookListFragment
+
+There are two places in `BookListFragment` where we call `beginTransaction`.  For each of them, we will want to specify our custom animation.
+
+#### our viewAdapter
+
+Update your `viewAdapter`
+```kotlin
+    private val viewAdapter = ReadingListAdapter(
+        bookClicked = { book ->
+            app?.let { readingListApp ->
+                fragManager?.let {
+                    it.beginTransaction()
+                        .setCustomAnimations(
+                            R.animator.card_flip_right_in,
+                            R.animator.card_flip_right_out,
+                            R.animator.card_flip_left_in,
+                            R.animator.card_flip_left_out)
+                    .replace(R.id.container, EditBookFragment.newInstance(
+                        app = readingListApp,
+                        source= book))
+                    .addToBackStack(null)
+                    .commit()
+                }
+            }
+        }
+    )
+```
+#### our FAB
+
+Update your `fab`
+
+```kotlin
+        binding.fab.setOnClickListener {
+            app?.let { readingListApp ->
+                fragManager?.let {
+                    it.beginTransaction()
+                        .setCustomAnimations(
+                            R.animator.card_flip_right_in,
+                            R.animator.card_flip_right_out,
+                            R.animator.card_flip_left_in,
+                            R.animator.card_flip_left_out)
+                    .replace(R.id.container, EditBookFragment.newInstance(app = readingListApp))
+                    .addToBackStack(null)
+                    .commit()
+                }
+            }
+        }
+```
+
+Deploy your application and edit a book.
+
 # Cross Fades
 # Animating between layouts
