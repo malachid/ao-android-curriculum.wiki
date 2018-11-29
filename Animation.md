@@ -304,4 +304,8 @@ We only want to show the new `pleaseWait` layout when we are saving.  In your `o
 binding.pleaseWait.visibility = View.GONE
 ```
 
+-- MALACHI TODO ADD CODE -- 
+
+[![Please Wait](https://github.com/malachid/ao-android-curriculum/wiki/images/anim3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/anim3.png)
+
 # Animating between layouts
