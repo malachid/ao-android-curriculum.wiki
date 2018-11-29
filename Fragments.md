@@ -423,6 +423,116 @@ It is important to understand that the `context` _can_ be null.  It's quite unfo
 
 > If we were using dependency injection, we would just `@Inject val bookListService: BookListService` and be done with it -- but that is a talk in itself.
 
+#### newInstance
+
+
+We need a way to create an instance of this class with for a specified `Book`.  While we _could_ use the constructor, that causes problems when the system attempts to recreate the UI (say on low memory or rotation).
+
+Instead, we will create a static method to be called.  This is similar to what we did earlier for the `Intent`.
+
+```kotlin
+    companion object {
+        val PARAM_SOURCE_BOOK = "${EditBookFragment::class.java}.name::source"
+
+        @JvmStatic
+        fun newInstance(app: ReadingListApp, source: Book? = null): EditBookFragment {
+            return EditBookFragment().apply {
+                arguments = Bundle().also { bundle ->
+                    source?.let { book ->
+                        bundle.putString(PARAM_SOURCE_BOOK, app.gson.toJson(book))
+                    }
+                }
+            }
+        }
+    }
+```
+You'll notice that we added a `@JvmStatic`.  This is a Kotlin annotation that tells the compiler to make sure it can be called statically from Java code as well.
+
+We are also passing in the `app` because, as a static context, the instance-level one does not exist yet.
+
+#### Retrieve the source book
+
+To retrieve the parameter value, we add a couple more variables.
+```kotlin
+private val paramSource: String? by lazy { arguments?.getString(PARAM_SOURCE_BOOK) }
+private val sourceBook: Book? by lazy { app?.gson?.fromJson(paramSource, Book::class.java) }
+```
+At this point, the `app` does exist.
+
+#### onCreate
+
+We will want to copy some logic over from `EditBookActivity.onCreate` into `EditBookFragment.onCreateView`.
+```kotlin
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_edit_book, container,false)
+        sourceBook?.let {
+            binding.book = EditableBook(source = it)
+        } ?: let {
+            binding.book = EditableBook()
+        }
+        return binding.root
+    }
+```
+
+#### onCreateOptionsMenu
+
+Copy logic from `onCreateOptionsMenu` (note the signature is different)
+```kotlin
+    override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater?) {
+        inflater?.inflate(R.menu.menu_edit_book, menu)
+    }
+```
+
+#### onActivityCreated
+
+Unlike before, we need to tell the system that we want to show those options, or our save icon will not appear.
+
+Add this to your `EditBookFragment`
+
+```kotlin
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        setHasOptionsMenu(true)
+    }
+```
+
+#### onOptionsItemSelected
+
+Our `onOptionsItemSelected` will use the same _concept_ as before, but in a slightly different way.
+
+```kotlin
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return when(item?.itemId) {
+            R.id.action_save -> {
+                binding.book?.let { editableBook ->
+                    bookListService?.let { service ->
+                        service.edit(
+                            source = editableBook.source,
+                            edited = editableBook.edited()
+                        )
+                            .subscribeOn(Schedulers.newThread())
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .subscribeBy(
+                                onComplete = {
+                                    // It's updated, so we are done
+                                    activity?.supportFragmentManager?.popBackStack()
+                                },
+                                onError = { t ->
+                                    t.message?.let { msg ->
+                                        Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG)
+                                            .show()
+                                    }
+                                }
+                            )
+                    }
+                }
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+```
+If we successfully edit the book, we `popBackStack`, ie return back to the previous screen.  This is basically hitting the back arrow.
 
 ## BookListFragment
 
