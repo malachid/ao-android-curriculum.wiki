@@ -113,11 +113,71 @@ class BookListFragment: Fragment() {
 }
 ```
 
-
 # Our v2 Activity
+
+While we are talking about changing from an Activity-based layout to a Fragment-based layout; we actually still need at least one Activity to launch our application.
+
 ## v2 Layout
+
+#### activity_book_list_v2.xml
+
+Create a new layout, `activity_book_list_v2.xml` with a `layout` root element.
+
+This one will be much simpler than our previous ones. It's just going to contain a single container.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+    <data>
+
+    </data>
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</layout>
+```
+
+Deploy your application to regenerate the binding files.
+
 ## BookListV2Activity
+
+#### BookListV2Activity
+
+And for the class to represent that layout, create a new `BookListV2Activity` in your `readinglist` package.
+
+We will once again extend `AppCompatActivity`, which in turn extends `FragmentActivity`.
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import androidx.appcompat.app.AppCompatActivity
+
+class BookListV2Activity: AppCompatActivity() {
+}
+```
+Use the Quick Fix to add the activity to the manifest.
+
 ## AndroidManifest
+
+#### AndroidManifest.xml
+
+Open your `AndroidManifest.xml` and copy the `intent-filter` from `.BookListActivity` to `.BookListV2Activity`. 
+
+```xml
+        <activity
+            android:name=".BookListV2Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+```
+Highlight the entire `intent-filter` block of code for the original `BookListActivity`.  Use `Ctrl+/` (or `Command+/` on a Mac) to comment out that block of code.
+
+> If you choose to keep both, you can add an `android:label` to the `activity` element to give them each different names in the phones' application drawer.
+
+> If you wanted to keep both active by default, you _could_ change your configuration under `Run | Edit Configurations` to specify which one should start up.  
+
+
 # supportFragmentManager
 ## BookListService
 # Completing the Fragments
