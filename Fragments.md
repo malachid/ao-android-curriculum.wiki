@@ -25,8 +25,26 @@ Why does this matter?  Well, in our case specifically, we are going to ask the F
 
 Normally, you would refactor the activity to become a fragment; but in this case, we will make new classes to make it obvious what the differences are.
 
-
 # Creating the Layouts
+
+Our layouts are exactly the same in both Activity-based and Fragment-based.  In a production app, you would just rename the file.  In our case, we will keep both around around so it's clear what the difference is between the two approaches.
+
+#### fragment_edit_book.xml
+
+Right-click on your `res/layout/activity_edit_book.xml` and choose `Copy`.
+
+Right-click on your `res/layout` folder and choose `Paste`.
+
+[![Copy Fragment](https://github.com/malachid/ao-android-curriculum/wiki/images/fragment1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/fragment1.png)
+
+Enter `fragment_edit_book.xml` and click `OK`.
+
+#### fragment_book_list.xml
+
+Copy `activity_book_list.xml` to `fragment_book_list.xml`
+
+Deploy your application to regenerate binding files.
+
 # Creating the Fragments
 # Our v2 Activity
 ## v2 Layout
