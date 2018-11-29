@@ -232,9 +232,103 @@ In the case where the `savedInstanceState` is `null`, we then request that the `
 
 Deploy your application.
 
-What do you see?
-
+We should probably make the new version do something?
 
 # Business Logic Decisions
+
+Before, where logic should exist was obvious.  Now, we have decisions to make.
+
+While it is clear that editing should be done in the `EditBookFragment`, should we read the `ReadingList` in the `BookListV2Activity` or in the `BookListFragment`?
+
+Surprisingly, it could be done either way and you will find that people will not always agree.  In fact, you might not agree with yourself a few months into the project.
+
+There may actually be another option for us.  What if neither class does?
+
 ## BookListService
+
+We are going to introduce the concept of a `BookListService`.  While it will not extend `android.app.Service`, it does have similar goals in mind.
+
+A typical Android `Service` is defined as `A Service is an application component that can perform long-running operations in the background, and it doesn't provide a user interface.`
+
+So while we are not extending that class, it is typical for developers to use the same terminology as the intention is clear to everyone.  If we were to call it `BookListUtil`, for example, it starts to become a kitchen sink that gets muddied with everything to do with book lists.
+
+So let's be clear.  Our `BookListService` will be for saving and loading of list of books; and will have no UI.
+
+#### service package
+
+Right-click on your `readinglist` package and create a `New | Package` called `service`.
+
+#### BookListService.kt
+
+In it, create a new class called `BookListService`.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.service
+
+import com.aboutobjects.curriculum.readinglist.ReadingListApp
+
+class BookListService(val app: ReadingListApp) {
+}
+```
+You will notice that we are passing in our `ReadingListApp` as a parameter.  This will serve as our UI-less `Context`.
+
+> Note:  In a production application, it is recommended that you would use dependency injection using something like [Dagger](https://google.github.io/dagger/), but that is out of scope for this chapter.
+
+#### ReadingListApp
+
+Open your `ReadingListApp` and create a val for the new service.
+```kotlin
+    val bookListService: BookListService by lazy {
+        BookListService(app = this)
+    }
+```
+The first time the `bookListService` is referenced, it will call the `BookListService` constructor.  If we remove the `by lazy`, it would be initialized immediately, probably before the UI is even loaded.
+
+### Copying Logic
+
+Now, we will copy a lot of the logic from the original `BookListActivity` into the new generic `BookListService`.  You'll want to have both classes open.
+
+#### JSON_FILE
+
+We'll copy the Json filename into `BookListService`.
+```kotlin
+    companion object {
+        const val JSON_FILE = "BooksAndAuthors.json"
+    }
+```
+#### BehaviorSubject
+
+Add a variable in `BookListService` to store the current reading list.
+```kotlin
+    val readingList: BehaviorSubject<ReadingList> = BehaviorSubject.create()
+```
+A `BehaviorSubject` allows us to cache the current value.  You can read the current value, or wait for a value to be set.
+
+#### loadXYZ functions
+
+Next, we'll grab our old `load..` functions from `BookListActivity`.  With some minor changes to the method names and the logs, add them to our `BookListService`.
+```kotlin
+    private fun loadFromAssets(): Maybe<ReadingList> {
+        return try{
+            val reader = InputStreamReader(app.assets.open(JSON_FILE))
+            Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
+        } catch (e: Exception) {
+            Log.d(ReadingListApp.TAG, "Failed to load Json from assets/${BookListService.JSON_FILE}",e)
+            Maybe.empty<ReadingList>()
+        }
+    }
+
+    private fun loadFromFiles(): Maybe<ReadingList> {
+        return try {
+            val reader = FileReader(File(app.filesDir, JSON_FILE))
+            Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
+        } catch (e: Exception) {
+            Log.d(ReadingListApp.TAG, "Failed to load Json from files/${BookListService.JSON_FILE}",e)
+            Maybe.empty<ReadingList>()
+        }
+    }
+```
+You'll also notice that we are referencing the `app` for the context.
+
+
 # Completing the Fragments
