@@ -46,6 +46,74 @@ Copy `activity_book_list.xml` to `fragment_book_list.xml`
 Deploy your application to regenerate binding files.
 
 # Creating the Fragments
+
+Just like before, we are going to create new classes to represent these layouts.
+
+#### EditBookFragment
+
+Now, it might be tempted to use the `New | Fragment | Fragment (Blank)` option here, but it adds a lot of unnecessary cruft that you don't need.  Let's do it by hand instead.
+
+Just like you've done before, create a new Kotlin class in your `ui` package called `EditBookFragment`. It will extend `Fragment`.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.ui
+
+import androidx.fragment.app.Fragment
+
+class EditBookFragment: Fragment() {
+}
+```
+For now, override the `onCreateView` method to reference our new layout.
+```kotlin
+package com.aboutobjects.curriculum.readinglist.ui
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
+import com.aboutobjects.curriculum.readinglist.R
+import com.aboutobjects.curriculum.readinglist.databinding.FragmentEditBookBinding
+
+class EditBookFragment: Fragment() {
+
+    private lateinit var binding: FragmentEditBookBinding
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_edit_book, container,false)
+        return binding.root
+    }
+}
+```
+
+#### BookListFragment
+
+Create a `BookListFragment` and do the same for `R.layout.fragment_book_list`.
+```kotlin
+package com.aboutobjects.curriculum.readinglist.ui
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
+import com.aboutobjects.curriculum.readinglist.R
+import com.aboutobjects.curriculum.readinglist.databinding.FragmentBookListBinding
+
+class BookListFragment: Fragment() {
+
+    private lateinit var binding: FragmentBookListBinding
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_book_list, container, false)
+        return binding.root
+    }
+}
+```
+
+
 # Our v2 Activity
 ## v2 Layout
 ## BookListV2Activity
