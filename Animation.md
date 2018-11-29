@@ -217,4 +217,91 @@ Deploy your application and edit a book.
 > You'll notice that only the reading list portion of the page swaps.  The title bar remains in place.  That's because the title bar is defined at the activity-level and the reading list is at the fragment level.
 
 # Cross Fades
+
+What if you would like to cross fade between two different views?
+
+For our application, let's look at the idea of providing some feedback while we are saving a book edit.
+
+#### fragment_edit_book.xml
+
+We'll start by editing `fragment_edit_book.xml`.  We want to wrap our existing `TableLayout` in a `FrameLayout`, like so...
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="book"
+            type="com.aboutobjects.curriculum.readinglist.model.EditableBook" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+...
+        </TableLayout>
+    </FrameLayout>
+</layout>
+```
+The easiest way to do that is to add the `FrameLayout` in, then cut-n-paste the `TableLayout` into it. The IDE will auto-adjust the formatting.
+
+While we are here, add an `id` to the `TableLayout`
+```xml
+android:id="@+id/details"
+```
+
+Inside the `FrameLayout`, but after the `TableLayout`, let's add a wait message.
+```xml
+        </TableLayout>
+
+        <LinearLayout
+            android:id="@+id/please_wait"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                style="@style/MyTitle"
+                android:text="Please wait..."
+                android:gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <ProgressBar
+                style="?android:progressBarStyleLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center" />
+        </LinearLayout>
+    </FrameLayout>
+```
+We are just creating a standalone layout that shows a text message and a progress bar.  The progress bar is getting its' style from the Android framework.
+
+Use the IDE Quick Fix to `Extract string resource` and name it `wait_title`.
+
+We've edited the XML, so redeploy to regenerate the binding classes.
+
+#### EditBookFragment
+
+Open your `EditBookFragment`. 
+
+Let's make a variable to hold the animation duration.
+```kotlin
+private var duration: Int = 0
+```
+Then in our `onCreateView`, we will grab the default value from the Android framework.
+```kotlin
+duration = resources.getInteger(android.R.integer.config_shortAnimTime)
+```
+
+We only want to show the new `pleaseWait` layout when we are saving.  In your `onCreateView` let's hide it temporarily
+```kotlin
+binding.pleaseWait.visibility = View.GONE
+```
+
 # Animating between layouts
