@@ -304,7 +304,7 @@ Add a variable in `BookListService` to store the current reading list.
 ```
 A `BehaviorSubject` allows us to cache the current value.  You can read the current value, or wait for a value to be set.
 
-#### loadXYZ functions
+#### loadFrom functions
 
 Next, we'll grab our old `load..` functions from `BookListActivity`.  With some minor changes to the method names and the logs, add them to our `BookListService`.
 ```kotlin
@@ -330,5 +330,77 @@ Next, we'll grab our old `load..` functions from `BookListActivity`.  With some 
 ```
 You'll also notice that we are referencing the `app` for the context.
 
+#### loadJson
+
+Next, we'll grab the logic that was in both `loadJson()` and `onCreate` and put them into a new `BookListService.init` block.
+```kotlin
+    init {
+        val loadDisposable = loadFromFiles()
+            .switchIfEmpty(loadFromAssets())
+            .subscribeOn(Schedulers.newThread())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribeBy(
+                onSuccess = readingList::onNext,
+                onError = { Log.w(ReadingListApp.TAG, "Error loading books", it) },
+                onComplete = { Log.w(ReadingListApp.TAG, "No books found") }
+            )
+    }
+```
+This function will get called when the class is initialized, so might get executed before we have any UI (depending on the `by lazy` above), so we are not showing any UI errors. Besides, remember that our Service does not use the UI.
+
+The `onSuccess` might look a little weird.  Here we are using a method reference shortcut to call `readingList.onNext(it)`.  We can't do the same thing for the logs because the parameters don't match.
+
+> You'll also notice that while we do grab the `loadDisposable`, we don't do anything with it.  We're grabbing it to keep the IDE from complaining, but there is no concept of application-level cleanup.  While there is a `onTerminate` function on our `ReadingListApp`, it will never get called in production.
+
+#### saveJson
+
+Next, we'll copy our `saveJson` function over and rename.
+```kotlin
+    fun save(readingList: ReadingList): Completable {
+        return try{
+            val writer = FileWriter(File(app.filesDir, BookListService.JSON_FILE))
+            app.gson.toJson(readingList, writer)
+            writer.flush()
+            writer.close()
+            this.readingList.onNext(readingList)
+            complete()
+        }catch(e: Exception){
+            Log.d(ReadingListApp.TAG, "Failed to save Json to files/${BookListService.JSON_FILE}",e)
+            error(e)
+        }
+    }
+```
+The one key difference here is that we are adding the `this.readingList.onNext(readingList)` before we return success.  This allows us to make sure they are in sync.
+
+#### onActivityResult
+
+Lastly, let's copy the edit section from `onActivityResult` over into a new `edit` function.
+
+```kotlin
+    fun edit(source: Book?, edited: Book): Completable {
+        return readingList.value?.let { oldReadingList ->
+            // Create a new ReadingList
+            val newReadingList = ReadingList(
+                title = oldReadingList.title,
+                books = oldReadingList.books
+                    .toMutableList()
+                    .filterNot {
+                        it.title == source?.title
+                        && it.author == source?.author
+                        && it.year == source?.year
+                    }.plus(edited)
+                    .toList()
+            )
+            // Save the results
+            save(newReadingList)
+        } ?: error(IllegalArgumentException("Reading List not found"))
+    }
+```
+You might be wondering why we are stopping at the `save` call.  If you look at the original code, it would next update the UI.  Since the Service doesn't deal with the UI, we will still want to do that in the caller.
 
 # Completing the Fragments
+
+## EditBookFragment
+
+## BookListFragment
+
