@@ -20,6 +20,8 @@ Right-click on your `res` folder and choose `New | Android resource directory`. 
 
 Right-click on the new `animator` directory and choose `New | Animator resource file`.  
 
+[![New Animation Resource](https://github.com/malachid/ao-android-curriculum/wiki/images/anim1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/anim1.png)
+
 Give it a name of `card_flip_left_in.xml` and click `OK`.
 
 # Cross Fades
