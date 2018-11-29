@@ -577,3 +577,84 @@ Make sure to do our cleanup.
     }
 ```
 
+#### viewAdapter
+
+Continuing to copy functionality over, we are going to make a new version of our `viewAdapter`.
+```kotlin
+    private val viewAdapter = ReadingListAdapter(
+        bookClicked = { book ->
+            app?.let { readingListApp ->
+                childFragmentManager
+                    .beginTransaction()
+                    .replace(R.id.container, EditBookFragment.newInstance(
+                        app = readingListApp,
+                        source= book))
+                    .addToBackStack(null)
+                    .commit()
+            }
+        }
+    )
+```
+Since the `Context` and thus the `app` could be null, we have to account for that. 
+
+Before, we used `.add` to put our current fragment into the `R.id.container`.  Now we will use `.replace` to swap it out for the editing page.  We are also using `.addToBackstack` so that our `popBackStack` will allow us to return to this page.
+
+#### onCreate
+
+We'll continue copying from `BookListActivity.onCreate` to `BookListFragment.onCreateView`.
+
+Our recycler looks the basically the same.  We just need to deal with the Context differently.
+```kotlin
+        binding.recycler.apply {
+            setHasFixedSize(true)
+            activity?.let {
+                layoutManager = LinearLayoutManager(it)
+                addItemDecoration(CustomDivider(context = it as Context))
+            }
+            adapter = viewAdapter
+        }
+```
+
+For the FAB, we want to mimic what we did for our `bookClicked` listener above
+```kotlin
+        binding.fab.setOnClickListener {
+            app?.let { readingListApp ->
+                fragManager?.let {
+                    it.beginTransaction()
+                    .replace(R.id.container, EditBookFragment.newInstance(app = readingListApp))
+                    .addToBackStack(null)
+                    .commit()
+                }
+            }
+        }
+```
+#### Monitoring books being loaded
+
+To monitor for books being loaded, we want to add our disposal variable up above first.
+```kotlin
+private var disposable: Disposable? = null
+```
+Then watch the `BehaviorSubject` for changes and update our `viewAdapter` inside `onCreateView`.
+```kotlin
+        bookListService?.let { service ->
+            disposable = service.readingList
+                .toFlowable(BackpressureStrategy.LATEST)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe {
+                    Log.i(ReadingListApp.TAG, "${it.books.size} books loaded")
+                    viewAdapter.readingList = it
+                }
+        }
+```
+And lastly, make sure to dispose of it when we don't need it anymore.
+```kotlin
+    override fun onDetach() {
+        super.onDetach()
+        disposable?.dispose()
+        bookListService = null
+        app = null
+        fragManager = null
+    }
+```
+
+Deploy your application and make sure everything is working.
