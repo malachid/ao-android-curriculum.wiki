@@ -173,11 +173,68 @@ Open your `AndroidManifest.xml` and copy the `intent-filter` from `.BookListActi
 ```
 Highlight the entire `intent-filter` block of code for the original `BookListActivity`.  Use `Ctrl+/` (or `Command+/` on a Mac) to comment out that block of code.
 
+You can deploy your application now, but it won't do much.  The old application code is still here, but it is no longer being launched.
+
 > If you choose to keep both, you can add an `android:label` to the `activity` element to give them each different names in the phones' application drawer.
 
 > If you wanted to keep both active by default, you _could_ change your configuration under `Run | Edit Configurations` to specify which one should start up.  
 
-
 # supportFragmentManager
+
+To switch between fragments, we use the `supportFragmentManager`.
+
+#### build.gradle
+
+In your module-level `build.gradle` add another KTX dependency.
+```gradle
+implementation 'androidx.fragment:fragment-ktx:1.0.0'
+```
+
+This dependency gives us extensions for managing fragment transactions more cleanly.
+
+Sync your application.
+
+#### Back in BookListV2Activity
+
+Override the `onCreate(savedInstanceState: Bundle?)` method.  There are a lot of `onCreate` methods, so make sure you grab the correct one.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import android.os.Bundle
+import android.util.Log
+import androidx.databinding.DataBindingUtil
+import androidx.appcompat.app.AppCompatActivity
+import com.aboutobjects.curriculum.readinglist.databinding.ActivityBookListV2Binding
+import com.aboutobjects.curriculum.readinglist.ui.BookListFragment
+
+class BookListV2Activity: AppCompatActivity() {
+    private lateinit var binding: ActivityBookListV2Binding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = DataBindingUtil.setContentView(this, R.layout.activity_book_list_v2)
+
+        savedInstanceState?.let {
+            Log.d(ReadingListApp.TAG, "UI already loaded")
+        } ?: let {
+            supportFragmentManager
+                .beginTransaction()
+                .add(R.id.container, BookListFragment())
+                .commitAllowingStateLoss()
+        }
+    }
+}
+```
+This is similar to what we did before.  We are now adding a check for the `savedInstanceState`. Most of the time, developers do not put that initial block in - but we will include it to help us better understand what is happening.
+
+In the case where the `savedInstanceState` is `null`, we then request that the `supportFragmentManager` (based on the KTX component we just added) add a new instance of our `BookListFragment` to the `@+id/container` in our `activity_book_list_v2.xml`.
+
+Deploy your application.
+
+What do you see?
+
+
+# Business Logic Decisions
 ## BookListService
 # Completing the Fragments
