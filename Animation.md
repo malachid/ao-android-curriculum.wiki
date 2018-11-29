@@ -214,5 +214,7 @@ Update your `fab`
 
 Deploy your application and edit a book.
 
+> You'll notice that only the reading list portion of the page swaps.  The title bar remains in place.  That's because the title bar is defined at the activity-level and the reading list is at the fragment level.
+
 # Cross Fades
 # Animating between layouts
