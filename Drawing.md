@@ -141,17 +141,10 @@ Here we setup two `Paint` objects and set the "under" one to BLUE and the "over"
 
 #### getItemOffsets
 
-Let's start by updating our `getItemOffsets`.  We only want a line between items, not above or below our list.
+Let's start by updating our `getItemOffsets`.  We'll simply make enough room for our line.
 ```kotlin
     override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
-        val position = parent.getChildAdapterPosition(view)
-
-        // and add a separator to any view but the first or last one
-        when {
-            position == 0 -> outRect.setEmpty()
-            position >= state.itemCount -> outRect.setEmpty()
-            else -> outRect.set(0, 0, 0, thickness.toInt())
-        }
+        outRect.set(0, 0, 0, thickness.toInt())
     }
 ```
 The IDE will show you that this is `outRect.set(left, top, right, bottom)`.`
@@ -164,12 +157,8 @@ First, we'll create a generic method that also takes a `Paint` variable.
 
 ```kotlin
     private fun drawLines(c: Canvas, parent: RecyclerView, paint: Paint) {
-        // this will iterate over every visible view
-        for (i in 1 until parent.childCount - 1) {
-            // get the view
+        for (i in 0 until parent.childCount) {
             val view = parent.getChildAt(i)
-
-            // and finally draw the separator
             c.drawLine(view.left.toFloat(),
                 view.bottom.toFloat() + center,
                 view.right.toFloat(),
@@ -178,7 +167,7 @@ First, we'll create a generic method that also takes a `Paint` variable.
         }
     }
 ```
-Of note here is our for loop skips the first and last item.   The `c.drawLine(startX, startY, stopX, stopY, paint)` wants us to specify the center.  If startY and stopY are different, you will get a diagonal line. We are specifying that the startY/stopY should be below the previous view, at the center of our thickness.
+The `c.drawLine(startX, startY, stopX, stopY, paint)` wants us to specify the center.  If startY and stopY are different, you will get a diagonal line. We are specifying that the startY/stopY should be below the previous view, at the center of our thickness.
 
 Now we can implement our `onDraw` and `onDrawOver`
 ```kotlin
@@ -193,8 +182,6 @@ Now we can implement our `onDraw` and `onDrawOver`
 Deploy your application.
 
 [![Custom Dividers](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/drawing4.png)
-
-Note the lack of divider at the top and bottom of the list.
 
 # Advanced Graphics
 
