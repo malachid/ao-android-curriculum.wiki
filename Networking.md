@@ -62,7 +62,7 @@ Let's open your `BookListService.edit` function and change our `filterNot` crite
 ```
 > This function will change a bit when we start talking to the network.
 
-Deploy and make sure that you can still edit books.
+Clear your app storage, re-deploy your app and make sure that you can still edit books.
 
 # HttpUrlConnection
 # OkHttp
