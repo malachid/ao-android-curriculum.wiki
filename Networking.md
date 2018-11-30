@@ -5,7 +5,7 @@ Learn how to retrieve data from the network, convert it into usable models and t
 * [HttpUrlConnection](#HttpUrlConnection)
 * [OkHttp](#OkHttp)
 * [Retrofit](#Retrofit)
-* [Retrofit + RxJava](#Retrofit + RxJava)
+* [Retrofit + RxJava](#Retrofit--Rxjava)
 
 # HttpUrlConnection
 # OkHttp
