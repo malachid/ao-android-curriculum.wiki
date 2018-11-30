@@ -290,22 +290,68 @@ We've edited the XML, so redeploy to regenerate the binding classes.
 
 Open your `EditBookFragment`. 
 
-Let's make a variable to hold the animation duration.
-```kotlin
-private var duration: Int = 0
-```
-Then in our `onCreateView`, we will grab the default value from the Android framework.
-```kotlin
-duration = resources.getInteger(android.R.integer.config_shortAnimTime)
-```
-
 We only want to show the new `pleaseWait` layout when we are saving.  In your `onCreateView` let's hide it temporarily
 ```kotlin
-binding.pleaseWait.visibility = View.GONE
+        binding.pleaseWait.apply {
+            visibility = View.GONE
+            alpha = 0f
+        }
 ```
 
--- MALACHI TODO ADD CODE -- 
+Then, in our `onOptionsItemSelected`, we will show it (by changing the alpha) over the course of... 3 seconds?  Then, _if there is an error_, we will re-show it (again, change the alpha) a bit quicker... 1 second?
+
+```kotlin
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return when(item?.itemId) {
+            R.id.action_save -> {
+                binding.book?.let { editableBook ->
+                    bookListService?.let { service ->
+                        binding.pleaseWait.apply {
+                            visibility = View.VISIBLE
+                            animate()
+                                .alpha(1f)
+                                .setDuration(3000)
+                                .setListener(null)
+                        }
+                        service.edit(
+                            source = editableBook.source,
+                            edited = editableBook.edited()
+                        )
+                            .subscribeOn(Schedulers.newThread())
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .subscribeBy(
+                                onComplete = {
+                                    // It's updated, so we are done
+                                    activity?.supportFragmentManager?.popBackStack()
+                                },
+                                onError = { t ->
+                                    t.message?.let { msg ->
+                                        binding.pleaseWait.animate()
+                                            .alpha(0f)
+                                            .setDuration(1000)
+                                            .setListener(object: AnimatorListenerAdapter() {
+                                                override fun onAnimationEnd(animation: Animator?) {
+                                                    binding.pleaseWait.visibility = View.GONE
+                                                    Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG)
+                                                        .show()
+                                                }
+                                            })
+                                    }
+                                }
+                            )
+                    }
+                }
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+```
+If you deploy your application, you are unlikely to see the change.
+
+You can _temporarily_ test it by having `BookListService.edit` immediately return `error(IllegalArgumentException("TESTING"))`
 
 [![Please Wait](https://github.com/malachid/ao-android-curriculum/wiki/images/anim3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/anim3.png)
+
 
 # Animating between layouts
