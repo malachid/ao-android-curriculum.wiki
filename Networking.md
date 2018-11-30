@@ -14,7 +14,9 @@ While we chose to not take that approach early on, it becomes imperative when we
 
 # Updating our Models
 
-To better support this functionality, we will update our existing application to have IDs.
+To better support this functionality, we will update our existing application to have IDs.  Since we have broken our nested json into multiple models, it will make it easier to follow.
+
+First, download [this file](https://gist.githubusercontent.com/malachid/42016991438ab9dcd3155c7db72521f3/raw/d16d4dd991f5505be43ebef4bc7b8f3b6a50dc6a/BooksAndAuthors-v2.json) to replace your current `app/src/main/assets/BooksAndAuthors.json`.
 
 
 
