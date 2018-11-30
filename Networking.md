@@ -16,9 +16,53 @@ While we chose to not take that approach early on, it becomes imperative when we
 
 To better support this functionality, we will update our existing application to have IDs.  Since we have broken our nested json into multiple models, it will make it easier to follow.
 
-First, download [this file](https://gist.githubusercontent.com/malachid/42016991438ab9dcd3155c7db72521f3/raw/d16d4dd991f5505be43ebef4bc7b8f3b6a50dc6a/BooksAndAuthors-v2.json) to replace your current `app/src/main/assets/BooksAndAuthors.json`.
+First, download [this file](https://gist.githubusercontent.com/malachid/42016991438ab9dcd3155c7db72521f3/raw/d16d4dd991f5505be43ebef4bc7b8f3b6a50dc6a/BooksAndAuthors-v2.json) to replace your current `app/src/main/assets/BooksAndAuthors.json`.  Make sure to overwrite the original file.
 
+Clear your application cache and deploy your application.
 
+Although we changed the json source, the models don't yet know about the change.
+
+Add the _optional_ id parameter to the `ReadingList` model.
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+data class ReadingList(
+    val title: String? = null,
+    val books: List<Book> = emptyList(),
+    val id: Int? = null
+)
+```
+
+Why is it optional?
+
+If we were to create a _new_ `ReadingList`, we don't yet know what the id should be.
+
+Add the same parameter to the `Book` and `Author` models.
+
+Deploy your application.  Everything still OK?
+
+Let's open your `BookListService.edit` function and change our `filterNot` criteria.  Since we have an identifier now, we no longer need all of that other criteria. There should only ever be one match.
+
+```kotlin
+    fun edit(source: Book?, edited: Book): Completable {
+        return readingList.value?.let { oldReadingList ->
+            // Create a new ReadingList
+            val newReadingList = ReadingList(
+                title = oldReadingList.title,
+                books = oldReadingList.books
+                    .toMutableList()
+                    .filterNot { it.id == source?.id}
+                    .plus(edited)
+                    .toList()
+            )
+            // Save the results
+            save(newReadingList)
+        } ?: error(IllegalArgumentException("Reading List not found"))
+    }
+```
+> This function will change a bit when we start talking to the network.
+
+Deploy and make sure that you can still edit books.
 
 # HttpUrlConnection
 # OkHttp
