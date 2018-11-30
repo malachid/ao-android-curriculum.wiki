@@ -4,7 +4,6 @@ Explore some basic animations.
 ### Table of Contents
 * [Card Flips](#Card-Flips)
 * [Cross Fades](#Cross-Fades)
-* [Animating between layouts](#Animating-between-layouts)
 
 Let's explore some animations.
 
@@ -353,5 +352,8 @@ You can _temporarily_ test it by having `BookListService.edit` immediately retur
 
 [![Please Wait](https://github.com/malachid/ao-android-curriculum/wiki/images/anim3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/anim3.png)
 
+Why don't we change the alpha back in the `onComplete` callback?
 
-# Animating between layouts
+Since we are immediately popping the backstack, it seemed an unnecessary delay for the end user.  This entire Fragment is about to go away.  In the case of the `onError`, the Fragment stays on the screen with the error message in the Snackbar - so having the progress indicator go away gracefully is a nice touch.
+
+
