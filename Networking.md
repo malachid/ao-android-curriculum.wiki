@@ -3,6 +3,7 @@ Learn how to retrieve data from the network, convert it into usable models and t
 
 ### Table of Contents
 * [Updating our Models](#Updating our Models)
+* [RESTful Server](#RESTful-Server)
 * [HttpUrlConnection](#HttpUrlConnection)
 * [OkHttp](#OkHttp)
 * [Retrofit](#Retrofit)
@@ -63,6 +64,10 @@ Let's open your `BookListService.edit` function and change our `filterNot` crite
 > This function will change a bit when we start talking to the network.
 
 Clear your app storage, re-deploy your app and make sure that you can still edit books.
+
+# RESTful Server
+
+At this point, the instructor will start up [this RESTful server](https://github.com/malachid/ao-android-curriculum-server) for us to talk to.
 
 # HttpUrlConnection
 # OkHttp
