@@ -2,7 +2,7 @@
 Learn how to retrieve data from the network, convert it into usable models and then use it to update our UI.
 
 ### Table of Contents
-* [Updating our Models](#Updating our Models)
+* [Updating our Models](#Updating-our-Models)
 * [RESTful Server](#RESTful-Server)
 * [HttpUrlConnection](#HttpUrlConnection)
 * [OkHttp](#OkHttp)
