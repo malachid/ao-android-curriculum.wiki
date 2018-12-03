@@ -128,32 +128,37 @@ Right-click on your `service` package and add a new `CurriculumAPI` with a Kotli
 
 This class will just define the interface of our API.  More information about the API can be found [here](https://github.com/malachid/ao-android-curriculum-server).
 
-#### /lists
+Our server supports both sparse models and complete models.  To support this, add the following line your your `ReadingList` model:
+```kotlin
+    val bookIds: List<Int> = emptyList(),
+```
+and this line to your `Book` model:
+```kotlin
+    val authorId: Int? = null,
+```
 
-Let's start with the API to retrieve all the Reading Lists.
+#### GET(path)
 
+To retrieve all the reading lists (using a `bookIds` child instead of the `books` child)
 ```kotlin
     @GET("/lists")
     fun getReadingLists(): Single<List<ReadingList>>
 ```
-
 That's it. When we call `getReadingLists()`, we expect it to call the "/lists" on the backend and return a list of `ReadingList` models.  The `Single` here tells it that we expect there will be either 1 result, or an error.
 
-#### /books
-
-Let's retrieve the list of `Book`s.
+Let's retrieve the list of `Book`s (using `authorId` instead of `author`).
 ```kotlin
     @GET("/books")
     fun getBooks(): Single<List<Book>>
 ```
-
-#### /authors
 
 And the same for `Author`s
 ```kotlin
     @GET("/authors")
     fun getAuthors(): Single<List<Author>>
 ```
+
+
 #### /authors/13
 
 What about a specific author?
