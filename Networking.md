@@ -158,10 +158,30 @@ And the same for `Author`s
 
 What about a specific author?
 ```kotlin
-    @GET("/author/{id}")
+    @GET("/authors/{id}")
     fun getAuthor(@Path("id") id: Int): Single<Author>
 ```
 Here, we include the information in the url as a template, and then provide the `@Path` annotation.
+
+#### /books/12
+
+For a specific book, we can do the same thing.
+```kotlin
+    @GET("/books/{id}")
+    fun getBook(@Path("id") id: Int): Single<Book>
+```
+
+#### /books/complete/0
+
+What if we want to retrieve a "complete" book, with `authorId` replaced with the actual `author` information?
+
+We can do the same thing, because the REST server provided an endpoint for it.
+
+```kotlin
+    @GET("/books/complete/{id}")
+    fun getCompleteBook(@Path("id") id: Int): Single<Book>
+```
+> If the REST server had not provided this endpoint, you would need to retrieve the original book like before, then make another network request for the specific author.
 
 ### CurriculumService
 
