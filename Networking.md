@@ -4,9 +4,6 @@ Learn how to retrieve data from the network, convert it into usable models and t
 ### Table of Contents
 * [Updating our Models](#Updating-our-Models)
 * [RESTful Server](#RESTful-Server)
-* [HttpUrlConnection](#HttpUrlConnection)
-* [OkHttp](#OkHttp)
-* [Retrofit](#Retrofit)
 * [Retrofit + RxJava](#Retrofit--Rxjava)
 
 Earlier we were looking at how to know which book is being edited.  We briefly touched on the idea that we could [add identifiers to the data](Advanced-UI#and-back-to-booklistactivity) so that we knew which book it was.
@@ -69,7 +66,8 @@ Clear your app storage, re-deploy your app and make sure that you can still edit
 
 At this point, the instructor will start up [this RESTful server](https://github.com/malachid/ao-android-curriculum-server) for us to talk to.
 
-# HttpUrlConnection
-# OkHttp
-# Retrofit
+We will want to add a buildConfigField to represent the server we are going to talk to.
+
+
 # Retrofit + RxJava
+
