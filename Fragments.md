@@ -372,6 +372,15 @@ Next, we'll copy our `saveJson` function over and rename.
 ```
 The one key difference here is that we are adding the `this.readingList.onNext(readingList)` before we return success.  This allows us to make sure they are in sync.
 
+You might remember that we also did that in the `init` function above.  Let's change the `init` function to call this `save` function instead:
+```kotlin
+            .subscribeBy(
+                onSuccess = { readingList -> save(readingList) },
+                onError = { Log.w(ReadingListApp.TAG, "Error loading books", it) },
+                onComplete = { Log.w(ReadingListApp.TAG, "No books found") }
+            )
+```
+
 #### onActivityResult
 
 Lastly, let's copy the edit section from `onActivityResult` over into a new `edit` function.
