@@ -424,3 +424,17 @@ Let's hook our new service up.  If we were using dependency injection (like Dagg
     }
 ```
 
+Open our `BookListService` and add a new method
+```kotlin
+    private fun loadFromServer(): Maybe<ReadingList> {
+        return try {
+            // @TODO our application only handles Reading List #0 at the moment
+            app.curriculumService
+                .getReadingList(0)
+                .toMaybe()
+        } catch (e: Exception) {
+            Log.d(ReadingListApp.TAG, "Failed to load Json from ${BuildConfig.CURRICULUM_SERVER}",e)
+            Maybe.empty<ReadingList>()
+        }
+    }
+```
