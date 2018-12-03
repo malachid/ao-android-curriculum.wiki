@@ -122,8 +122,8 @@ Then in your module-level `build.gradle` add the dependencies.
 ```gradle
     implementation "com.squareup.retrofit2:retrofit:${rootProject.ext.retrofitVersion}"
     implementation "com.squareup.retrofit2:adapter-rxjava2:${rootProject.ext.retrofitVersion}"
-    implementation "com.squareup.retrofit2:converter-gson:${rootProject.ext.retrofitVersion}"
 ```
+> Note, if you need to pass json to your server you can also use `implementation "com.squareup.retrofit2:converter-gson:${rootProject.ext.retrofitVersion}"`
 
 Sync your project.
 
@@ -223,30 +223,43 @@ And the same for a specific reading list.
 What if we want to create an `Author` using the POST method?
 
 ```kotlin
+    @FormUrlEncoded
     @POST("/authors/create")
-    fun createAuthor(@Body author: Author): Completable
+    fun createAuthor(
+        @Field("firstName") firstName: String,
+        @Field("lastName") lastName: String
+    ): Completable
 ```
-In this case, we will just be listening for Success/Failure.  
+In this case, we will just be listening for Success/Failure with the `Completable`.  
 
-We will pass our `Author` model as the body, which Gson will convert for us. More on that later.
+We specify that we are using form URL encoding and what the names of the fields are on the server side.
 
 #### /books/create
 
 Creating a `Book` via POST looks the same.
 ```kotlin
+    @FormUrlEncoded
     @POST("/books/create")
-    fun createBook(@Body book: Book): Completable
+    fun createBook(
+        @Field("title") title: String,
+        @Field("year") year: String,
+        @Field("authorId") authorId: Int
+    ): Completable
 ```
 
-There is one gotcha though.  The REST endpoint only accepts an `authorId` parameter, not a fully-resolved `Author` object. We'll get back to that in a bit.
+Notice that the REST endpoint only accepts an `authorId` parameter, not a fully-resolved `Author` object. We'll get back to that in a bit.
 
 #### /lists/create
 
 We have a similar situation with the `ReadingList`.  We will need the list of book ids rather than the books themselves.
 
 ```kotlin
+    @FormUrlEncoded
     @POST("/lists/create")
-    fun createReadingList(@Body list: ReadingList): Completable
+    fun createReadingList(
+        @Field("title") title: String,
+        @Field("bookIds") bookIds: List<Int>
+    ): Completable
 ```
 
 
@@ -255,5 +268,7 @@ We have a similar situation with the `ReadingList`.  We will need the list of bo
 Right-click on your `service` package and add a new `CurriculumService` with a Kotlin type of `class`.
 
 This class will provide the concrete implementation of our API.
+
+
 
 ## Calling our API
