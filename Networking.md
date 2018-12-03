@@ -408,4 +408,15 @@ Then we use our new function to verify if the source and edited Authors are the 
 
 Using whichever Author we need, we then call the backend to update the Book.  If the book ID or author ID is null, we bail.  Really, neither should be - but this is a sanity check.  The Title and Year might not make sense to be blank, but we are allowing it since those are strings rather than database identifiers.
 
+> As you can see, you can customize how the backend calls are made rather than a 1:1 match.  
+
 ## Calling our API
+
+Let's hook our new service up.  If we were using dependency injection (like Dagger) we would be doing this a bit different; but for now, let's add it to our `ReadingListApp`.
+
+```kotlin
+    val curriculumService: CurriculumService by lazy { 
+        CurriculumService(app = this)
+    }
+```
+
