@@ -80,6 +80,28 @@ The specific address you use will come from the instructor.
 
 Sync your project.
 
+#### Child IDs vs Full Population
+
+It is quite common for a RESTful server to only return the IDs of children so as to avoid sending unnecessary information. For an example of this, visit `<CURRICULUM_SERVER>/lists` in your browser.
+
+You notice how each book is represented by only an ID?  Let's look at a specific book. Visit `<CURRICULUM_SERVER>/books/12`.
+
+Here we see that the author is represented by only an ID. `<CURRICULUM_SERVER>/authors/10`
+
+If you were to retrieve the entire Reading List for display, you would make 1 call for the Reading List, 18 more calls for the Books, and 15 more calls for the Authors.  
+
+34 network calls for a single UI display is a bit much, don't you think?
+
+When you encounter situations like that, make sure to call attention to it.  The backend teams can likely add functionality for specific use cases.
+
+For example, visit `<CURRICULUM_SERVER>/books/12?full=true` and notice how the Author is populated?
+
+Similarly, you can visit `<CURRICULUM_SERVER>/lists?full=true` to view everything.
+
+Obviously, if you have millions of Reading Lists, that would not be acceptable either.  You have to draw a balance between low bandwidth / high performance calls and the number of calls required.
+
+Our RESTful server for this class supports both methods.  
+
 # Retrofit
 
 While Java and Android both have built-in libraries for doing HTTP and network calls, using them to make RESTful calls can be quite tedious as you have to implement a lot of boilerplate code.  
@@ -128,14 +150,6 @@ Right-click on your `service` package and add a new `CurriculumAPI` with a Kotli
 
 This class will just define the interface of our API.  More information about the API can be found [here](https://github.com/malachid/ao-android-curriculum-server).
 
-Our server supports both sparse models and complete models.  To support this, add the following line your your `ReadingList` model:
-```kotlin
-    val bookIds: List<Int> = emptyList(),
-```
-and this line to your `Book` model:
-```kotlin
-    val authorId: Int? = null,
-```
 
 #### GET(path)
 
