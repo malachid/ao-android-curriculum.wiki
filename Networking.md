@@ -211,12 +211,44 @@ For a specific book, we can do the same thing.
 
 And the same for a specific reading list.
 ```kotlin
-    @GET("lists/{id}")
+    @GET("/lists/{id}")
     fun getReadingList(
         @Path("id") id: Int,
         @Query("full") full: String = "true"
     ): Single<ReadingList>
 ```
+
+#### /authors/create
+
+What if we want to create an `Author` using the POST method?
+
+```kotlin
+    @POST("/authors/create")
+    fun createAuthor(@Body author: Author): Completable
+```
+In this case, we will just be listening for Success/Failure.  
+
+We will pass our `Author` model as the body, which Gson will convert for us. More on that later.
+
+#### /books/create
+
+Creating a `Book` via POST looks the same.
+```kotlin
+    @POST("/books/create")
+    fun createBook(@Body book: Book): Completable
+```
+
+There is one gotcha though.  The REST endpoint only accepts an `authorId` parameter, not a fully-resolved `Author` object. We'll get back to that in a bit.
+
+#### /lists/create
+
+We have a similar situation with the `ReadingList`.  We will need the list of book ids rather than the books themselves.
+
+```kotlin
+    @POST("/lists/create")
+    fun createReadingList(@Body list: ReadingList): Completable
+```
+
 
 ### CurriculumService
 
