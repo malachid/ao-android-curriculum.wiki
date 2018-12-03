@@ -105,7 +105,23 @@ Then in your module-level `build.gradle` add the dependencies.
 
 Sync your project.
 
+#### AndroidManifest
+
+For our application to be able to talk to the internet, we need to ask for permission.
+
+Open your `AndroidManifest.xml` and add a new permission inside the `manifest` tag, before the `application` tag.
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.aboutobjects.curriculum.readinglist">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    
+    <application
+```
+
 ## Defining our API
 
+Right-click on your `service` package and add a new `CurriculumService`.
 
 ## Calling our API
