@@ -131,7 +131,7 @@ Sync your project.
 
 For our application to be able to talk to the internet, we need to ask for permission.
 
-Open your `AndroidManifest.xml` and add a new permission inside the `manifest` tag, before the `application` tag.
+Open your `AndroidManifest.xml` and add a new permission inside the `manifest` tag, before the `application` tag.  Also add the `android:usesCleartextTraffic` to the `application` tag since our demo is not using HTTPS.
 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -140,6 +140,7 @@ Open your `AndroidManifest.xml` and add a new permission inside the `manifest` t
     <uses-permission android:name="android.permission.INTERNET" />
     
     <application
+            android:usesCleartextTraffic="true">
 ```
 
 ## Defining our API
