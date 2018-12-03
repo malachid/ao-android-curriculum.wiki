@@ -88,9 +88,19 @@ Wouldn't it be nice if you could skip all that and just define the API contract?
 
 That's exactly what Retrofit allows you to do.
 
-In your module-level `build.gradle` add the dependency.
+In your project-level `build.gradle`, let's add a new `retrofitVersion`.
 ```gradle
-implementation 'com.squareup.retrofit2:retrofit:2.5.0'
+project.ext {
+    sampleVariable = "This is a sample variable"
+    retrofitVersion = '2.5.0'
+}
+```
+
+Then in your module-level `build.gradle` add the dependencies.
+```gradle
+    implementation "com.squareup.retrofit2:retrofit:${rootProject.ext.retrofitVersion}"
+    implementation "com.squareup.retrofit2:adapter-rxjava2:${rootProject.ext.retrofitVersion}"
+    implementation "com.squareup.retrofit2:converter-gson:${rootProject.ext.retrofitVersion}"
 ```
 
 Sync your project.
