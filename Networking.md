@@ -5,6 +5,8 @@ Learn how to retrieve data from the network, convert it into usable models and t
 * [Updating our Models](#Updating-our-Models)
 * [RESTful Server](#RESTful-Server)
 * [Retrofit + RxJava](#Retrofit--Rxjava)
+  * [Defining our API](#Defining-our-API)
+  * [Calling our API](#Calling-our-API)
 
 Earlier we were looking at how to know which book is being edited.  We briefly touched on the idea that we could [add identifiers to the data](Advanced-UI#and-back-to-booklistactivity) so that we knew which book it was.
 
@@ -78,3 +80,5 @@ The specific address you use will come from the instructor.
 
 # Retrofit + RxJava
 
+## Defining our API
+## Calling our API
