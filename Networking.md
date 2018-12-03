@@ -122,8 +122,8 @@ Then in your module-level `build.gradle` add the dependencies.
 ```gradle
     implementation "com.squareup.retrofit2:retrofit:${rootProject.ext.retrofitVersion}"
     implementation "com.squareup.retrofit2:adapter-rxjava2:${rootProject.ext.retrofitVersion}"
+    implementation "com.squareup.retrofit2:converter-gson:${rootProject.ext.retrofitVersion}"
 ```
-> Note, if you need to pass json to your server you can also use `implementation "com.squareup.retrofit2:converter-gson:${rootProject.ext.retrofitVersion}"`
 
 Sync your project.
 
@@ -310,9 +310,46 @@ Similarly, our delete calls use the `DELETE` http method.
 
 ### CurriculumService
 
-Right-click on your `service` package and add a new `CurriculumService` with a Kotlin type of `class`.
+Right-click on your `service` package and add a new `CurriculumService` with a Kotlin type of `class`.  Add our `ReadingListApp` as a parameter to it.
+
+```kotlin
+package com.aboutobjects.curriculum.readinglist.service
+
+import com.aboutobjects.curriculum.readinglist.ReadingListApp
+
+class CurriculumService(val app: ReadingListApp) {
+}
+```
 
 This class will provide the concrete implementation of our API.
+
+Let's add a couple variables to tie things together.
+
+```kotlin
+    private val retrofit = Retrofit.Builder()
+        .baseUrl(BuildConfig.CURRICULUM_SERVER)
+        .addConverterFactory(GsonConverterFactory.create(app.gson))
+        .addCallAdapterFactory(RxJava2CallAdapterFactory.createWithScheduler(Schedulers.io()))
+        .build()
+
+    private val backend = retrofit.create(CurriculumAPI::class.java)
+```
+
+Here, we build a new private `Retrofit` instance using our previously defined server endpoint.  We also specify that POJOs should be converted using our Gson configuration and that all network calls should be bound to the io thread.
+
+We then create a `backend` variable that matches our API contract we built, using Retrofit.
+
+> You might be wondering why we aren't implementing the API directly.  What if we don't want some of those methods exposed?  Or maybe we want to pass in a Book and send out a Book ID?  
+>
+> That being said, you _could_ make that backend variable publicly available directly and remove the need for this class entirely.  It just removes your ability to tweak or mock behavior.
+
+Let's add a couple implementations.
+
+```kotlin
+    fun getReadingLists(): Single<List<ReadingList>> {
+        return backend.getReadingLists()
+    }
+```
 
 
 
