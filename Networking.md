@@ -348,7 +348,64 @@ Let's add a couple implementations.
         return backend.getReadingLists()
     }
 ```
+For creating the `Author` we have to be a little creative.  Our client-side allows first and last name to be null, but the server does not.  
+```kotlin
+    fun createAuthor(author: Author): Single<Author> {
+        return backend.createAuthor(
+            firstName = author.firstName ?: "",
+            lastName = author.lastName ?: ""
+        )
+    }
+```
+If they aren't provided, we'll set them to a blank string.
 
+Now, when we go to create `updateBook`, we might start with something like this:
+```kotlin
+    fun updateBook(source: Book, edited: Book): Completable {
+        return backend.updateBook(
+            id = source.id ?: throw IllegalArgumentException("Source Book ID missing"),
+            title = edited.title ?: "",
+            year = edited.year ?: "",
+            // @TODO maybe we need to call createAuthor if the source and edited author doesn't match?
+            authorId = source.author?.id ?: throw IllegalArgumentException("Source Author ID missing")
+        )
+    }
+```
+If you recall, our UI currently allows the user to change the Author's name in the same screen as the Book's title and year.  A more robust design might require those to be edited on completely different screens.  For our current design, we need to take additional precautions.
 
+Let's add a method to our `Author` model.
+```kotlin
+    fun isSameAs(other: Author?): Boolean {
+        return displayName().equals(other?.displayName())
+    }
+```
+
+Then, let's update our `CurriculumService.updateBook` function.
+```kotlin
+    fun updateBook(source: Book, edited: Book): Completable {
+        return source.author?.let {
+            when {
+                it.isSameAs(edited.author) -> Single.just(it)
+                edited.author == null -> Single.just(it)
+                else -> createAuthor(edited.author)
+            }.flatMapCompletable { author ->
+                backend.updateBook(
+                    id = source.id ?: throw IllegalArgumentException("Source Book ID missing"),
+                    title = edited.title ?: "",
+                    year = edited.year ?: "",
+                    authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
+                )
+            }
+        } ?: throw IllegalArgumentException("Source Author missing")
+    }
+```
+
+This might look a little scary at first.  Let's walk through it.
+
+First, we grab the Author from the source.  If it is null, we bail immediately (the `?:` on the let).
+
+Then we use our new function to verify if the source and edited Authors are the same.  If they are the same, we already have an ID for the Author.  If the edited field was null (shouldn't be), we ignore it and use the original author.  If the edited Author is different, we will _first_ go and create the Author on the backend so that we have the ID of the new Author.
+
+Using whichever Author we need, we then call the backend to update the Book.  If the book ID or author ID is null, we bail.  Really, neither should be - but this is a sanity check.  The Title and Year might not make sense to be blank, but we are allowing it since those are strings rather than database identifiers.
 
 ## Calling our API
