@@ -449,7 +449,7 @@ Now we can change our `init` block... maybe like:
             .subscribeOn(Schedulers.newThread())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribeBy(
-                onSuccess = { list -> save(list) },
+                onSuccess = { readingList -> save(readingList) },
                 onError = { Log.w(ReadingListApp.TAG, "Error loading books", it) },
                 onComplete = { Log.w(ReadingListApp.TAG, "No books found") }
             )
