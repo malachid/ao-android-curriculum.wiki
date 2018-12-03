@@ -122,13 +122,32 @@ Open your `AndroidManifest.xml` and add a new permission inside the `manifest` t
 
 ## Defining our API
 
-#### CurriculumAPI
+### CurriculumAPI
 
 Right-click on your `service` package and add a new `CurriculumAPI` with a Kotlin type of `interface`.
 
-This class will just define the interface of our API.
+This class will just define the interface of our API.  More information about the API can be found [here](https://github.com/malachid/ao-android-curriculum-server).
 
-#### CurriculumService
+#### /lists
+
+Let's start with the API to retrieve all the Reading Lists.
+
+```kotlin
+    @GET("/lists")
+    fun getReadingLists(): Single<List<ReadingList>>
+```
+
+That's it. When we call `getReadingLists()`, we expect it to call the "/lists" on the backend and return a list of `ReadingList` models.  The `Single` here tells it that we expect there will be either 1 result, or an error.
+
+#### /books
+
+Let's retrieve the list of `Book`s.
+```kotlin
+    @GET("/books")
+    fun getBooks(): Single<List<Book>>
+```
+
+### CurriculumService
 
 Right-click on your `service` package and add a new `CurriculumService` with a Kotlin type of `class`.
 
