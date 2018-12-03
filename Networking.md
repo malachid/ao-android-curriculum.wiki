@@ -122,6 +122,16 @@ Open your `AndroidManifest.xml` and add a new permission inside the `manifest` t
 
 ## Defining our API
 
-Right-click on your `service` package and add a new `CurriculumService`.
+#### CurriculumAPI
+
+Right-click on your `service` package and add a new `CurriculumAPI` with a Kotlin type of `interface`.
+
+This class will just define the interface of our API.
+
+#### CurriculumService
+
+Right-click on your `service` package and add a new `CurriculumService` with a Kotlin type of `class`.
+
+This class will provide the concrete implementation of our API.
 
 ## Calling our API
