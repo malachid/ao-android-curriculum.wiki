@@ -4,7 +4,7 @@ Learn how to retrieve data from the network, convert it into usable models and t
 ### Table of Contents
 * [Updating our Models](#Updating-our-Models)
 * [RESTful Server](#RESTful-Server)
-* [Retrofit + RxJava](#Retrofit--Rxjava)
+* [Retrofit](#Retrofit)
   * [Defining our API](#Defining-our-API)
   * [Calling our API](#Calling-our-API)
 
@@ -73,12 +73,29 @@ We will want to add a buildConfigField to represent the server we are going to t
 Open your module-level `build.gradle` and add a new `buildConfigField`.  Note that although we are putting ours inside the `default` block, you could easily point to one server for production and another for your debug application.
 
 ```gradle
-buildConfigField "String", "REST_SERVER", '"http://192.168.122.1:4567"'
+buildConfigField "String", "CURRICULUM_SERVER", '"http://192.168.122.1:4567"'
 ```
 
 The specific address you use will come from the instructor.
 
-# Retrofit + RxJava
+Sync your project.
+
+# Retrofit
+
+While Java and Android both have built-in libraries for doing HTTP and network calls, using them to make RESTful calls can be quite tedious as you have to implement a lot of boilerplate code.  
+
+Wouldn't it be nice if you could skip all that and just define the API contract?
+
+That's exactly what Retrofit allows you to do.
+
+In your module-level `build.gradle` add the dependency.
+```gradle
+implementation 'com.squareup.retrofit2:retrofit:2.5.0'
+```
+
+Sync your project.
 
 ## Defining our API
+
+
 ## Calling our API
