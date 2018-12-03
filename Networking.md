@@ -438,3 +438,12 @@ Open our `BookListService` and add a new method
         }
     }
 ```
+
+Now we can change our `init` block... maybe like:
+```kotlin
+        val loadDisposable = loadFromServer()
+            .switchIfEmpty(loadFromFiles())
+            .switchIfEmpty(loadFromAssets())
+...
+```
+So here, we will try to load from the server first. If that fails, we will try to load our cached copy. If that ALSO fails, we will try to load the original version shipped with the application.
