@@ -425,6 +425,8 @@ Let's hook our new service up.  If we were using dependency injection (like Dagg
     }
 ```
 
+#### Loading from the Server
+
 Open our `BookListService` and add a new method
 ```kotlin
     private fun loadFromServer(): Maybe<ReadingList> {
@@ -456,3 +458,7 @@ Now we can change our `init` block... maybe like:
     }
 ```
 So here, we will try to load from the server first. If that fails, we will try to load our cached copy. If that ALSO fails, we will try to load the original version shipped with the application.
+
+#### Saving to the Server
+
+@TODO malachi
