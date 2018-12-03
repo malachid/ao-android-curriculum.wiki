@@ -68,6 +68,13 @@ At this point, the instructor will start up [this RESTful server](https://github
 
 We will want to add a buildConfigField to represent the server we are going to talk to.
 
+Open your module-level `build.gradle` and add a new `buildConfigField`.  Note that although we are putting ours inside the `default` block, you could easily point to one server for production and another for your debug application.
+
+```gradle
+buildConfigField "String", "REST_SERVER", '"http://192.168.122.1:4567"'
+```
+
+The specific address you use will come from the instructor.
 
 # Retrofit + RxJava
 
