@@ -228,11 +228,9 @@ What if we want to create an `Author` using the POST method?
     fun createAuthor(
         @Field("firstName") firstName: String,
         @Field("lastName") lastName: String
-    ): Completable
+    ): Single<Author>
 ```
-In this case, we will just be listening for Success/Failure with the `Completable`.  
-
-We specify that we are using form URL encoding and what the names of the fields are on the server side.
+We specify that we are using form URL encoding and what the names of the fields are on the server side. The server will send back the created model, which contains the new ID.
 
 #### /books/create
 
@@ -244,10 +242,10 @@ Creating a `Book` via POST looks the same.
         @Field("title") title: String,
         @Field("year") year: String,
         @Field("authorId") authorId: Int
-    ): Completable
+    ): Single<Book>
 ```
 
-Notice that the REST endpoint only accepts an `authorId` parameter, not a fully-resolved `Author` object. We'll get back to that in a bit.
+Notice that the REST endpoint only accepts an `authorId` parameter, not a fully-resolved `Author` object. We'll handle that in the upcoming `CurriculumService`.
 
 #### /lists/create
 
@@ -259,11 +257,11 @@ We have a similar situation with the `ReadingList`.  We will need the list of bo
     fun createReadingList(
         @Field("title") title: String,
         @Field("bookIds") bookIds: List<Int>
-    ): Completable
+    ): Single<ReadingList>
 ```
 #### update calls
 
-Our update calls look just like a mix of what we have already done, except we are using the `PATCH` http method.
+Our update calls look just like a mix of what we have already done, except we are using the `PATCH` http method.  We will also just listen for Success/Failure with `Completable` since the ID doesn't change.
 
 ```kotlin
     @FormUrlEncoded
