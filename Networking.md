@@ -261,7 +261,52 @@ We have a similar situation with the `ReadingList`.  We will need the list of bo
         @Field("bookIds") bookIds: List<Int>
     ): Completable
 ```
+#### update calls
 
+Our update calls look just like a mix of what we have already done, except we are using the `PATCH` http method.
+
+```kotlin
+    @FormUrlEncoded
+    @PATCH("/authors/update/{id}")
+    fun updateAuthor(
+        @Path("id") id: Int,
+        @Field("firstName") firstName: String,
+        @Field("lastName") lastName: String
+    ): Completable
+
+    @FormUrlEncoded
+    @PATCH("/books/update/{id}")
+    fun updateBook(
+        @Path("id") id: Int,
+        @Field("title") title: String,
+        @Field("year") year: String,
+        @Field("authorId") authorId: Int
+    ): Completable
+
+    @FormUrlEncoded
+    @PATCH("/lists/update/{id}")
+    fun updateReadingList(
+        @Path("id") id: Int,
+        @Field("title") title: String,
+        @Field("bookIds") bookIds: List<Int>
+    ): Completable
+```
+
+#### delete calls
+
+Similarly, our delete calls use the `DELETE` http method.
+```kotlin
+    @DELETE("/authors/delete/{id}")
+    fun deleteAuthor(@Path("id") id: Int): Completable
+
+    @DELETE("/books/delete/{id}")
+    fun deleteBook(@Path("id") id: Int): Completable
+
+    @DELETE("/lists/delete/{id}")
+    fun deleteReadingList(@Path("id") id: Int): Completable
+```
+
+> As a side note, you would not normally implement every single method on your REST server.  We are only showing these for completeness.
 
 ### CurriculumService
 
