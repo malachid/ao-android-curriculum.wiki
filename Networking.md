@@ -147,6 +147,22 @@ Let's retrieve the list of `Book`s.
     fun getBooks(): Single<List<Book>>
 ```
 
+#### /authors
+
+And the same for `Author`s
+```kotlin
+    @GET("/authors")
+    fun getAuthors(): Single<List<Author>>
+```
+#### /authors/13
+
+What about a specific author?
+```kotlin
+    @GET("/author/{id}")
+    fun getAuthor(@Path("id") id: Int): Single<Author>
+```
+Here, we include the information in the url as a template, and then provide the `@Path` annotation.
+
 ### CurriculumService
 
 Right-click on your `service` package and add a new `CurriculumService` with a Kotlin type of `class`.
