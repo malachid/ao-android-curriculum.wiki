@@ -347,6 +347,10 @@ Let's add a couple implementations.
     fun getReadingLists(): Single<List<ReadingList>> {
         return backend.getReadingLists()
     }
+
+    fun getReadingList(id: Int): Single<ReadingList> {
+        return backend.getReadingList(id = id)
+    }
 ```
 For creating the `Author` we have to be a little creative.  Our client-side allows first and last name to be null, but the server does not.  
 ```kotlin
