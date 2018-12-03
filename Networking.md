@@ -151,27 +151,41 @@ Right-click on your `service` package and add a new `CurriculumAPI` with a Kotli
 This class will just define the interface of our API.  More information about the API can be found [here](https://github.com/malachid/ao-android-curriculum-server).
 
 
-#### GET(path)
+#### /lists
 
-To retrieve all the reading lists (using a `bookIds` child instead of the `books` child)
+To retrieve all the reading lists (using the `bookIds` child instead of the `books` child), we could do:
 ```kotlin
     @GET("/lists")
     fun getReadingLists(): Single<List<ReadingList>>
 ```
-That's it. When we call `getReadingLists()`, we expect it to call the "/lists" on the backend and return a list of `ReadingList` models.  The `Single` here tells it that we expect there will be either 1 result, or an error.
+When we call `getReadingLists()`, we expect it to call the "/lists" on the backend and return a list of `ReadingList` models.  The `Single` here tells it that we expect there will be either 1 result, or an error.
 
-Let's retrieve the list of `Book`s (using `authorId` instead of `author`).
+However, since we want to pass the `?full=true`, we need to tweak it slightly.
+```kotlin
+    @GET("/lists")
+    fun getReadingLists(
+        @Query("full") full: String = "true"
+    ): Single<List<ReadingList>>
+```
+
+#### /books
+
+Let's retrieve the list of `Book`s.
 ```kotlin
     @GET("/books")
-    fun getBooks(): Single<List<Book>>
+    fun getBooks(
+        @Query("full") full: String = "true"
+    ): Single<List<Book>>
 ```
+
+#### /authors
 
 And the same for `Author`s
 ```kotlin
     @GET("/authors")
     fun getAuthors(): Single<List<Author>>
 ```
-
+We aren't passing the `full` parameter to the `/authors` parameter because it has no ID-based children.
 
 #### /authors/13
 
@@ -187,20 +201,22 @@ Here, we include the information in the url as a template, and then provide the 
 For a specific book, we can do the same thing.
 ```kotlin
     @GET("/books/{id}")
-    fun getBook(@Path("id") id: Int): Single<Book>
+    fun getBook(
+        @Path("id") id: Int,
+        @Query("full") full: String = "true"
+    ): Single<Book>
 ```
 
-#### /books/complete/0
+#### /lists/0
 
-What if we want to retrieve a "complete" book, with `authorId` replaced with the actual `author` information?
-
-We can do the same thing, because the REST server provided an endpoint for it.
-
+And the same for a specific reading list.
 ```kotlin
-    @GET("/books/complete/{id}")
-    fun getCompleteBook(@Path("id") id: Int): Single<Book>
+    @GET("lists/{id}")
+    fun getReadingList(
+        @Path("id") id: Int,
+        @Query("full") full: String = "true"
+    ): Single<ReadingList>
 ```
-> If the REST server had not provided this endpoint, you would need to retrieve the original book like before, then make another network request for the specific author.
 
 ### CurriculumService
 
