@@ -11,4 +11,3 @@
 9. [Fragments](Fragments): Convert our Activity-based UI to a Fragment-based UI.
 10. [Animation](Animation): Explore some basic animations.
 11. [Networking](Networking): Learn how to retrieve data from the network, convert it into usable models and then use it to update our UI.
-* [Further Study](Further-Study): Discuss topics that may be of further interest.
