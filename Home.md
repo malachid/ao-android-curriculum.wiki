@@ -10,4 +10,4 @@
 8. [Drawing](Drawing): Information about custom drawing.
 9. [Fragments](Fragments): Convert our Activity-based UI to a Fragment-based UI.
 10. [Animation](Animation): Explore some basic animations.
-11. [Networking](Networking): Learn how to retrieve data from the network, convert it into usable models and then use it to update our UI.
+11. [Networking](Networking): Learn how to send and retrieve data on the network.
