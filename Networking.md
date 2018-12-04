@@ -262,34 +262,36 @@ We have a similar situation with the `ReadingList`.  We will need the list of bo
 ```
 #### update calls
 
-Our update calls look just like a mix of what we have already done, except we are using the `PATCH` http method.  We will also just listen for Success/Failure with `Completable` since the ID doesn't change.
+Our update calls look just like a mix of what we have already done.
 
 ```kotlin
     @FormUrlEncoded
-    @PATCH("/authors/update/{id}")
+    @POST("/authors/update/{id}")
     fun updateAuthor(
         @Path("id") id: Int,
         @Field("firstName") firstName: String,
         @Field("lastName") lastName: String
-    ): Completable
+    ): Single<Author>
 
     @FormUrlEncoded
-    @PATCH("/books/update/{id}")
+    @POST("/books/update/{id}")
     fun updateBook(
         @Path("id") id: Int,
         @Field("title") title: String,
         @Field("year") year: String,
         @Field("authorId") authorId: Int
-    ): Completable
+    ): Single<Book>
 
     @FormUrlEncoded
-    @PATCH("/lists/update/{id}")
+    @POST("/lists/update/{id}")
     fun updateReadingList(
         @Path("id") id: Int,
         @Field("title") title: String,
         @Field("bookIds") bookIds: List<Int>
-    ): Completable
+    ): Single<ReadingList>
 ```
+
+> You might be wondering why we are using POST instead of PATCH.  We must match whatever protocol method the server chose.  In this case, the server coding was simpler using POST due to the way the parameters were being parsed.  What matters for the client is that it matches the server specification.
 
 #### delete calls
 
