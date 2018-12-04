@@ -313,10 +313,11 @@ There is also a method to lookup Authors by name. It allows firstName, lastName 
     @FormUrlEncoded
     @POST("/authors/find")
     fun findAuthor(
-        @Field("firstName") firstName: String,
-        @Field("lastName") lastName: String
+        @Field("firstName") firstName: String?,
+        @Field("lastName") lastName: String?
     ): Single<Author>
 ```
+You'll notice that we are using `String?` instead of `String` here?  That's because these fields are optional on the server; whereas on the other calls they were required.
 
 
 > As a side note, you would not normally implement every single method on your REST server.  We are only showing these for completeness.
