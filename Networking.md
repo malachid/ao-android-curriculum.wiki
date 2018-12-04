@@ -476,6 +476,8 @@ To understand what this looks like, I added a couple additional logs, cleared th
 ```
 We can see that it tried to read from the (temporarily down) server, then from the (not yet written) cache then finally from the assets copy.
 
+> You might be asking why we'd go through so much effort?  Why not just rely on the server copy?  This is just to give you an idea of what might be required to support "Offline Mode".  You need the local cache in order to read/write changes when the app is offline.  You need the asset copy in order to seed the app if it is offline when they first launch it.  It could also be useful if they chose to 'factory reset' your application.
+
 #### Saving to the Server
 
 @TODO malachi
