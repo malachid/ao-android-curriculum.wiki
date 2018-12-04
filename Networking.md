@@ -7,6 +7,7 @@ Learn how to retrieve data from the network, convert it into usable models and t
 * [Retrofit](#Retrofit)
   * [Defining our API](#Defining-our-API)
   * [Calling our API](#Calling-our-API)
+  * [Improvements](#Improvements)
 
 Earlier we were looking at how to know which book is being edited.  We briefly touched on the idea that we could [add identifiers to the data](Advanced-UI#and-back-to-booklistactivity) so that we knew which book it was.
 
@@ -585,6 +586,8 @@ As a final change, since our old function returned `Completable` and the new one
 Deploy your application and edit some books.
 
 The other students in the classroom are currently sharing the same reading list as you.  Are you seeing each others books?
+
+## Improvements
 
 What improvements could be made to the application?
 
