@@ -513,4 +513,28 @@ We can see that it tried to read from the (temporarily down) server, then from t
 
 Currently, our application does have the concept of creating new reading lists.  The API supports it, so that is functionality you could add (maybe some additional UI elements).  For now, let's focus on what we need to do to update a single book entry on the server.
 
-Our application currently supports both ADD BOOK and EDIT BOOK functionality.
+Our application currently supports both ADD BOOK and EDIT BOOK functionality.  Both functions do their processing through `BookListService.edit`.  The ADD BOOK scenario just has `source` set to null.
+
+As such, that function is the one we will hijack to change the behavior.
+
+To re-cap, this is the current function:
+```kotlin
+    fun edit(source: Book?, edited: Book): Completable {
+        return readingList.value?.let { oldReadingList ->
+            // Create a new ReadingList
+            val newReadingList = ReadingList(
+                title = oldReadingList.title,
+                books = oldReadingList.books
+                    .toMutableList()
+                    .filterNot { it.id == source?.id}
+                    .plus(edited)
+                    .toList()
+            )
+            // Save the results
+            save(newReadingList)
+        } ?: error(IllegalArgumentException("Reading List not found"))
+    }
+```
+
+Instead of creating a new reading list from scratch - let's try having the server do the updates for us.
+
