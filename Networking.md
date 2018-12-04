@@ -430,17 +430,16 @@ Let's hook our new service up.  If we were using dependency injection (like Dagg
 Open our `BookListService` and add a new method
 ```kotlin
     private fun loadFromServer(): Maybe<ReadingList> {
-        return try {
-            // @TODO our application only handles Reading List #0 at the moment
-            app.curriculumService
-                .getReadingList(0)
-                .toMaybe()
-        } catch (e: Exception) {
-            Log.d(ReadingListApp.TAG, "Failed to load Json from ${BuildConfig.CURRICULUM_SERVER}",e)
-            Maybe.empty<ReadingList>()
-        }
+        return app.curriculumService
+            .getReadingList(id = 0)
+            .toMaybe()
+            .onErrorComplete()
     }
 ```
+Since we aren't using any `FileReader` this time, it won't throw any Exceptions that we can catch.  If there is a problem, it will come back in the `onError` callback.
+
+And since we want to gracefully fall-over to something else rather than bailing out, we tell it to treat a failure to read the server the same way it would treat reading an empty cache file.
+
 
 Now we can change our `init` block... maybe like:
 ```kotlin
@@ -458,6 +457,24 @@ Now we can change our `init` block... maybe like:
     }
 ```
 So here, we will try to load from the server first. If that fails, we will try to load our cached copy. If that ALSO fails, we will try to load the original version shipped with the application.
+
+To understand what this looks like, I added a couple additional logs, cleared the cache and started the application without the server running:
+```
+12-04 08:39:59.442 D/ReadingListApp( 6240): Reading from SERVER
+12-04 08:39:59.497 D/ReadingListApp( 6240): Reading from FILES
+12-04 08:39:59.499 D/ReadingListApp( 6240): Failed to load Json from files/BooksAndAuthors.json
+12-04 08:39:59.499 D/ReadingListApp( 6240): java.io.FileNotFoundException: /data/user/0/com.aboutobjects.curriculum.readinglist/files/BooksAndAuthors.json (No such file or directory)
+12-04 08:39:59.499 D/ReadingListApp( 6240): 	at java.io.FileInputStream.open0(Native Method)
+12-04 08:39:59.499 D/ReadingListApp( 6240): 	at java.io.FileInputStream.open(FileInputStream.java:231)
+12-04 08:39:59.499 D/ReadingListApp( 6240): 	at java.io.FileInputStream.<init>(FileInputStream.java:165)
+12-04 08:39:59.499 D/ReadingListApp( 6240): 	at java.io.FileReader.<init>(FileReader.java:72)
+12-04 08:39:59.499 D/ReadingListApp( 6240): 	at com.aboutobjects.curriculum.readinglist.service.BookListService.loadFromFiles(BookListService.kt:62)
+12-04 08:39:59.499 D/ReadingListApp( 6240): 	at com.aboutobjects.curriculum.readinglist.service.BookListService.<init>(BookListService.kt:29)
+...clip...
+12-04 08:39:59.499 D/ReadingListApp( 6240): Reading from ASSETS
+12-04 08:39:59.768 I/ReadingListApp( 6240): 18 books loaded
+```
+We can see that it tried to read from the (temporarily down) server, then from the (not yet written) cache then finally from the assets copy.
 
 #### Saving to the Server
 
