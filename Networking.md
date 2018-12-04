@@ -291,7 +291,7 @@ Our update calls look just like a mix of what we have already done.
     ): Single<ReadingList>
 ```
 
-> You might be wondering why we are using POST instead of PATCH.  We must match whatever protocol method the server chose.  In this case, the server coding was simpler using POST due to the way the parameters were being parsed.  What matters for the client is that it matches the server specification.
+> You might be wondering why we are using POST instead of PATCH.  We must match whatever protocol method the server chose.  In this case, the server coding was simpler using POST due to the way the parameters were being parsed.  What matters is that the client matches the server specification.
 
 #### delete calls
 
@@ -307,9 +307,11 @@ Similarly, our delete calls use the `DELETE` http method.
     fun deleteReadingList(@Path("id") id: Int): Completable
 ```
 
+Here, we are specifying that we are `Completable` because the server just returns `ok` rather than one of our models.
+
 #### authors/find
 
-There is also a method to lookup Authors by name. It allows firstName, lastName or both to be specified and returns the Author, if it exists; or 404 Not Found.
+There is also a method to lookup Authors by name. It allows `firstName`, `lastName` or both to be specified and returns the found `Author`, if it exists; or `404 Not Found`.
 
 ```kotlin
     @FormUrlEncoded
@@ -355,7 +357,7 @@ Here, we build a new private `Retrofit` instance using our previously defined se
 
 We then create a `backend` variable that matches our API contract we built, using Retrofit.
 
-> You might be wondering why we aren't implementing the API directly.  What if we don't want some of those methods exposed?  Or maybe we want to pass in a Book and send out a Book ID?  
+> You might be wondering why we aren't implementing the API directly.  Maybe we want to add debug logging, don't want to expose some of the methods, or maybe we want change the parameters...
 >
 > That being said, you _could_ make that backend variable publicly available directly and remove the need for this class entirely.  It just removes your ability to tweak or mock behavior.
 
@@ -388,7 +390,9 @@ But, what if that author already exists?  Let's add another method to double-che
         return backend.findAuthor(
             firstName = source.firstName,
             lastName = source.lastName
-        ).onErrorResumeNext{ createAuthor(author = source) }
+        ).onErrorResumeNext{
+            createAuthor(author = source)
+        }
     }
 ```
 We will attempt to find the author by name. If that fails, then we will call our `createAuthor` function.
@@ -405,7 +409,6 @@ Now we can add a function to create a new book.
                 )
             }
     }
-
 ```
 We will rely on our `findOrCreateAuthor` to ensure that the Author already exists on the backend before we make the backend call to create the book with the Author's ID.  If there is no Author specified in our `source` book, we'll just bail as we can't do anything without that required parameter.
 
@@ -418,33 +421,45 @@ Let's add a method to our `Author` model.
     }
 ```
 
-Now, when we write our `CurriculumService.updateBook` function, we can take advantage of it.
+Back in `CurriculumService`, we can now write the `updateBook` function and take advantage of the new `isSameAs`.
 ```kotlin
-    fun updateBook(source: Book, edited: Book): Completable {
-        return source.author?.let {
-            when {
-                it.isSameAs(edited.author) -> Single.just(it)
-                edited.author == null -> Single.just(it)
-                else -> findOrCreateAuthor(edited.author)
-            }.flatMapCompletable { author ->
-                backend.updateBook(
-                    id = source.id ?: throw IllegalArgumentException("Source Book ID missing"),
-                    title = edited.title ?: "",
-                    year = edited.year ?: "",
-                    authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
-                )
-            }
-        } ?: throw IllegalArgumentException("Source Author missing")
+    fun updateBook(source: Book, edited: Book): Single<Book> {
+        if (source.id == null) {
+            throw IllegalArgumentException("Source Book ID missing")
+        }
+
+        if (source.author?.id == null) {
+            throw IllegalArgumentException("Source Author missing")
+        }
+
+        return when {
+            // source author HAS id, but edited author does NOT
+            source.author.isSameAs(edited.author) -> Single.just(source.author)
+            // maybe we typed a different existing authors' name?
+            edited.author != null -> findOrCreateAuthor(edited.author)
+            // fail-safe
+            else -> Single.just(source.author)
+        }.flatMap { author ->
+            backend.updateBook(
+                id = source.id,
+                title = edited.title ?: "",
+                year = edited.year ?: "",
+                authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
+            )
+        }
     }
 ```
 
-It's not much different than our `createBook` call; except we are comparing the two Author models first.
+We start off by doing some sanity checks.  If the source id or source author id are missing, we don't make any backend calls.  We could have done those both using let, but in this case doing the fail-fast first is much cleaner.
 
-First, we grab the Author from the source.  If it is null, we bail immediately (the `?:` on the let).
+We then try to determine who the `Author` is.  If the `source` and `edited` books both list the same author (remember, same display name) - then we will use the `source` version since it has an `id`. The edited version would not have one yet.
 
-Then we use our new function to verify if the source and edited Authors are the same.  If they are the same, we already have an ID for the Author.  If the edited field was null (shouldn't be), we ignore it and use the original author.  If the edited Author is different, we will _first_ go and create the Author on the backend (if needed) so that we have the ID of the new Author.
+If they do not match, we will call our `findOrCreateAuthor` function using the new `edited` author information.  If the `Author` exists on the server, we will use it. If not, we will create it.
 
-Using whichever Author we need, we then call the backend to update the Book.  If the book ID or author ID is null, we bail.  Really, neither should be - but this is a sanity check.  The Title and Year might not make sense to be blank, but we are allowing it since those are strings rather than database identifiers.
+As a final sanity check, and because you should *ALWAYS* have an `else`/`default` clause, we will default to using the original author if the new one is missing.
+
+Once we have determined the author, then we will make a call to the server to update the book.  There is another `throw` in there; but it is just a sanity check. Our `authorId` should not be null at this stage.
+
 
 > As you can see, you can customize how the backend calls are made rather than a 1:1 match.  
 
@@ -519,7 +534,7 @@ Our application currently supports both ADD BOOK and EDIT BOOK functionality.  B
 
 As such, that function is the one we will hijack to change the behavior.
 
-To re-cap, this is the current function:
+To re-cap, this is the current _offline_-only function:
 ```kotlin
     fun edit(source: Book?, edited: Book): Completable {
         return readingList.value?.let { oldReadingList ->
@@ -538,5 +553,44 @@ To re-cap, this is the current function:
     }
 ```
 
-Instead of creating a new reading list from scratch - let's try having the server do the updates for us.
+Let's replace it with a new _online_-only function:
+```kotlin
+    fun edit(source: Book?, edited: Book): Single<Book> {
+        return when (source) {
+            null -> app.curriculumService.createBook(source = edited)
+            else -> app.curriculumService.updateBook(source = source, edited = edited)
+        }.flatMap { book ->
+            app.curriculumService
+                .getReadingList(id = 0)
+                .map { it -> Pair(it, book) }
+                .doOnSuccess { (readingList, _) -> save(readingList) }
+        }.map { (_, book) ->
+            book
+        }
+    }
+```
+
+If the `source` book is null, we call our `createBook` method.  If it is not, we call `updateBook`.  Both of those methods return a `Single<Book>`.  
+
+We take that result and get an update from the server with the updated reading list.
+
+Why would we do that?  Why not just alter the reading list locally?  
+
+What if the server has business rules that dictate a cap on the number of books?  What if your reading list was altered on your browser and in your mobile app?  We are relying on the server as the defacto source of truth.
+
+> You might find it interesting to figure out how to combine these two together so your application can support your server going down.  Just make sure to synchronize the updates when you restart the application.
+
+As a final change, since our old function returned `Completable` and the new one returns `Single<Book>`, let's update our `EditBookFragment.onOptionsItemSelected`.  Just change the word `onComplete` to `onSuccess`.
+
+Deploy your application and edit some books.
+
+The other students in the classroom are currently sharing the same reading list as you.  Are you seeing each others books?
+
+What improvements could be made to the application?
+
+* Maybe a periodic refresh in case you didn't edit any books?
+* Maybe a personalized reading list rather than a shared one?
+* Maybe a share button so you could email the list to a friend?
+* How about a separate page to edit the Author directly?
+* Maybe you would like to specify a sort order or filtering rules?
 
