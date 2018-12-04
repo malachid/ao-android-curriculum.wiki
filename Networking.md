@@ -305,6 +305,20 @@ Similarly, our delete calls use the `DELETE` http method.
     fun deleteReadingList(@Path("id") id: Int): Completable
 ```
 
+#### authors/find
+
+There is also a method to lookup Authors by name. It allows firstName, lastName or both to be specified and returns the Author, if it exists; or 404 Not Found.
+
+```kotlin
+    @FormUrlEncoded
+    @POST("/authors/find")
+    fun findAuthor(
+        @Field("firstName") firstName: String,
+        @Field("lastName") lastName: String
+    ): Single<Author>
+```
+
+
 > As a side note, you would not normally implement every single method on your REST server.  We are only showing these for completeness.
 
 ### CurriculumService
