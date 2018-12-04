@@ -480,4 +480,6 @@ We can see that it tried to read from the (temporarily down) server, then from t
 
 #### Saving to the Server
 
-@TODO malachi
+Currently, our application does have the concept of creating new reading lists.  The API supports it, so that is functionality you could add (maybe some additional UI elements).  For now, let's focus on what we need to do to update a single book entry on the server.
+
+Our application currently supports both ADD BOOK and EDIT BOOK functionality.
