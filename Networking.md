@@ -11,7 +11,7 @@ Learn how to send and retrieve data on the network.
 
 Earlier we were looking at how to know which book is being edited.  We briefly touched on the idea that we could [add identifiers to the data](Advanced-UI#and-back-to-booklistactivity) so that we knew which book it was.
 
-While we chose to not take that approach early on, it becomes imperative when we start talking to REST servers. When using RESTful services, we [identify the resource element](https://en.wikipedia.org/wiki/Representational_state_transfer#Relationship_between_URL_and_HTTP_methods) by an identifier, whether that is `tom` or `12345`.
+While we chose to not take that approach early on, it becomes imperative when we start talking to REST servers. When using RESTful services, we [identify the resource element](https://en.wikipedia.org/wiki/Representational_state_transfer#Relationship_between_URL_and_HTTP_methods) by an identifier, whether that is `tom` or `12345`, usually the latter.
 
 # Updating our Models
 
@@ -23,22 +23,40 @@ Clear your application cache and deploy your application.
 
 Although we changed the json source, the models don't yet know about the change.
 
-Add the _optional_ id parameter to the `ReadingList` model.
+Add the _optional_ `id` parameter to the `ReadingList` model.  We'll also want to add a `bookIds` field, for talking with the server.
 ```kotlin
 package com.aboutobjects.curriculum.readinglist.model
 
 data class ReadingList(
     val title: String? = null,
     val books: List<Book> = emptyList(),
+    val bookIds: List<Int> = emptyList(),
     val id: Int? = null
 )
 ```
 
-Why is it optional?
+Why is these values optional?
 
-If we were to create a _new_ `ReadingList`, we don't yet know what the id should be.
+If we were to create a _new_ `ReadingList`, we don't yet know what any of the values should be.
 
-Add the same parameter to the `Book` and `Author` models.
+For the `Book` model, we'll add both the `id` and `authorId` parameters.
+```kotlin
+package com.aboutobjects.curriculum.readinglist.model
+
+data class Book(
+    val title: String? = null,
+    val author: Author? = null,
+    val authorId: Int? = null,
+    val year: String? = null,
+    val id: Int? = null
+)
+```
+
+And for the `Author` model, just add the `id`
+```kotlin
+val id: Int? = null
+```
+
 
 Deploy your application.  Everything still OK?
 
@@ -79,6 +97,8 @@ buildConfigField "String", "CURRICULUM_SERVER", '"http://192.168.122.1:4567"'
 
 The specific address you use will come from the instructor.
 
+> If you are running the `ao-android-curriculum-server` yourself, launch [http://localhost:4567/hello](http://localhost:4567/hello) and it will tell you what address to use.
+
 Sync your project.
 
 #### Child IDs vs Full Population
@@ -101,7 +121,7 @@ Similarly, you can visit `<CURRICULUM_SERVER>/lists?full=true` to view everythin
 
 Obviously, if you have millions of Reading Lists, that would not be acceptable either.  You have to draw a balance between low bandwidth / high performance calls and the number of calls required.
 
-Our RESTful server for this class supports both methods.  
+The main API page located at `<CURRICULUM_SERVER>/hello` will indicate which API endpoints support the `?full=true` method.
 
 # Retrofit
 
@@ -152,168 +172,108 @@ Right-click on your `service` package and add a new `CurriculumAPI` with a Kotli
 
 This class will just define the interface of our API.  More information about the API can be found [here](https://github.com/malachid/ao-android-curriculum-server).
 
+First, let's define our simplest GET calls.
 
-#### /lists
-
-To retrieve all the reading lists (using the `bookIds` child instead of the `books` child), we could do:
 ```kotlin
     @GET("/lists")
-    fun getReadingLists(): Single<List<ReadingList>>
-```
-When we call `getReadingLists()`, we expect it to call the "/lists" on the backend and return a list of `ReadingList` models.  The `Single` here tells it that we expect there will be either 1 result, or an error.
+    fun getReadingLists( @Query("full") full: String = "true" ): Single<List<ReadingList>>
 
-However, since we want to pass the `?full=true`, we need to tweak it slightly.
-```kotlin
-    @GET("/lists")
-    fun getReadingLists(
-        @Query("full") full: String = "true"
-    ): Single<List<ReadingList>>
-```
-
-#### /books
-
-Let's retrieve the list of `Book`s.
-```kotlin
     @GET("/books")
-    fun getBooks(
-        @Query("full") full: String = "true"
-    ): Single<List<Book>>
-```
+    fun getBooks( @Query("full") full: String = "true" ): Single<List<Book>>
 
-#### /authors
-
-And the same for `Author`s
-```kotlin
     @GET("/authors")
     fun getAuthors(): Single<List<Author>>
-```
-We aren't passing the `full` parameter to the `/authors` parameter because it has no ID-based children.
 
-#### /authors/13
-
-What about a specific author?
-```kotlin
-    @GET("/authors/{id}")
-    fun getAuthor(@Path("id") id: Int): Single<Author>
-```
-Here, we include the information in the url as a template, and then provide the `@Path` annotation.
-
-#### /books/12
-
-For a specific book, we can do the same thing.
-```kotlin
-    @GET("/books/{id}")
-    fun getBook(
-        @Path("id") id: Int,
-        @Query("full") full: String = "true"
-    ): Single<Book>
 ```
 
-#### /lists/0
+These methods take no required parameters (you can choose to turn off the full ID conversion we discussed earlier) and return a `Single<List<?>>` of our models.  The `Single` contract specifies that there can only be one result; which in our case is a List of models.
 
-And the same for a specific reading list.
+> You'll notice that the `full` parameter is not an option on the `/authors` endpoint, per the specification of our server.
+
+Next up, we'll look at the GET calls that require an identifier to be passed.
+
 ```kotlin
     @GET("/lists/{id}")
     fun getReadingList(
         @Path("id") id: Int,
         @Query("full") full: String = "true"
     ): Single<ReadingList>
-```
 
-#### /authors/create
-
-What if we want to create an `Author` using the POST method?
-
-```kotlin
-    @FormUrlEncoded
-    @POST("/authors/create")
-    fun createAuthor(
-        @Field("firstName") firstName: String,
-        @Field("lastName") lastName: String
-    ): Single<Author>
-```
-We specify that we are using form URL encoding and what the names of the fields are on the server side. The server will send back the created model, which contains the new ID.
-
-#### /books/create
-
-Creating a `Book` via POST looks the same.
-```kotlin
-    @FormUrlEncoded
-    @POST("/books/create")
-    fun createBook(
-        @Field("title") title: String,
-        @Field("year") year: String,
-        @Field("authorId") authorId: Int
+    @GET("/books/{id}")
+    fun getBook(
+        @Path("id") id: Int,
+        @Query("full") full: String = "true"
     ): Single<Book>
+
+    @GET("/authors/{id}")
+    fun getAuthor(@Path("id") id: Int): Single<Author>
 ```
 
-Notice that the REST endpoint only accepts an `authorId` parameter, not a fully-resolved `Author` object. We'll handle that in the upcoming `CurriculumService`.
+These look the same as before, but we are passing in the extra `@Path` element to replace the named parameter in the url.  We are also only returning a single model, rather than a list of them.
 
-#### /lists/create
-
-We have a similar situation with the `ReadingList`.  We will need the list of book ids rather than the books themselves.
-
+Creating objects is a little different.
 ```kotlin
-    @FormUrlEncoded
-    @POST("/lists/create")
+    @PUT("/lists/create")
     fun createReadingList(
-        @Field("title") title: String,
-        @Field("bookIds") bookIds: List<Int>
+        @Body model: ReadingList,
+        @Query("full") full: String = "true"
     ): Single<ReadingList>
-```
-#### update calls
 
-Our update calls look just like a mix of what we have already done.
-
-```kotlin
-    @FormUrlEncoded
-    @POST("/authors/update/{id}")
-    fun updateAuthor(
-        @Path("id") id: Int,
-        @Field("firstName") firstName: String,
-        @Field("lastName") lastName: String
-    ): Single<Author>
-
-    @FormUrlEncoded
-    @POST("/books/update/{id}")
-    fun updateBook(
-        @Path("id") id: Int,
-        @Field("title") title: String,
-        @Field("year") year: String,
-        @Field("authorId") authorId: Int
+    @PUT("/books/create")
+    fun createBook(
+        @Body model: Book,
+        @Query("full") full: String = "true"
     ): Single<Book>
 
-    @FormUrlEncoded
+    @PUT("/authors/create")
+    fun createAuthor(@Body model: Author): Single<Author>
+```
+
+Here, we pass our source model, which Gson converts and uses as the body of the HTTP PUT call to the server.  Once again, the `/authors/create` endpoint does not support the `full` parameter.
+
+> These endpoints are the reason we adding `ReadingList.bookIds` and `Book.authorId` to our models.
+
+Similarly, we might want to update an existing model on the server.  For these, the server asks that we use POST.  If the server were to require PATCH, we would have to make the client match.
+
+```kotlin
     @POST("/lists/update/{id}")
     fun updateReadingList(
         @Path("id") id: Int,
-        @Field("title") title: String,
-        @Field("bookIds") bookIds: List<Int>
+        @Body model: ReadingList,
+        @Query("full") full: String = "true"
     ): Single<ReadingList>
+
+    @POST("/books/update/{id}")
+    fun updateBook(
+        @Path("id") id: Int,
+        @Body model: Book,
+        @Query("full") full: String = "true"
+    ): Single<Book>
+
+    @POST("/authors/update/{id}")
+    fun updateAuthor(
+        @Path("id") id: Int,
+        @Body model: Author
+    ): Single<Author>
 ```
 
-> You might be wondering why we are using POST instead of PATCH.  We must match whatever protocol method the server chose.  In this case, the server coding was simpler using POST due to the way the parameters were being parsed.  What matters is that the client matches the server specification.
+This time we are using the all the different parts from above together into a single HTTP POST call.
 
-#### delete calls
+What if we wanted to delete an item?
 
-Similarly, our delete calls use the `DELETE` http method.
 ```kotlin
-    @DELETE("/authors/delete/{id}")
-    fun deleteAuthor(@Path("id") id: Int): Completable
+    @DELETE("/lists/delete/{id}")
+    fun deleteReadingList(@Path("id") id: Int): Completable
 
     @DELETE("/books/delete/{id}")
     fun deleteBook(@Path("id") id: Int): Completable
 
-    @DELETE("/lists/delete/{id}")
-    fun deleteReadingList(@Path("id") id: Int): Completable
+    @DELETE("/authors/delete/{id}")
+    fun deleteAuthor(@Path("id") id: Int): Completable
 ```
+This time we just use the id for an HTTP DELETE call.  You might notice that we are using a `Completable` instead of a `Single`?  That's because the server does not return any models to us. Actually, it just returns the word "ok".
 
-Here, we are specifying that we are `Completable` because the server just returns `ok` rather than one of our models.
-
-#### authors/find
-
-There is also a method to lookup Authors by name. It allows `firstName`, `lastName` or both to be specified and returns the found `Author`, if it exists; or `404 Not Found`.
-
+We have one last method
 ```kotlin
     @FormUrlEncoded
     @POST("/authors/find")
@@ -322,7 +282,10 @@ There is also a method to lookup Authors by name. It allows `firstName`, `lastNa
         @Field("lastName") lastName: String?
     ): Single<Author>
 ```
-You'll notice that we are using `String?` instead of `String` here?  That's because these fields are optional on the server; whereas on the other calls they were required.
+This time we are doing an HTTP POST call, but as "application/x-www-form-urlencoded".  This would be the same as if you had a form on a webpage and those fields were being populated by the user.
+
+You might also notice that both of them are specified as `String?` instead of `String` this time.  The server endpoint specifies that the parameters on this call are each optional; whereas on the other calls they are required.
+
 
 
 > As a side note, you would not normally implement every single method on your REST server.  We are only showing these for completeness.
@@ -362,27 +325,24 @@ We then create a `backend` variable that matches our API contract we built, usin
 >
 > That being said, you _could_ make that backend variable publicly available directly and remove the need for this class entirely.  It just removes your ability to tweak or mock behavior.
 
-Let's add a couple implementations.
+Let's add a function to retrieve our `ReadingList`.
 
 ```kotlin
-    fun getReadingLists(): Single<List<ReadingList>> {
-        return backend.getReadingLists()
-    }
-
     fun getReadingList(id: Int): Single<ReadingList> {
         return backend.getReadingList(id = id)
     }
 ```
-For creating the `Author` we have to be a little creative.  Our client-side allows first and last name to be null, but the server does not.  
+For creating the `Author` we create a local `Author` as a model; which the server will return with a populated `id`.
 ```kotlin
     private fun createAuthor(author: Author): Single<Author> {
         return backend.createAuthor(
-            firstName = author.firstName ?: "",
-            lastName = author.lastName ?: ""
+            model = Author(
+                firstName = author.firstName,
+                lastName = author.lastName
+            )
         )
     }
 ```
-If they aren't provided, we'll set them to a blank string.
 
 But, what if that author already exists?  Let's add another method to double-check that first.
 
@@ -404,9 +364,11 @@ Now we can add a function to create a new book.
         return findOrCreateAuthor(source = source.author ?: throw IllegalArgumentException("Source Author missing"))
             .flatMap { author ->
                 backend.createBook(
-                    title = source.title ?: "",
-                    year = source.year ?: "",
-                    authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
+                    model = Book(
+                        title = source.title,
+                        year = source.year,
+                        authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
+                    )
                 )
             }
     }
@@ -443,9 +405,12 @@ Back in `CurriculumService`, we can now write the `updateBook` function and take
         }.flatMap { author ->
             backend.updateBook(
                 id = source.id,
-                title = edited.title ?: "",
-                year = edited.year ?: "",
-                authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
+                model = Book(
+                    id = source.id,
+                    title = edited.title,
+                    year = edited.year,
+                    authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
+                )
             )
         }
     }
@@ -460,6 +425,34 @@ If they do not match, we will call our `findOrCreateAuthor` function using the n
 As a final sanity check, and because you should *ALWAYS* have an `else`/`default` clause, we will default to using the original author if the new one is missing.
 
 Once we have determined the author, then we will make a call to the server to update the book.  There is another `throw` in there; but it is just a sanity check. Our `authorId` should not be null at this stage.
+
+We're also going to need a way to update our `ReadingList` with the new `Book`s.  The backend call requires that we pass a list of `bookIds`, so we need to iterate over our book list and replace the `Book` entries with an `Int` id.
+
+```kotlin
+    fun addBookToReadingList(readingList: ReadingList, book: Book): Single<ReadingList> {
+        if (book.id == null) {
+            throw IllegalArgumentException("Book ID missing")
+        }
+
+        return backend.updateReadingList(
+            id = readingList.id ?: throw IllegalArgumentException("Reading List ID missing"),
+            // Send a version with just the IDs
+            model = ReadingList(
+                id = readingList.id,
+                title = readingList.title ?: "",
+                bookIds = readingList.books
+                    .mapNotNull { it -> it.id }
+                    .toMutableList()
+                    .plus(book.id)
+                    .distinct()
+                    .sorted()
+                    .toList()
+            )
+        )
+    }
+```
+Once we have converted the existing `List<Book>` to a `List<Int>`, we make the list mutable (ie: `MutableList<Int>`) and add the requested `Book` to the list as well.  We make sure there are no duplicates (again, another sanity check) and re-sort them. Finally, we convert it back to a non-mutable `List<Int>` that the backend API requires.
+
 
 
 > As you can see, you can customize how the backend calls are made rather than a 1:1 match.  
@@ -562,7 +555,10 @@ Let's replace it with a new _online_-only function:
             else -> app.curriculumService.updateBook(source = source, edited = edited)
         }.flatMap { book ->
             app.curriculumService
-                .getReadingList(id = 0)
+                .addBookToReadingList(
+                    readingList = readingList.value ?: throw IllegalArgumentException("Reading List not loaded"),
+                    book = book
+                )
                 .map { it -> Pair(it, book) }
                 .doOnSuccess { (readingList, _) -> save(readingList) }
         }.map { (_, book) ->
@@ -573,15 +569,13 @@ Let's replace it with a new _online_-only function:
 
 If the `source` book is null, we call our `createBook` method.  If it is not, we call `updateBook`.  Both of those methods return a `Single<Book>`.  
 
-We take that result and get an update from the server with the updated reading list.
+We take that result and tell the server to add the book to the reading list.  Without this step, the new book would exist, but not be associated with our reading list.
 
-Why would we do that?  Why not just alter the reading list locally?  
-
-What if the server has business rules that dictate a cap on the number of books?  What if your reading list was altered on your browser and in your mobile app?  We are relying on the server as the defacto source of truth.
-
-> You might find it interesting to figure out how to combine these two together so your application can support your server going down.  Just make sure to synchronize the updates when you restart the application.
+Once we get a response on updating the reading list, we make sure to save it to our local cache.  Finally, we return that book to the caller.
 
 As a final change, since our old function returned `Completable` and the new one returns `Single<Book>`, let's update our `EditBookFragment.onOptionsItemSelected`.  Just change the word `onComplete` to `onSuccess`.
+
+> You might be wondering about the `Pair(it, book)`, `(readingList, _)` and `(_, book)`.  `Pair(it aka readingList, book)` is being used to return 2 values instead of just 1.  Normally, only the `readingList` would get carried forward, but we need the `book` on a future step.  Whenever we don't need to use a particular value, it can be replaced with `_` to represent "don't know, don't care".  In this case, `save` only cares about the `readingList` and the `map` only cares about the book.
 
 Deploy your application and edit some books.
 
