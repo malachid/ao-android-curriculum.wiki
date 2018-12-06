@@ -137,6 +137,16 @@ This option specifies whether to use `android.app.Activity` or `android.support.
 
 Click `Finish`.
 
+> NOTE: If you are checking this project into source control, as you should never check in any files that are specific to your machine; consider making sure the following are in your `.gitignore`:
+```
+.idea/
+*.iml
+*.iws
+target/
+local.properties
+.gradle/
+```
+
 ## The Interface
 
 Before we dive in to what was generated, let's take a brief look at the interface itself.
