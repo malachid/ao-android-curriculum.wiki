@@ -524,7 +524,7 @@ Click on `App info`.
 
 Click on `FORCE STOP`.
 
-[![Clear Data 2](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2b.png)
+[![Clear Data 2b](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2b.png)
 
 Click on `Ok`
 
