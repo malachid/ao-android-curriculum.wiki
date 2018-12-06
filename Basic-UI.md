@@ -133,7 +133,7 @@ It should be defaulting to `activity_book_list`, which in turn will auto-generat
 
 #### Backwards Compatibility (AppCompat)
 
-This option specifies whether to use `android.app.Activity` or `android.support.v7.app.AppCompatActivity`.  This option is due to a breaking change that was made long ago in the Android ecosystem.  While you could technically use either one when only supporting newer APIs, you are going to find that many of the libraries assume that you are using the AppCompat version.  Make sure it is selected.
+This option specifies whether to use `android.app.Activity` or `android.support.v7.app.AppCompatActivity` (which itself will get replaced with `androidx.appcompat.app.AppCompatActivity`).  This option is due to a breaking change that was made long ago in the Android ecosystem, and yet another that occurred recently.  While you could technically use either one when only supporting newer APIs, you are going to find that many of the libraries assume that you are using the AppCompat version.  Make sure it is selected.
 
 Click `Finish`.
 
