@@ -534,7 +534,7 @@ Click on `Storage`.
 
 [![Clear Data 3](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata3.png)
 
-Click on `Clear Storage`.
+Click on `Clear Storage` then `OK` if prompted.
 
 > Note: These instructions could be completely different for other phones, but the general idea should always be available somewhere in the Settings application.
 
@@ -594,7 +594,7 @@ Open `app/java/com/aboutobjects/curriculum/readinglist` in the project window.
 
 This is the main directory for our application.  In general, any new packages we create should be under it.
 
-Right-click on the `readinglist` package and choose `New | Package`.  Enter the name `model`.
+Right-click on the `readinglist` package and choose `New | Package`.  Enter the name `model` and click `OK`.
 
 [![New Model Directory](https://github.com/malachid/ao-android-curriculum/wiki/images/new-model-dir.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/new-model-dir.png)
 
