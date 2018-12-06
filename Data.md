@@ -284,7 +284,7 @@ Next, we have a function called `timestamp` that just uses the above format to c
     }
 ```
 
-When we specify the `prefs` value, we are giving it the name of a file to use, and telling it what mode to use.  In this case, we are telling the system that it is a private file called `samplePrefs.xml`. The `getSharedPreferences` method exists on the parent `AppCompatActivity`.
+When we specify the `prefs` value, we are giving it the name of a file to use ("samplePrefs.xml"), and telling it what mode to use (MODE_PRIVATE).  The `getSharedPreferences` method exists on the parent `AppCompatActivity`.
 ```kotlin
     private val prefs: SharedPreferences by lazy {
         getSharedPreferences("samplePrefs", Context.MODE_PRIVATE)
