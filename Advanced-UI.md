@@ -97,6 +97,12 @@ When we are done, the end result looks like this:
 ```
 Make sure `app` is selected and redeploy your application. Let's make sure we haven't broken anything yet.
 
+Congratulations!  You've just auto-generated your first databound model.
+
+If you `Navigate | Class` and enter `ActivityBookListBinding` you will see the newly auto-generated class.  You will also notice a few familiar `public final` variables at the top.
+
+For now, close that class and just remember that re-deploying our application re-generates those files.
+
 ## findViewById
 
 So what can it do for us?
