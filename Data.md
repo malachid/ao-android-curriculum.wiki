@@ -271,7 +271,9 @@ Now we will add some additional variables and functions inside `BookListActivity
         SimpleDateFormat(timestampPattern, Locale.getDefault())
     }
 ```
-The `timestampFormat` value is created the first time it is called because of the `by lazy` keywords.  
+The `timestampFormat` value is created the first time it is called because of the `by lazy` keywords.
+
+> Make sure to use the `import java.text.SimpleDateFormat` not the `icu` one.
 
 > If you put this in the `companion object`, the IDE will complain that `Locale.getDefault()` should not be called statically.
 
