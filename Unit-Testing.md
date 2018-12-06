@@ -551,9 +551,9 @@ class BookListActivityUITests {
     }
 }
 ```
-You'll see that we used the same `@RunWith` as before.  The overall test function looks the same; but the contents of the test function are quite different.
+The overall test function looks the same; but the contents of the test function are quite different.
 
-Here, we are specifying that we want to launch our BookListActivity, grab the view that uses `android:id="@+id/login_text"` and verify that it is displayed.
+Here, we are specifying that we want to launch our `BookListActivity`, grab the view that uses `android:id="@+id/login_text"` and verify that it is displayed.
 
 Run `BookListActivityUITests`.  Did it succeed?
 
