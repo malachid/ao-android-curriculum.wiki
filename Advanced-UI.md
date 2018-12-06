@@ -175,7 +175,7 @@ But wait... doesn't our auto-generated binding class already do that?
 
 It does, but it doesn't extend the class required by the framework.  However, we can cheat.  Since we know that everything we need will be auto-generated, we can create a small proxy class that will wrap the binding class and just look like a ViewHolder.  The beauty of this approach is that we only need one no matter how many different ViewHolders the framework expects.
 
-Right-click on the `readinglist` package and let's make a new subpackage called `ui`. It should be a sibling to your `model` package.
+Right-click on the `readinglist` package ( `com` version) and let's make a new subpackage called `ui`. It should be a sibling to your `model` package.
 
 In it, create a new class called `DataboundViewHolder`.  We are going to rely on the fact that we are using Databinding to create a generic ViewModel.
 ```kotlin
@@ -225,7 +225,7 @@ Now, how do we use this?
 
 ## Reading List UI
 
-Since it requires us specify the layout id, maybe we should create the layout next?  
+Since it requires us to specify the layout id, maybe we should create the layout next?  
 
 Open your `Book` model and let's re-review.
 
@@ -275,7 +275,7 @@ The Attributes view has been updated to reflect the information about this parti
 
 [![Fake Title](https://github.com/malachid/ao-android-curriculum/wiki/images/layout4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout4.png)
 
-Let's change the ID from `textView` to `title`. Let's also temporarily change the text from `TextView` to `A Fake Book Title` (or it will auto-collapse and be hard to adjust).  Where you see textSize, change that from `14sp` to `18sp`.  Lastly, click on the little `B`old symbol.
+Let's change the ID from `textView` to `title`. Let's also temporarily change the text from `TextView` to `A Fake Book Title` (or it will auto-collapse and be hard to adjust).  Where you see textSize, change that from `14sp` to `18sp`.  Lastly, click on the little "`B`old" symbol.
 
 In a similar way, let's create another TextView below it. This one will have the ID `author`, text will be `Fake Author`. We'll leave the size at `14sp` but click on `I`talic.
 
