@@ -277,7 +277,7 @@ The Attributes view has been updated to reflect the information about this parti
 
 Let's change the ID from `textView` to `title`. Let's also temporarily change the text from `TextView` to `A Fake Book Title` (or it will auto-collapse and be hard to adjust).  Where you see textSize, change that from `14sp` to `18sp`.  Lastly, click on the little "`B`old" symbol.
 
-In a similar way, let's create another TextView below it. This one will have the ID `author`, text will be `Fake Author`. We'll leave the size at `14sp` but click on `I`talic.
+In a similar way, let's create another TextView below it. This one will have the ID `author`, text will be `Fake Author`. We'll leave the size at `14sp` but click on "`I`talic".
 
 > Note that the designer will show guidelines to help you line things up.
 
@@ -293,7 +293,7 @@ Click on your `A Fake Book Title` view.  In the design toolbar, you will see som
 
 [![Toolbar](https://github.com/malachid/ao-android-curriculum/wiki/images/layout6.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/layout6.png)
 
-First, you will see something that looks like a magnet with a line through it.  It has a tooltip about "Autoconnect"  Click it once to remove the line and enable auto-connect.  
+First, you will see something that looks like a magnet. It has a tooltip about "Autoconnect".  If it has a line through it, then click it once to remove the line and enable auto-connect.  
 
 The other icon looks like a magic wand shooting sparks, with a tooltip that says "Infer Constraints". With your text view selected, click that icon.
 
