@@ -369,7 +369,7 @@ Tell `BookListActivity` about the new Application class
 private val app: ReadingListApp by lazy { application as ReadingListApp }
 ```
 
-We do `by lazy` because otherwise, application can be null when accessed too early.
+We do `by lazy` because otherwise, `application` can be null when accessed too early.
 
 Then change both references to `gson` to `app.gson`.
 
