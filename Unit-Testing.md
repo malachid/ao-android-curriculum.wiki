@@ -419,7 +419,7 @@ This probably looks very odd to Java developers.  This is what Kotlin calls an E
 ```java
 public static String getBooksLoadedMessage(Context context, int numberOfBooks)
 ```
-The IDE just does a really nice job of making it look cleaner.
+The IDE just does a really nice job of making it look cleaner by making it look like the `Context` class had the function all along.
 
 
 Inside our onCreate, replace
@@ -437,11 +437,12 @@ Now, to test it.  Although we are using that function to display something on th
 
 In the same package as `ExampleInstrumentedTest` add a `BookListActivityTest`.
 
-Annotate the class with `@RunWith(AndroidJUnit4::class)` the same way the example was done.
+Annotate the class with `@RunWith(AndroidJUnit4::class)` the same way the example was done.  Remember to use the `ext` version.
 
-Save yourself some headache and add an `import org.junit.Assert.*` in the import section at the top of the page.  You shouldn't have to do this, but for some reason the IDE sometimes can't find it.
+Save yourself some headache and add an `import org.junit.Assert.*` in the import section at the top of the page.  You shouldn't have to do this, but for some reason the IDE sometimes can't find it.  It will be temporarily grayed out until we start using it.  If you optimize imports, it will go away.
 
-Let's add a couple tests now
+Let's add a couple tests now.  We'll copy the `appContext` from our `ExampleInstrumentedTest` and add an `assertTrue` for each one.
+
 ```kotlin
     @Test
     fun loadedText_noBooks() {
@@ -464,6 +465,9 @@ Let's add a couple tests now
 Run the tests.
 
 You are probably noticing a lot of redundancy?  Let's see if we can make it a little cleaner.
+
+Pull the `appContext` out into it's own variable, and let's rename it `context`.
+
 ```kotlin
 package com.aboutobjects.curriculum.readinglist
 
@@ -514,9 +518,12 @@ First, as suggested on the [Espresso page](https://developer.android.com/trainin
 ```
 We didn't add the third one because we already have it.
 
+Sync your application.
+
+
 In the same package as `BookListActivityTest`, let's create `BookListActivityUITests`.
 
-Similar to when we imported Assert, we shouldn't have to manually add the Espresso import, but...
+Similar to when we did `import org.junit.Assert.*`, we shouldn't have to manually add the `import androidx.test.espresso.Espresso.*`, but...
 
 ```kotlin
 package com.aboutobjects.curriculum.readinglist
