@@ -406,6 +406,7 @@ Open your `activity_book_list.xml` and add another TextView between the title an
 * Give it an id of `login_text`
 * Use the style `LightInfo`
 * Adjust the constraints so that it is between the title and image.
+* Use `tools:text` instead of `android:text` to point to our new `@string/last_login`.  We aren't actually setting the text value here, just setting a temporary value to be displayed in the `Design` window.
 
 End result should look something like
 ```xml
@@ -453,7 +454,6 @@ End result should look something like
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
-> You'll notice that it has `tools:text` instead of `android:text`.  We aren't actually setting the text value here, just setting a temporary value to be displayed in the `Design` window.
 
 #### BookListActivity.kt 
 
