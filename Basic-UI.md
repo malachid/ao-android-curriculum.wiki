@@ -981,7 +981,9 @@ If you look at your TextView, you will see that it is constrained to all edges o
 
 Go back to the `Text` view and let's fix it.
 
-Let's start by copying the 4 constraints from the TextView into the ImageView. Now, let's tell the TextView to be above the ImageView; and tell the ImageView to be below the TextView.  To do this, we need to give them each an identifier.
+Let's start by copying the 4 constraints from the TextView into the ImageView. 
+
+Next, we'll want to tell the TextView to be above the ImageView; and tell the ImageView to be below the TextView.  To do this, we need to give them each an identifier.
 
 In the TextView, add an attribute `android:id="@+id/hello_text"`.  In the ImageView, add `android:id="@+id/earth_image"`.
 
