@@ -219,6 +219,8 @@ SharedPreferences are often used to keep track of session or local data.  It mig
 
 Our application doesn't really have any functionality yet, so for now let's do something simple.
 
+Open your `BookListActivity`.  
+
 Inside the class, we'll add a `companion object`.  If you are unfamiliar with Kotlin, think of this as a block of static variables and functions in Java. 
 ```kotlin
     companion object {
@@ -230,7 +232,7 @@ Inside the class, we'll add a `companion object`.  If you are unfamiliar with Ko
 -- REFACTOR --
 ---
 
-Open your `BookListActivity`.  I'll include some code here, then we can walk through it.
+I'll include some code here, then we can walk through it.
 
 ```kotlin
 package com.aboutobjects.curriculum.readinglist
