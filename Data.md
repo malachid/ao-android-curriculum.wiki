@@ -457,9 +457,12 @@ End result should look something like
 
 #### BookListActivity.kt 
 
-Now we need to update the activity to set the text.
+Now we need to update the activity to set the text.  Open `BookListActivity`.
 
-Inside our `companion object`, add `const val displayPattern = "yyyy.MM.dd 'at' HH:mm:ss z"`
+Inside our `companion object`, add 
+```kotlin
+const val displayPattern = "yyyy.MM.dd 'at' HH:mm:ss z"
+```
 
 Add a format value
 ```kotlin
