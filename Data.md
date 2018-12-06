@@ -57,7 +57,7 @@ This class has some constants for things like your application package, version 
 
 You will also notice that it tells you not to modify it.  So how do you add new values to it?
 
-Open your module-level `build.gradle`.
+Open your module-level `build.gradle`.  That's the one that says `build.gradle (Module: app)`.
 
 ## int
 
