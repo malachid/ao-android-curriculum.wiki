@@ -99,9 +99,6 @@ Make sure `app` is selected and redeploy your application. Let's make sure we ha
 
 Congratulations!  You've just auto-generated your first databound model.
 
-If you `Navigate | Class` and enter `ActivityBookListBinding` you will see the newly auto-generated class.  You will also notice a few familiar `public final` variables at the top.
-
-For now, close that class and just remember that re-deploying our application re-generates those files.
 
 ## findViewById
 
@@ -112,6 +109,10 @@ Remember our conversation about `findViewById`?  The way that function works is 
 We can improve the speed and readability at the same time using databinding.
 
 When we modified that layout, we instructed the build to auto-generate a new class, `ActivityBookListBinding` (based on `activity_book_list.xml`).  This auto-generated class acts as a view holder for any variables defined in the layout and keeps a list of all the ids we specified.
+
+If you `Navigate | Class` and enter `ActivityBookListBinding` you will see the newly auto-generated class.  You will also notice a few familiar `public final` variables at the top.
+
+For now, close that class and just remember that re-deploying our application re-generates those files.
 
 Let's see how we can use it.
 
