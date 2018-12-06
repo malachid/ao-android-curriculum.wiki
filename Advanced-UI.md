@@ -579,7 +579,7 @@ Now, in our `onCreate`, immediately after we define `binding` let's define the `
             adapter = viewAdapter
         }
 ```
-The other common layoutManager is the GridLayoutManager; but LinearLayoutManager is by far the most common.
+The other common layout manager is the GridLayoutManager; but LinearLayoutManager is by far the most commonly used.
 
 Lastly, inside our `loadJson()?.let {` closure, call
 ```kotlin
