@@ -212,6 +212,8 @@ with
 assertThat(readingList.books[1].title).isEqualTo("second book title")
 ```
 
+> Note: Since both Hamcrest and Truth use the same method names, they conflict with each other.  If you want to use them in the same class, you will need to not use the static import on at least one of them. For example, you can use `MatcherAssert.assertThat` from Hamcrest and `Truth.assertThat` from Truth.
+
 # Integration and Instrumentation Tests
 
 First, let's talk conceptually about the difference between integration tests and instrumentation tests.  This can be a confusing area because many devs talk about them interchangeably.
