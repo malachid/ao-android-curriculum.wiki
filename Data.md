@@ -83,7 +83,7 @@ Once the sync has finished, go back to your `BuildConfig.java` and notice the ne
   // Fields from default config.
   public static final int SAMPLE_NUMBER = 123;
 ```
-> You might be wondering why the number has to be wrapped in single-quotes.  Try removing them and syncing.
+> You might be wondering why the number has to be wrapped in single-quotes.  Try removing them in your `build.gradle` and re-syncing.
 
 ### boolean
 
