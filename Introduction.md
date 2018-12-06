@@ -80,7 +80,7 @@ Every year Google holds it's annual developer conference, [Google I/O](https://e
 
 If you look at the version history above, you will see that there is basically a new version every year.  With each new version comes (sometimes incompatible) changes.  
 
-Sometimes these changes are cosmetic and change how the application looks.  Sometimes if affects performance, or security or privacy.
+Sometimes these changes are cosmetic and change how the application looks.  Sometimes if affects performance,  security or privacy.
 
 No one is expected to implement all of the latest features immediately - but it is a good idea to be aware of them.  Not only could they help you develop your application; but sometimes they are mandatory changes.
 
