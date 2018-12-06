@@ -376,3 +376,6 @@ The debugger should have interrupted your saving process.  Go ahead and click on
 # Profilers
 
 While outside the scope of this class, you can find more information about the profilers available in the IDE on the [Android Site](https://developer.android.com/studio/profile/).
+
+
+[Continue to Threading -->](Threading)
