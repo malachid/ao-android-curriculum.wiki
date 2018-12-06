@@ -948,6 +948,11 @@ Note that this time it only prompted you with an `@android` value.  Here we will
 >
 > For more information on screen densities, see the [Android Developer site](https://developer.android.com/training/multiscreen/screendensities).
 
+You should have added:
+```xml
+android:textSize="24sp"
+```
+
 Deploy your application and see the results.
 
 ### Add a UI element
