@@ -737,7 +737,7 @@ Add a new function
         }
     }
 ```
-The `assets.open` can throw an IOException and the gson call can throw a couple Gson-specific calls.  We will learn about debugging and logging shortly.  For now, we will treat any error as a failure to load the data by returning `null`.
+The `assets.open` can throw an IOException and the gson call can throw a couple Gson-specific errors.  We will learn about debugging and logging shortly.  For now, we will treat any error as a failure to load the data by returning `null`.
 
 This function could be collapsed into one line, but was expanded to make it easier to read.  In essence, it is reading the file you downloaded earlier, from the `assets` directory, and passing it into Gson which will try to convert it into a `ReadingList` type of model.
 
