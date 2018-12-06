@@ -72,7 +72,7 @@ The databound format looks like:
 * Add a new `<data></data>` element inside of that; and press enter between those start and end tags.
 * Between `</data>` and `</layout>` use Ctrl+V to paste the old layout back inside.
 * Highlight all the `xmlns` attributes on the `ConstraintLayout` and cut them
-* Go inside the `<layout>` element and add a space. Past the `xmlns` attributes (like `<layout xmlns...`)
+* Go inside the `<layout>` element and press space or enter. Paste the `xmlns` attributes (like `<layout xmlns...`)
 
 When we are done, the end result looks like this:
 ```xml
