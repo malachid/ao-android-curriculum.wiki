@@ -371,7 +371,9 @@ private val app: ReadingListApp by lazy { application as ReadingListApp }
 
 We do `by lazy` because otherwise, `application` can be null when accessed too early.
 
-Then change both references to `gson` to `app.gson`.
+Remove your existing `private val gson` variable from `BookListActivity`.
+
+Then change both references to `gson` to `app.gson`.  They are both highlighted in red.
 
 Why would we do this?
 
