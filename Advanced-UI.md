@@ -1021,15 +1021,16 @@ Let's try adding a `Layouts | TableLayout`.  Now, although there are TableRows a
 
 Drag a `Text | TextView` onto the first `TableRow` in the Component Tree. Do the same thing to the second and third `TableRow`.
 
+Click on the 4th `TableRow` and click your delete button. Do the same for the 5th one.
+
 Now, drag a `Text | Plain Text` onto the `textView` in the first `TableRow`. Do the same thing to the other two.
 
-Click on the 4th `TableRow` and click your delete button. Do the same for the 5th one.
 
 Now we are going to go down the list and start styling.
 
 Click the `textView` in the first row, give it an id of `title_label`, set the text to `Title`, make it `18sp` and `B`old.  
 
-The second one will be `author_label` and `Author`. The third `year_label` and `year`.
+The second one will be `author_label` and `Author`. The third `year_label` and `Year`.
 
 Now, the `editText` entries.
 
@@ -1066,6 +1067,8 @@ Update the `EditBookActivity` to show the new UI.
         binding = DataBindingUtil.setContentView(this, R.layout.activity_edit_book)
     }
 ```
+
+> Remember, if you are copy/pasting the binding class may not auto-complete.  If that is the case, just type that class name.
 
 Now, how are we going to tell it _which_ book to display information about?  We need some way to pass the `Book` model from our `BookListActivity` to our `EditBookActivity`.
 
@@ -1186,7 +1189,7 @@ Rebuild to regenerate the binding classes.
 
 `EditBookActivity` can now be updated to bind the new `EditableBook` model.
 
-Then update our `onCreate`
+Let's update our `onCreate`
 ```kotlin
         extraBook?.let {
             binding.book = EditableBook(
@@ -1196,6 +1199,8 @@ Then update our `onCreate`
 ```
 
 Rebuild and deploy your application.
+
+Click on one of the books.
 
 [![Two-way DB](https://github.com/malachid/ao-android-curriculum/wiki/images/twoway1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/twoway1.png)
 
