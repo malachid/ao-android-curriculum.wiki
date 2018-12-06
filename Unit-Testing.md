@@ -691,7 +691,7 @@ Now, back in the `BookListActivityUITests` add a new `@Before` function to run b
     }
 ```
 
-Run the test a few times, and you will see that it now functions correctly.  Each time it runs, it clears the shared preferences, validates that the field is empty, restarts the activity and then verifies that it is no longer empty.
+Run the test a few times, and you will see that it now functions correctly.  Each time it runs _from a test_, it clears the shared preferences, validates that the field is empty, restarts the activity and then verifies that it is no longer empty.
 
 > As you can probably tell, you are no longer in the realm of just validating one tiny piece of business logic. There are lots of moving parts and if any one of them goes wrong, it looks like everything fell apart.  Besides performance issues, this is a big reason why you should have less of these tests than of the others.  These tests are less reliable than the others, more likely to break, and going to cost you more time to maintain.
 
