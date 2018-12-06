@@ -400,7 +400,7 @@ The `@{...}` format tells the framework to execute that instruction; thus, it ge
 
 Do similar with the author and year.
 
-Now, we can just set the `book` and everything else will fall into line.
+Now, we can just set the `book` and everything else should fall into line.
 
 ## Adapter
 
@@ -570,7 +570,7 @@ First, add two more variables
 ```
 We are able to define the adapter already because we chose to allowing setting the ReadingList in it after the fact.
 
-Now, in our `onCreate`, immediately after we define `binding` let's define the `layoutManager` and setup our `recyclerView`.
+Now, in our `onCreate`, immediately after we define `binding` let's define the `viewManager` and setup our `recyclerView`.
 ```kotlin
         viewManager = LinearLayoutManager(this)
         binding.recycler.apply {
