@@ -66,7 +66,15 @@ The databound format looks like:
     <your original layout here... />
 </layout>
 ```
-When we make the layout a child, and move the xmlns from the ConstraintLayout to the new layout element, the end result looks like this:
+
+* Select everything (except the `<?xml ... ?>` line) and Ctrl+X to cut it.
+* Add a new `<layout></layout>` element and press enter between the start and end tags.
+* Add a new `<data></data>` element inside of that; and press enter between those start and end tags.
+* Between `</data>` and `</layout>` use Ctrl+V to paste the old layout back inside.
+* Highlight all the `xmlns` attributes on the `ConstraintLayout` and cut them
+* Go inside the `<layout>` element and add a space. Past the `xmlns` attributes (like `<layout xmlns...`)
+
+When we are done, the end result looks like this:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <layout
