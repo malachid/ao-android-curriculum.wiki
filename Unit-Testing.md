@@ -252,7 +252,7 @@ So how do we fix it?  This is the type of case where [StackOverflow](https://sta
 
 According to that S.O. answer, we will replace `androidTestImplementation 'androidx.test:runner:1.1.0'` with `androidTestImplementation "androidx.test.ext:junit:1.0.0"`.
 
-Open your module-level `build.gradle`.  Find the line that starts with `androidTestImplementation 'androidx.test:runner`.  Currently, mine says `androidTestImplementation 'androidx.test:runner:1.1.1-alpha01'`, so already the S.O. answer is out of date.  Replace that entire line with:
+Open your module-level `build.gradle`.  Find the line that starts with `androidTestImplementation 'androidx.test:runner`.  Currently, mine says `androidTestImplementation 'androidx.test:runner:1.1.1-alpha01'`, so already the S.O. answer is already out of date (Expect Change).  Replace that entire line with:
 ```gradle
 androidTestImplementation "androidx.test.ext:junit:1.0.0"
 ```
@@ -261,7 +261,7 @@ Sync your project.
 
 Go back to `ExampleInstrumentedTest`.  
 
-Remove the `AndroidJunit4` import, and when prompted select the `ext` one.
+Remove the `AndroidJunit4` import (you may need to expand the imports to see it), and when prompted select the `ext` one.
 
 Now, what about the `InstrumentationRegistry`?  Let's take a shortcut this time.  Ctrl+Click (or Command+Click on a Mac) on the struck-through word `InstrumentationRegistry`.  You will notice in the Javadocs provided there that it says:
 
