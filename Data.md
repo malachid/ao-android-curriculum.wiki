@@ -25,7 +25,9 @@ Data is a necessary part of any application.  We will show you a few ways you ca
 
 # buildConfigField and BuildConfig.java
 
-In your IDE menu bar, click on `Navigate` and notice the shortcut for `Class...`.  For me it is currently `Ctrl+N`.  It will be different for various platforms, and can also be changed by you in your `File | Settings | Keymap`.  While you can use the menu to open this dialog, you will use it a lot.
+In your IDE menu bar, click on `Navigate` and notice the shortcut for `Class...`.  For me it is currently `Ctrl+N`.  For a Mac, it is `Command+O`.  It will be different for various platforms, and can also be changed by you in your `File | Settings | Keymap`.  While you can use the menu to open this dialog, it is worth learning as you will use it a lot.
+
+> You can also find a list of the default shortcuts [here](https://developer.android.com/studio/intro/keyboard-shortcuts).
 
 Open that dialog now.
 
