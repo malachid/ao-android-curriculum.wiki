@@ -151,4 +151,4 @@ Another useful tool is the AVD (Android Virtual Device) Manager.  It allows you 
 
 While we are going to be building from the IDE, it is also possible to build from the command line.  
 
-[Continue to Basic UI](Basic-UI)
+[Continue to Basic UI -->](Basic-UI)
