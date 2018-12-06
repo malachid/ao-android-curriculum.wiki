@@ -84,6 +84,8 @@ Once the sync has finished, go back to your `BuildConfig.java` and notice the ne
   public static final int SAMPLE_NUMBER = 123;
 ```
 > You might be wondering why the number has to be wrapped in single-quotes.  Try removing them in your `build.gradle` and re-syncing.
+>
+> Once you have completed that test, change the code back and re-sync.
 
 ### boolean
 
