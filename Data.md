@@ -303,7 +303,7 @@ With all the boilerplate out of the way, we now use the Android KTX inside the n
         }
     }
 ```
-> The IDE may try to get you to auto-import the `android.provider.Settings.*` from the `putString` call.  That is the wrong import.  Click on the word `edit` in `prefs.edit` and it will prompt you to import the `androidx.core.content.edit`.  Once that is completed, the `putString` method is no longer red.
+> The IDE may try to get you to auto-import the `android.provider.Settings.*` from the `putString` call.  That is the wrong import.  Click on the word `edit` in `prefs.edit` and it will prompt you to import the `androidx.core.content.edit`.  Once that is completed, the `putString` method is no longer red.  In general, it's a good idea to resolve imports outside-in and top-down.
 
 
 The final class should look something like this:
@@ -381,7 +381,9 @@ Let's start by providing ourselves something to update.
 
 #### strings.xml
 
-Open your `strings.xml` and add a new entry:
+Open your `strings.xml`.  If you don't remember where it is, you can also navigate to it on the menu from `Navigate | File`.
+
+Add a new entry:
 ```xml
 <string name="last_login">Your last login was: %1$s</string>
 ```
