@@ -914,7 +914,6 @@ Right-click on your `ui` package and select `New | Kotlin File/Class` and name i
 ```kotlin
 package com.aboutobjects.curriculum.readinglist.ui
 
-import android.view.View
 import com.aboutobjects.curriculum.readinglist.model.Book
 
 class BookClickListener(val bookClicked: (Book) -> Unit) {
