@@ -785,6 +785,8 @@ Run your application.
 
 On the bottom right corner of your IDE, open the `Device File Explorer`.  Similar to how we opened the `shared_prefs` earlier, we are going to open `data/data/com.aboutobjects.curriculum.readinglist/files/BooksAndAuthors.json`.
 
+> If you don't see a `files` directory, right-click on the `com.aboutobjects.curriculum.readinglist` directory and select `Synchronize`.
+
 Now, you'll notice that your Json is one really long unwieldy line.  Let's see what we can do about that.
 
 Close the file.
