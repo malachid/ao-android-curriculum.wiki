@@ -120,7 +120,7 @@ The dialog starts on the `SDK Platforms` tab.  Your window will look something l
 
 For production applications, you would want to install each version you support so that you can test customer issues.  For now, just enable the `Android 9.0 (Pie)` line if it is not already enabled and click `Apply`.
 
-If it is already installed when you open this page (as indicated in the far right column), the `Apply` button will be commented out and you can skip this step.  This might be the case if you already had the IDE installed.
+> If it is already installed when you open this page (as indicated in the far right column), the `Apply` button will be commented out and you can skip this step.  This might be the case if you already had the IDE installed.
 
 #### SDK Tools
 
