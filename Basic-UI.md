@@ -113,7 +113,7 @@ It is important to know that the options presented on this screen will be differ
 
 #### Activity Name
 
-This will be the name of the activity class that is used to launch your application.  It defaults to `MainActivity` (without the `.kt` or `.java`).
+This will be the name of the activity class that is used to launch your application.  It defaults to `MainActivity` (without the `.kt` or `.java` extension).
 
 Many people don't bother changing it because it is the launching point of their app.  Unfortunately, after a few major revisions, they introduce things like splash screens or seasonally change what the starting point should be.  For that reason, I suggest that we name it for what it does rather than for where it is currently being called.
 
