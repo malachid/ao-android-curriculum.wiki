@@ -743,7 +743,9 @@ Select a `Pie`/`API Level 28`/`Android 9.0 (Google Play)` option available to yo
 
 > Note that there is a difference between `(Google Play)` and `(Google APIs)`
 
-When you have chosen the one you want, click the `Download` link.  This step takes awhile.
+When you have chosen the one you want, click the `Download` link, if available.  This step takes awhile.
+
+> If you have previously downloaded this system image, you will skip this step.
 
 [![Download System Image](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd5.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/android-avd5.png)
 
