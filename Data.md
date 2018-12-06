@@ -190,12 +190,15 @@ Google recently introduced the Android KTX (Kotlin Extensions) to reduce some of
 Google also recently started changing the package structure of their APIs.  In order to use KTX, we need to first migrate our application to the new API structure, AndroidX.  You can read more about the change [here](https://developer.android.com/jetpack/androidx/).
 
 [![Refactor AndroidX 1](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-1.png)
+
 First, in the toolbar go to `Refactor | Migrate to AndroidX`.  
 
 [![Refactor AndroidX 2](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-2.png)
+
 It will give you a warning.  Select `Migrate`
 
 [![Refactor AndroidX 3](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/refactor-ax-3.png)
+
 It shows you what it will do. Choose `Do Refactor`.
 
 ## Add Android KTX
