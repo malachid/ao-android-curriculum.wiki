@@ -585,6 +585,7 @@ Lastly, inside our `loadJson()?.let {` closure, call
 ```kotlin
 viewAdapter.readingList = it
 ```
+That will update our adapter (and notify any listeners) once the data is loaded.
 
 ## Debugging Databinding
 
