@@ -142,7 +142,6 @@ Click `Finish`.
 .idea/
 *.iml
 *.iws
-target/
 local.properties
 .gradle/
 ```
