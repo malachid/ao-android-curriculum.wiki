@@ -1208,9 +1208,9 @@ Click on one of the books.
 
 It now populates and lets you make changes; but those changes are lost when you leave the screen.
 
-We could automatically persist any changes you make as soon as you make them, but then how would you change your mind / Cancel?
+We could automatically persist any changes you make as soon as you make them, but then how would you change your mind or cancel?
 
-A more intuitive approach might be to have a save button, and continue to allow leaving without saving result in cancellation.
+A more intuitive approach might be to have a save button, and continue to allow leaving without saving to result in cancellation.
 
 To add a save button we have a few choices.  A common approach might be to add a big button at the bottom of the page.  A less disruptive approach might be to add something to the toolbar.  Let's go with that approach.
 
@@ -1234,7 +1234,9 @@ Right-click on the new `menu` folder and select `New | Menu resource file`.
 
 [![Menu Resource 2](https://github.com/malachid/ao-android-curriculum/wiki/images/menu4.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/menu4.png)
 
-Select `menu_edit_book.xml` and click `OK`.
+Name it `menu_edit_book.xml` and click `OK`.
+
+Add the following `<item/>` to your new menu.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -1343,6 +1345,8 @@ Add a new function
 ```
 What we are doing here is converting the ObservableField values into a new `Book` model and returning it. The ObservableField class has a `set(value)` and a `get(): value` function which we are utilizing. We are also using our new `Author.from(name)` function that we just created.
 
+> While we could listen for changes and automatically re-create an edited book, that could cause many unnecessary models.  This function is only called once, during save, which is much more efficient than every time the user types something.
+
 ### BookListActivity
 
 How do we return a value to `BookListActivity`?
@@ -1392,6 +1396,8 @@ Now we can update our `onOptionsItemSelected` to return the result.
     }
 ```
 If the `binding.book` (our `EditableBook`) is not null, we set the result to OK and call the function we created earlier to serialize it.
+
+This results in the calling activity getting a callback.  We should probably write that too.
 
 ### And back to BookListActivity
 
