@@ -736,8 +736,8 @@ On the next screen, you are asked to select a system image.
 Google shows you the recommended system images - and they may be different on your platform than they are on mine.  
 
 > One thing I have noticed is that even though x86_64 (64-bit) may be supported and shown under the x86 tab, it doesn't necessarily show under the Recommended tab.  This is unfortunate since the x86_64 images will perform better on platforms that support it.
-
-If your system is not an x86 platform, the x86 images do not add any performance benefit to you.
+> 
+> If your system is not an x86 platform, the x86 images do not add any performance benefit to you.
 
 Select a `Pie`/`API Level 28`/`Android 9.0 (Google Play)` option available to you.  If you wish to select the `x86 Images` tab to find one that is `x86_64` you may do so - just make sure the rest of the options match.
 
