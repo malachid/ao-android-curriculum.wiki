@@ -291,8 +291,9 @@ When we specify the `prefs` value, we are giving it the name of a file to use (`
     }
 ```
 
-With all the boilerplate out of the way, we now use the Android KTX inside `onCreate` to just store (with the `putString`) when the user last launched this activity. 
-> This time, we are overriding a method in the parent class.  Press `Ctrl+O` and select the `onCreate(savedInstanceState: Bundle?): Unit` method.  Click `OK`.  There are multiple `onCreate` methods; make sure you select the correct one.
+Next, we are going to override a method in the parent class.  Press `Ctrl+O` and select the `onCreate(savedInstanceState: Bundle?): Unit` method.  Click `OK`.  There are multiple `onCreate` methods; make sure you select the correct one.
+
+With all the boilerplate out of the way, we now use the Android KTX inside the new `onCreate` to just store (with the `putString`) when the user last launched this activity. 
 ```kotlin
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
