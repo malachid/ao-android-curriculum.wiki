@@ -171,6 +171,16 @@ Sync and look at your `BuildConfig`.
 >
 > The single-quotation marks prevent the variable from being processed, thus treating the `${` as a string literal instead of as instructions.
 
+
+Before moving on, your `BuildConfig.java` should have these entries:
+```java
+  // Fields from default config.
+  public static final boolean SAMPLE_BOOLEAN = true;
+  public static final int SAMPLE_NUMBER = 123;
+  public static final String SAMPLE_STRING = "This is a string";
+  public static final String SAMPLE_VARIABLE = "This is a sample variable";
+```
+
 # SharedPreferences
 
 Google recently introduced the Android KTX (Kotlin Extensions) to reduce some of the boilerplate code.  Let's use that for this example.
