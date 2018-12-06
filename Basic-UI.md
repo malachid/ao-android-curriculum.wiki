@@ -1184,3 +1184,4 @@ End result should look something like
 
 You now have two styles. One generic title style, and one specifically light colored.  The `LightTitle` inherits the attributes from `MyTitle`.  In this way you can organize your styles so that a simple change has application-wide impact.
 
+[Continue to Data -->](Data)
