@@ -607,7 +607,10 @@ You can also use BindingAdapters so that the system knows how to use `Author` mo
 
 Another option for us is to write a function that handles it specifically.  These are often contained in the view model classes, or within extension functions.
 
-Let's take a simpler approach.  Update our `Author` model.
+We'll take a simpler approach.  
+
+Let's update our `Author` model to have a `displayName` function.
+
 ```kotlin
 package com.aboutobjects.curriculum.readinglist.model
 
