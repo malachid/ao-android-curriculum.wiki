@@ -523,6 +523,8 @@ Sync your application.
 
 In the same package as `BookListActivityTest`, let's create `BookListActivityUITests`.
 
+Like before, we will annotate the class with `@RunWith(AndroidJUnit4::class)`.
+
 Similar to when we did `import org.junit.Assert.*`, we shouldn't have to manually add the `import androidx.test.espresso.Espresso.*`, but...
 
 ```kotlin
