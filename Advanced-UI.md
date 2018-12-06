@@ -668,6 +668,8 @@ To do that, we are going to update our `ReadingListAdapter` to handle more than 
 
 Like before, let's start with defining the layout for the new row.  Let's call it `item_title.xml` with a `layout` Root element.
 
+Add a TextView and we'll use our `ReadingList` model as the variable.
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
