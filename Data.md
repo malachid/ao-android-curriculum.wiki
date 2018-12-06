@@ -121,7 +121,7 @@ In your project-level `build.gradle`, let's add a global variable.  That's the o
 
 > If you checked out our git repository, it would read `build.gradle (Project: __name_of_git_directory__)`.
 
-After `buildscript` but before `allprojects` add a new closure at the same level as those two, like so:
+After `buildscript` but before `allprojects` add a new `project.ext` closure at the same level as those two, like so:
 
 ```gradle
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
