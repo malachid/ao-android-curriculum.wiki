@@ -203,7 +203,7 @@ It shows you what it will do. Choose `Do Refactor`.
 
 ## Add Android KTX
 
-In the `dependencies` closure of your module-level `build.gradle`, add this
+In the `dependencies` closure of your module-level `build.gradle`, add the KTX core dependency
 ```gradle
 implementation 'androidx.core:core-ktx:1.0.1'
 ```
