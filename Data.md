@@ -464,7 +464,7 @@ Inside our `companion object`, add
 const val displayPattern = "yyyy.MM.dd 'at' HH:mm:ss z"
 ```
 
-Add a format value
+Add a format value (not inside the `companion object`)
 ```kotlin
     private val displayFormat: SimpleDateFormat by lazy { 
         SimpleDateFormat(displayPattern, Locale.getDefault())
@@ -519,6 +519,14 @@ In your emulator, open the application drawer and long press on the ReadingList 
 [![Clear Data 1](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata1.png)
 
 Click on `App info`.
+
+[![Clear Data 2](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2.png)
+
+Click on `FORCE STOP`.
+
+[![Clear Data 2](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2b.png)
+
+Click on `Ok`
 
 [![Clear Data 2](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/cleardata2.png)
 
