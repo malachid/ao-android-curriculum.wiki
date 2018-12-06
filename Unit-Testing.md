@@ -383,7 +383,7 @@ Although more in-depth than we will cover here, that is the basic idea behind de
 
 Let's continue.
 
-Open `ExampleInstrumentedTest` and change `Application` to `ReadingListApp`.
+Open `ExampleInstrumentedTest`, change `Application` to `ReadingListApp` and optimize your imports.
 
 Now, you could do `appContext.gson`, for example.
 
@@ -393,7 +393,7 @@ Run your test and make sure everything still works.
 
 So what would be a useful instrumentation test?  Something that relies on knowledge of the Android system - but does not rely on the UI?
 
-Remember when we wrote `"${it.books.size} books loaded"`?  If we had been doing proper TDD (Test-Driven Development), we would have noticed earlier that the message looks odd when there is only 1 book loaded.  Maybe we need to not only move that string to the resources, but choose which string based on how many books were loaded?
+Remember when we wrote `"${it.books.size} books loaded"`?  If we had been doing proper TDD ([Test-Driven Development](https://en.wikipedia.org/wiki/Test-driven_development)), we would have noticed earlier that the message looks odd when there is only 1 book loaded.  Maybe we need to not only move that string to the resources, but choose which string based on how many books were loaded?
 
 In this case, we are going to retrofit our application to be testable, and test it.
 
