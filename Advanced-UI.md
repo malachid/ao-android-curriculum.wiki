@@ -950,12 +950,12 @@ Redeploy your application to make sure the binding classes are re-generated.
 
 ### ReadingListAdapter.kt
 
-Our adapter now needs updated to populate the new `listener` variable.
+Our adapter now needs to be updated to populate the new `listener` variable.
 
 First, we'll update our class definition to take a lambda in the constructor.
 ```kotlin
 class ReadingListAdapter(
-    val bookClicked: (View, Book) -> Unit
+    val bookClicked: (Book) -> Unit
 ) : RecyclerView.Adapter<DataboundViewHolder<ViewDataBinding>>() {
 ```
 And then update the `onBindViewHolder` for the book case (we don't currently allow clicking on the title)
