@@ -117,7 +117,9 @@ Sync and verify.
 
 Gradle has the ability to specify variables in the project-level `build.gradle`.  How would you then use them inside the module-level `build.gradle` buildConfigField?
 
-In your project-level `build.gradle`, let's add a global variable.
+In your project-level `build.gradle`, let's add a global variable.  That's the one that says `build.gradle (Project: ReadingList)`.
+
+> If you checked out our git repository, it would read `build.gradle (Project: __name_of_git_directory__)`.
 
 After `buildscript` but before `allprojects` add a new closure at the same level as those two, like so:
 
