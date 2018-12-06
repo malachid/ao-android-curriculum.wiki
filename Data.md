@@ -602,7 +602,7 @@ The IDE should now show the model package and the BookListActivity under the `re
 
 ### Creating Kotlin Data Classes
 
-Most of us will naturally start at the top of the Json and work our way down.  If you do that, you will create the "title" variable, then realize you can't create the new variable until you create the "book" model.  While creating that model, you'll realize that you can finish it until you create the "author" model.
+Most of us will naturally start at the top of the Json and work our way down.  If you do that, you will create the "title" variable, then realize you can't create the `ReadingList` model until you create the `Book` model.  While creating that model, you'll realize that you can't finish it until you create the `Author` model.
 
 It is in your best interest to fully understand the model you are trying to represent before you start coding it.  This is especially true when different sub-models tend to have the same parameters and could be represented by the same type of object (like say, a "thumbnail").  Based on that, and our analysis above - let's work our way inside out and start with models that have no nested dependencies.
 
