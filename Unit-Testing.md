@@ -704,3 +704,5 @@ While this is a good goal, the reality is that these kinds of tests rarely stay 
 If you absolutely have to write automated End-2-End tests, you can do it with Espresso as we did in the last step. You can also tests your tests with [Firebase Test Lab](https://firebase.google.com/docs/test-lab/).
 
 The recommendation, if possible, would be to leave End-2-End tests to a QA team.  They tend to have entire matrices of running different combinations of tests with different inputs and looking for regressions.  You would be better off finding things before it got that far.
+
+[Continue to Advanced UI -->](Advanced-UI)
