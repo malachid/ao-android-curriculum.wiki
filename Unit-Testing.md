@@ -286,6 +286,8 @@ Go back to your module-level `build.gradle` and add two more dependencies (which
     androidTestImplementation 'org.mockito:mockito-core:2.18.3'
 ```
 
+Sync your project.
+
 In `ExampleInstrumentedTest` replace `val appContext = InstrumentationRegistry.getTargetContext()` with the information from above:
 ```kotlin
 val appContext = androidx.test.core.app.ApplicationProvider.getApplicationContext<Application>()
