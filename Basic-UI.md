@@ -977,7 +977,7 @@ If you deploy your application now, what do you see?
 
 The Earth shows up, but it takes the whole screen.  Where is your text?
 
-If you look at your TextView, you will see that it is constrained to all edges of the parent.  What about the ImageView?  It has no constraints, so it is overlapping it and taking over the whole screen.  You can see this by clicking on the `Design` tab at the bottom of the screen.
+If you look at your TextView, you will see that it is constrained to all edges of the parent.  What about the ImageView?  It has no constraints, so it is overlapping it and taking over the whole screen.  You can see this by clicking on the `Design` tab at the bottom of the screen in the IDE.
 
 Go back to the `Text` view and let's fix it.
 
