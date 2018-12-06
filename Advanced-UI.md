@@ -836,7 +836,7 @@ If you look at the `companion object` some of those variables are also grayed ou
 ```
 We're almost done with this file.
 
-Your imports are probably collapsed to look like `import ...`. Click on those dots to expand that section.  You'll notice quite a few of those imports are also no longer required.  We'll take a shortcut to clean those up.  Use Ctrl+Alt+O (or Ctrl+Option+O on Mac) to Optimize Imports.
+Your imports are probably collapsed to look like `import ...`. Click on those dots to expand that section.  You'll notice quite a few of those imports are also no longer required.  We'll take a shortcut to clean those up.  Use `Ctrl+Alt+O` (or `Ctrl+Option+O` on Mac) to Optimize Imports.
 
 Let's do one last piece of cleanup while we are here.
 
