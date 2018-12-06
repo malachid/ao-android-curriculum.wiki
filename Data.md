@@ -265,9 +265,9 @@ class BookListActivity : AppCompatActivity() {
 
 First we have our Kotlin `companion object`.  If you are unfamiliar with Kotlin, think of this as a block of static variables and functions in Java. 
 
-First, we are defining a `timestampPattern` which comes directly from the Javadocs for SimpleDateFormat.  
+Next, we are defining a `timestampPattern` which comes directly from the Javadocs for SimpleDateFormat.  
 
-Next, we specify a unique key to be stored in our SharedPreferences.  Often strings in Kotlin have variables embedded in them, as in this case. `${BookListActivity::class.java.name}` portion translates to the equivalent of `BookListActivity.class.getName()` in Java.
+Then, we specify a unique key to be stored in our SharedPreferences.  Often strings in Kotlin have variables embedded in them, as in this case. `${BookListActivity::class.java.name}` portion translates to the equivalent of `BookListActivity.class.getName()` in Java.
 
 We then specify a `timestampFormat` value that is created the first time it is called (ie: `by lazy`).  If you put this in the `companion object`, the IDE will complain that `Locale.getDefault()` should not be called statically.
 
