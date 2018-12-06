@@ -284,14 +284,15 @@ Next, we have a function called `timestamp` that just uses the above format to c
     }
 ```
 
-When we specify the `prefs` value, we are giving it the name of a file to use ("samplePrefs.xml"), and telling it what mode to use (MODE_PRIVATE).  The `getSharedPreferences` method exists on the parent `AppCompatActivity`.
+When we specify the `prefs` value, we are giving it the name of a file to use (`samplePrefs`.xml), and telling it what mode to use (MODE_PRIVATE).  The `getSharedPreferences` method exists on the parent `AppCompatActivity`.
 ```kotlin
     private val prefs: SharedPreferences by lazy {
         getSharedPreferences("samplePrefs", Context.MODE_PRIVATE)
     }
 ```
 
-With all the boilerplate out of the way, we now use the Android KTX inside `onCreate` to just store (with the `putString`) when the user last launched this activity.
+With all the boilerplate out of the way, we now use the Android KTX inside `onCreate` to just store (with the `putString`) when the user last launched this activity. 
+> This time, we are overriding a method in the parent class.  Press `Ctrl+O` and select the `onCreate(savedInstanceState: Bundle?): Unit` method.  Click `OK`.  There are multiple `onCreate` methods; make sure you select the correct one.
 ```kotlin
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -301,15 +302,10 @@ With all the boilerplate out of the way, we now use the Android KTX inside `onCr
         }
     }
 ```
+> The IDE may try to get you to auto-import the `android.provider.Settings.*` from the `putString` call.  That is the wrong import.  Click on the word `edit` in `prefs.edit` and it will prompt you to import the `androidx.core.content.edit`.  Once that is completed, the `putString` method is no longer red.
 
 
-
-
--- REFACTOR --
-
-
-I'll include some code here, then we can walk through it.
-
+The final class should look something like this:
 ```kotlin
 package com.aboutobjects.curriculum.readinglist
 
@@ -322,10 +318,10 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 class BookListActivity : AppCompatActivity() {
-
     companion object {
         // from https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
         const val timestampPattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+
         val KEY_TIMESTAMP = "${BookListActivity::class.java.name}::timestamp"
     }
 
@@ -351,13 +347,6 @@ class BookListActivity : AppCompatActivity() {
     }
 }
 ```
-
-
-
-
-
-
-
 
 Save and run your application.
 
