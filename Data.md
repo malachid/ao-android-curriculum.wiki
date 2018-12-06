@@ -360,6 +360,8 @@ You are going to navigate to `data/data/com.aboutobjects.curriculum.readinglist/
 
 Right-click on `samplePrefs.xml` and choose `Open`.
 
+> If it fails the first time, try to Open it a second time.
+
 It should look something like this:
 ```xml
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
