@@ -398,7 +398,7 @@ android:text="@{book.title}"
 ```
 The `@{...}` format tells the framework to execute that instruction; thus, it gets the title from the book variable.  Technically, if you are familiar with Java, it is calling `book.getTitle()`.  Kotlin in our model just hides that syntax.
 
-Do the same with the author and year.
+Do similar with the author and year.
 
 Now, we can just set the `book` and everything else will fall into line.
 
