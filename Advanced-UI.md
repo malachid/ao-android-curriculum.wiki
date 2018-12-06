@@ -656,13 +656,15 @@ Edit the `recycler` closure in our `BookListActivity` and add a DividerItemDecor
 ```
 We specify `this@BookListActivity` because `this` refers to the `binding.recycler` itself.
 
+Redeploy your application.
+
 [![Adapter with Divider](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/adapter3.png)
 
 ## Multiple View Types
 
-It's starting to look pretty good.  Our ReadingList model also has its' own title.  Maybe we can add that to our list?
+It's starting to look pretty good.  Our `ReadingList` model also has its' own title.  Maybe we can add that to our list?
 
-To do that, we are going to update our ReadingListAdapter to handle more than one type of row.
+To do that, we are going to update our `ReadingListAdapter` to handle more than one type of row.
 
 Like before, let's start with defining the layout for the new row.  Let's call it `item_title.xml` with a `layout` Root element.
 
