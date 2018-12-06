@@ -706,18 +706,20 @@ You can find more on Espresso testing [here](https://developer.android.com/train
 
 Some additional Espresso dependencies you might find useful:
 ```gradle
-  androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.0'
-  androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.1.0'
-  androidTestImplementation 'androidx.test.espresso:espresso-intents:3.1.0'
-  androidTestImplementation 'androidx.test.espresso:espresso-accessibility:3.1.0'
-  androidTestImplementation 'androidx.test.espresso:espresso-web:3.1.0'
-  androidTestImplementation 'androidx.test.espresso.idling:idling-concurrent:3.1.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.0'
+    androidTestImplementation('androidx.test.espresso:espresso-contrib:3.1.0') {
+        exclude module:'recyclerview'
+    }
+    androidTestImplementation 'androidx.test.espresso:espresso-intents:3.1.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-accessibility:3.1.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-web:3.1.0'
+    androidTestImplementation 'androidx.test.espresso.idling:idling-concurrent:3.1.0'
 
-  // The following Espresso dependency can be either "implementation"
-  // or "androidTestImplementation", depending on whether you want the
-  // dependency to appear on your APK's compile classpath or the test APK
-  // classpath.
-  androidTestImplementation 'androidx.test.espresso:espresso-idling-resource:3.1.0'
+    // The following Espresso dependency can be either "implementation"
+    // or "androidTestImplementation", depending on whether you want the
+    // dependency to appear on your APK's compile classpath or the test APK
+    // classpath.
+    androidTestImplementation 'androidx.test.espresso:espresso-idling-resource:3.1.0'
 ```
 
 # End-2-End Tests
