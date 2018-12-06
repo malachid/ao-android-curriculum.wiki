@@ -223,14 +223,35 @@ Open your `BookListActivity`.
 
 Inside the class, we'll add a `companion object`.  If you are unfamiliar with Kotlin, think of this as a block of static variables and functions in Java. 
 ```kotlin
+package com.aboutobjects.curriculum.readinglist
+
+import androidx.appcompat.app.AppCompatActivity
+
+class BookListActivity : AppCompatActivity() {
     companion object {
-        
+
     }
+}
 ```
+
+We'll add a couple static variables inside that block.
+
+```kotlin
+// from https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
+const val timestampPattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+```
+The `timestampPattern` comes directly from the Javadocs for `SimpleDateFormat`.  Specifying `const` is like final in Java.
+
+```kotlin
+val KEY_TIMESTAMP = "${BookListActivity::class.java.name}::timestamp"
+```
+`KEY_TIMESTAMP` will be a unique key to be stored in our `SharedPreferences`.  Often strings in Kotlin have variables embedded in them, as in this case. The `${BookListActivity::class.java.name}` portion translates to the equivalent of `BookListActivity.class.getName()` in Java.  Unfortunately, Kotlin does not recognize this as something that can be a constant.
+
+
 
 
 -- REFACTOR --
----
+
 
 I'll include some code here, then we can walk through it.
 
@@ -276,11 +297,8 @@ class BookListActivity : AppCompatActivity() {
 }
 ```
 
-First we have our Kotlin `companion object`.  If you are unfamiliar with Kotlin, think of this as a block of static variables and functions in Java. 
 
-Next, we are defining a `timestampPattern` which comes directly from the Javadocs for `SimpleDateFormat`.  
 
-Then, we specify a unique key to be stored in our `SharedPreferences`.  Often strings in Kotlin have variables embedded in them, as in this case. The `${BookListActivity::class.java.name}` portion translates to the equivalent of `BookListActivity.class.getName()` in Java.
 
 We then specify a `timestampFormat` value that is created the first time it is called (ie: `by lazy`).  If you put this in the `companion object`, the IDE will complain that `Locale.getDefault()` should not be called statically.
 
