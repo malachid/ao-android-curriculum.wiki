@@ -405,7 +405,7 @@ Open your `strings.xml` and create 3 new strings.
     <string name="loaded_one">One book loaded.</string>
     <string name="loaded_some">%1$d books loaded.</string>
 ```
-In the `BookListActivity` FILE, but _AFTER_ the last closing `}` add a function
+In the `BookListActivity` FILE, but _AFTER_ the last closing BRACKET (`}`) add a function
 ```kotlin
 fun Context.getBooksLoadedMessage(numberOfBooks: Int): String {
     return when(numberOfBooks) {
@@ -415,7 +415,7 @@ fun Context.getBooksLoadedMessage(numberOfBooks: Int): String {
     }
 }
 ```
-This is what Kotlin calls an Extension function.  Technically this is the same thing as the Java class:
+This probably looks very odd to Java developers.  This is what Kotlin calls an Extension function.  Technically this is the same thing as the Java class:
 ```java
 public static String getBooksLoadedMessage(Context context, int numberOfBooks)
 ```
