@@ -121,7 +121,9 @@ Open your `BookListActivity`.  First we are going to add a new variable
 private lateinit var binding: ActivityBookListBinding
 ```
 
-This tells the system that we _will_ give it a value later.  It's not set yet, but we can not set it to null.
+> If you try to copy/paste that line and it doesn't recognize the class, remove it and try typing it out instead.
+
+The `lateinit` tells the system that we _will_ give it a value later.  It's not set yet, but we can not set it to null.
 
 Then, in our `onCreate`, replace this line
 ```kotlin
@@ -154,6 +156,8 @@ binding.loginText.text = resources.getString(R.string.last_login, displayFormat.
 ```
 
 If you ever catch yourself writing `findViewById`, stop and ask yourself if it could be databound instead.
+
+Optimize your imports and re-deploy to validate that everything is still working.
 
 # RecyclerView
 
