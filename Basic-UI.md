@@ -1156,7 +1156,7 @@ Looking at our current TextView, we have
 * The `textStyle` is a generic style for our LightTitle, so should be moved.
 * The `textSize` is should also move.
 * If our style was just `Title`, we could justify keeping the `textColor` in the layout.  Since we are calling it `LightStyle`, then the intention is to include the color as well. We will move it.
-* What about the `layout_width` and `layout_height`.  This one is an interesting one. On one hand you could argue that LightTitle should (or should not) take up the entire width of the screen, as a matter of styling.  On the other hand, it has the word layout right in the attribute.  This is one that developers often disagree about.  We often tend to put it into the styles because we copy/paste it everywhere; but it is specific to the type of layout the holds it.  We'll leave them for now.
+* What about the `layout_width` and `layout_height`.  This one is an interesting one. On one hand you could argue that LightTitle should (or should not) take up the entire width of the screen, as a matter of styling.  On the other hand, it has the word layout right in the attribute.  This is one that developers often disagree about.  We often tend to put it into the styles because we copy/paste it everywhere; but it is specific to the type of layout that holds it.  We'll leave them for now.
 
 Ok, so let's move `textStyle`, `textSize` and `textColor`.
 
