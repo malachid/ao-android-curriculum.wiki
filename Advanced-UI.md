@@ -983,7 +983,7 @@ Let's do that now.
 ```
 We need to create a new screen to launch when the book is clicked.
 
-> For now we will have the click launch a new Activity. When we get to the Animation chapter, we will update this code to use Fragments instead.
+> For now we will have the click launch a new Activity. When we get to the [Fragments](Fragments) chapter, we will update this code to use Fragments instead.
 
 #### EditBookActivity
 
