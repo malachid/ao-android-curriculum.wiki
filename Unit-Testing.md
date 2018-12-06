@@ -244,7 +244,7 @@ If you hover your mouse over `AndroidJunit4` in `@RunWith(AndroidJUnit4::class)`
 
 If we look at the [JavaDocs](https://developer.android.com/reference/androidx/test/runner/AndroidJUnit4) we see that it says `use androidx.test.ext.junit.runners.AndroidJUnit4 instead.`
 
-Remember our earlier discussion about the state of Android Testing and the other discussion about Expect Change?  If you go to the current documentation for [the Junit Runner](https://developer.android.com/training/testing/junit-runner), it still tells you to use `androidTestImplementation 'androidx.test:runner:1.1.0'`.  However, if you go further down the page and click on the [Release Notes](https://developer.android.com/training/testing/release-notes) you will see that it says `Deprecate androidx.test.runner.AndroidJUnit4 and replace with androidx.test.ext.junit.runners.AndroidJUnit4`.
+Remember our earlier discussion about the [State of Android Testing](#state-of-android-testing) and the other discussion about [Expect Change](Introduction#Expect-Change)?  If you go to the current documentation for [the Junit Runner](https://developer.android.com/training/testing/junit-runner), it still tells you to use `androidTestImplementation 'androidx.test:runner:1.1.0'`.  However, if you go further down the page and click on the [Release Notes](https://developer.android.com/training/testing/release-notes) you will see that it says `Deprecate androidx.test.runner.AndroidJUnit4 and replace with androidx.test.ext.junit.runners.AndroidJUnit4`.
 
 Lesson here - documentation is not always up to date.
 
