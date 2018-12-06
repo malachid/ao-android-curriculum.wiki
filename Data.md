@@ -272,8 +272,10 @@ The `timestampFormat` value is created the first time it is called because of th
         SimpleDateFormat(timestampPattern, Locale.getDefault())
     }
 ```
-> Make sure to use the `import java.text.SimpleDateFormat` not the `icu` one.
+> When the class does not yet have an `import` for the class you are referencing, the IDE will try to suggest possible solutions.  If you click on the red highlighted word, the IDE will prompt you to select one.  I tend to use `Alt+Enter` to bring up the suggestions, but it will also add a clickable lightbulb in the left gutter near the line numbers.
 >
+> Make sure to use the `import java.text.SimpleDateFormat` not the `icu` one.
+
 > If you put this in the `companion object`, the IDE will complain that `Locale.getDefault()` should not be called statically.
 
 
@@ -808,6 +810,6 @@ Much better, right?
 
 There are many other ways to save and restore data.  A common way, locally, has been sqlite3.  There are also graph database options like Neo4j that work quite well on Android.  Google recently introduced Room, which is a persistence library and acts in much the same way.  Those are all larger topics that could be discussed in other classes.
 
-It's also quite common for the server to be the source of data.  We'll be talking about that during the chapter on Networking.
+It's also quite common for the server to be the source of data.  We'll be talking about that during the chapter on [Networking](Networking).
 
 [Continue to Unit Testing -->](Unit-Testing)
