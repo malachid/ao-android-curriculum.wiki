@@ -117,6 +117,7 @@ Remember how we specified that our ReadingList could have an empty book list?  L
         Assert.assertEquals(0, readingList.books.size)
     }
 ```
+> Note: Make sure to use the `org.junit` import, not the `junit.framework` import.
 
 Here, we are creating a new `ReadingList` model without specifying a `books` attribute.  We then verify that the model has 0 books (rather than `null`) because of the `emptyList()` we put in the model constructor.
 
