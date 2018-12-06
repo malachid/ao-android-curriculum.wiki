@@ -33,6 +33,8 @@ Open that dialog now.
 
 Search for `BuildConfig` and open the found class.
 
+> It's important to click inside the search field.  If it is not in focus, you could accidentally edit your source code.
+
 ```java
 /**
  * Automatically generated file. DO NOT MODIFY
