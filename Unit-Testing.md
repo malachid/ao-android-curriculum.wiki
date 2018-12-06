@@ -415,7 +415,7 @@ fun Context.getBooksLoadedMessage(numberOfBooks: Int): String {
     }
 }
 ```
-This probably looks very odd to Java developers.  This is what Kotlin calls an Extension function.  Technically this is the same thing as the Java class:
+This probably looks very odd to Java developers.  This is what Kotlin calls an Extension function.  Technically the Java equivalent:
 ```java
 public static String getBooksLoadedMessage(Context context, int numberOfBooks)
 ```
