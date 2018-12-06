@@ -236,16 +236,16 @@ class BookListActivity : AppCompatActivity() {
 
 We'll add a couple static variables inside that block.
 
+The `timestampPattern` comes directly from the Javadocs for `SimpleDateFormat`.  Specifying `const` is like final in Java.
 ```kotlin
 // from https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
 const val timestampPattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
 ```
-The `timestampPattern` comes directly from the Javadocs for `SimpleDateFormat`.  Specifying `const` is like final in Java.
 
+`KEY_TIMESTAMP` will be a unique key to be stored in our `SharedPreferences`.  Often strings in Kotlin have variables embedded in them, as in this case. The `${BookListActivity::class.java.name}` portion translates to the equivalent of `BookListActivity.class.getName()` in Java.  Unfortunately, Kotlin does not recognize this as something that can be a constant.
 ```kotlin
 val KEY_TIMESTAMP = "${BookListActivity::class.java.name}::timestamp"
 ```
-`KEY_TIMESTAMP` will be a unique key to be stored in our `SharedPreferences`.  Often strings in Kotlin have variables embedded in them, as in this case. The `${BookListActivity::class.java.name}` portion translates to the equivalent of `BookListActivity.class.getName()` in Java.  Unfortunately, Kotlin does not recognize this as something that can be a constant.
 
 At this point, you should have something like:
 ```kotlin
@@ -265,33 +265,33 @@ class BookListActivity : AppCompatActivity() {
 
 Now we will add some additional variables and functions inside `BookListActivity` (outside of the `companion object`).
 
+The `timestampFormat` value is created the first time it is called because of the `by lazy` keywords.
 ```kotlin
     private val timestampFormat: SimpleDateFormat by lazy {
         // Don't set Locale.getDefault() in companion because user may change it at runtime
         SimpleDateFormat(timestampPattern, Locale.getDefault())
     }
 ```
-The `timestampFormat` value is created the first time it is called because of the `by lazy` keywords.
-
 > Make sure to use the `import java.text.SimpleDateFormat` not the `icu` one.
-
+>
 > If you put this in the `companion object`, the IDE will complain that `Locale.getDefault()` should not be called statically.
 
+
+Next, we have a function called `timestamp` that just uses the above format to convert the current time to a String and return it.
 ```kotlin
     private fun timestamp(): String {
         return timestampFormat.format(Calendar.getInstance().time)
     }
 ```
-Next, we have a function called `timestamp` that just uses the above format to convert the current time to a String and return it.
 
+When we specify the `prefs` value, we are giving it the name of a file to use, and telling it what mode to use.  In this case, we are telling the system that it is a private file called `samplePrefs.xml`. The `getSharedPreferences` method exists on the parent `AppCompatActivity`.
 ```kotlin
     private val prefs: SharedPreferences by lazy {
         getSharedPreferences("samplePrefs", Context.MODE_PRIVATE)
     }
 ```
-When we specify the `prefs` value, we are giving it the name of a file to use, and telling it what mode to use.  In this case, we are telling the system that it is a private file called `samplePrefs.xml`. The `getSharedPreferences` method exists on the parent `AppCompatActivity`.
 
-
+With all the boilerplate out of the way, we now use the Android KTX inside `onCreate` to just store (with the `putString`) when the user last launched this activity.
 ```kotlin
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -301,7 +301,7 @@ When we specify the `prefs` value, we are giving it the name of a file to use, a
         }
     }
 ```
-With all the boilerplate out of the way, we now use the Android KTX inside `onCreate` to just store (with the `putString`) when the user last launched this activity.
+
 
 
 
