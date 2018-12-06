@@ -934,7 +934,7 @@ Add a new variable in the `data` block
             name="listener"
             type="com.aboutobjects.curriculum.readinglist.ui.BookClickListener" />
 ```
-Then we will update our layout
+Then we will update our layout to add the `focusable`,`clickable` and finally `onClick`.
 ```xml
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
