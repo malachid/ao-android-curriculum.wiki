@@ -110,6 +110,8 @@ buildConfigField "String", "SAMPLE_STRING", '"This is a string"'
 Sync and verify.
 
 > Now wait a sec, why the double-quotes inside the single-quotes?  Try with just double quotes and look at your BuildConfig results.
+>
+> Unlike the other tests, the auto-generation completes; but the code it generates would not be viable.
 
 ### rootProject.ext
 
