@@ -667,3 +667,5 @@ And lastly, make sure to dispose of it when we don't need it anymore.
 ```
 
 Deploy your application and make sure everything is working.
+
+[Continue to Animation -->](Animation)
