@@ -60,7 +60,7 @@ Ok, back in our BookListActivity, we can construct our new log message.
             val reader = InputStreamReader(assets.open(JSON_FILE))
             app.gson.fromJson(reader, ReadingList::class.java)
         } catch (e: Exception) {
-            Log.d(ReadingListApp.TAG, "Failed to load Json from assets/$JSON_FILE",e)
+            Log.d(ReadingListApp.TAG, "Failed to load Json from assets/$JSON_FILE", e)
             null
         }
     }
@@ -69,11 +69,11 @@ You will notice that the TODO no longer shows up on the bottom of the screen.
 
 Let's go ahead and update the other two in this class as well.
 ```kotlin
-            Log.d(ReadingListApp.TAG, "Failed to load Json from files/$JSON_FILE",e)
+            Log.d(ReadingListApp.TAG, "Failed to load Json from files/$JSON_FILE", e)
 ```
 and
 ```kotlin
-            Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE",e)
+            Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE", e)
 ```
 
 While we are at it, let's add an "`i`nformational" log as well.  The format is basically the same as the debug log.  Add a log to your `onCreate`.
@@ -112,7 +112,7 @@ Update our save routine.
             writer.flush()
             writer.close()
         }catch(e: Exception){
-            Log.d(app.TAG, "Failed to save Json to files/$JSON_FILE",e)
+            Log.d(app.TAG, "Failed to save Json to files/$JSON_FILE", e)
         }
     }
 ```
