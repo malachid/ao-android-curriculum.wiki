@@ -65,7 +65,7 @@ At this stage, it is up to the user whether to wait or close your application.  
 
 If they do close the application, Google will report the crash in your dashboard and it is up to you to figure out why it is happening.
 
-Go ahead and remove the new line of code.
+Go ahead and remove the new line of code and optimize your imports.
 
 # Background Thread
 
