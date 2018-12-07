@@ -284,6 +284,8 @@ The `Frames` tab shows the stack trace that got us to the current line of code.
 
 Here, we can see that are currently in the `main`(UI) thread and that we are in `onActivityResult` line 124 of `BookListActivity`.
 
+> Don't be concerned if your line numbers are off slightly.  Extra carriage returns and comments can change this spacing.  In addition, the IDE will automatically change your imports to be more optimial as you use more or less classes within a single package.
+
 Further, we can see it was called from `dispatchActivityResult` line 7454 of `Activity`.  Click it.
 
 Notice how it takes you directly to that source code?
