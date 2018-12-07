@@ -120,7 +120,7 @@ One of the ways we can reduce memory is by avoiding re-allocation of variables t
 
 Let's setup a couple variables to use.
 
-Since we have one method that will draw "under" and one that will draw "over", let's setup two sets of variables so that we can clearly see what is happening.
+Since we have one method that will draw "under" and one that will draw "over" (you did read those Javadocs, right?), let's setup two sets of variables so that we can clearly see what is happening.
 
 ```kotlin
 private val overPaint = Paint()
