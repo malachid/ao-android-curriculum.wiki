@@ -190,7 +190,7 @@ So why did it still fail?
 
 Like last time, it attempted to read the un-corrected json first. That failed, so it read the assets version.
 
-This time, however, it saved a good copy over the top of the bad one.  If you re-deploy again, everything should be fine.
+This time, however, it saved a good copy over the top of the bad one.  If you re-deploy again, everything should be fine (though you now only have the original 18 books).
 
 > It's important that you keep this in mind if you are deploying changes to your customers that affect how the data is saved and restored.
 
