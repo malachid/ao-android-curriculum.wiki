@@ -27,6 +27,8 @@ An ANR (or Application Not Responding) happens when the delay is so great that y
 
 Let's introduce an arbitrary delay so that you can see how this happens.
 
+Open `BookListActivity`.
+
 We'll add the code change inside `saveJson` to mimic a long write operation.
 
 Inside the `try` block, we will introduce a 20-second delay (it's taking a VERY long time to write!).
@@ -45,6 +47,7 @@ private fun saveJson(readingList: ReadingList) {
     }
 }
 ```
+> Use the `java.util` import, not the `icu` import.
 
 > Note that this delay is _inside_ a try/catch block.
 
