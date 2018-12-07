@@ -138,6 +138,8 @@ private val handler = Handler(Looper.getMainLooper())
 ```
 > Make sure to use the `android.os` import not the `java.util` one.
 
+The `Looper.getMainLooper` parameter is what tells the `Handler` to use the `main` thread.
+
 
 Then, update our `thread` block
 ```kotlin
@@ -152,6 +154,8 @@ thread {
     }
 }
 ```
+Here we are just posting at the end of the queue.  There are other methods for more fine grained control.
+
 Set your `Logcat` filter back to `ReadingListApp` and redeploy.
 
 You'll see that your application loads the original list of books, then after 2 seconds, switches to the empty list of books.
