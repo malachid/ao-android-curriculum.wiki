@@ -32,18 +32,18 @@ We'll add the code change inside `saveJson` to mimic a long write operation.
 Inside the `try` block, we will introduce a 20-second delay (it's taking a VERY long time to write!).
 
 ```kotlin
-    private fun saveJson(readingList: ReadingList) {
-        try{
-            val writer = FileWriter(File(filesDir, JSON_FILE))
-            app.gson.toJson(readingList, writer)
-            writer.flush()
-            writer.close()
+private fun saveJson(readingList: ReadingList) {
+    try{
+        val writer = FileWriter(File(filesDir, JSON_FILE))
+        app.gson.toJson(readingList, writer)
+        writer.flush()
+        writer.close()
 
-            TimeUnit.SECONDS.sleep(20L)
-        }catch(e: Exception){
-            Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE",e)
-        }
+        TimeUnit.SECONDS.sleep(20L)
+    }catch(e: Exception){
+        Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE",e)
     }
+}
 ```
 
 > Note that this delay is _inside_ a try/catch block.
@@ -74,13 +74,13 @@ So why wouldn't we just put everything in a background thread?
 
 Inside the end of your `onCreate`, add this snippet
 ```kotlin
-        thread {
-            Log.d(ReadingListApp.TAG, "On thread: ${Thread.currentThread().name}")
-            TimeUnit.SECONDS.sleep(2L)
-            viewAdapter.readingList = ReadingList(
-                title ="Empty Book List"
-            )
-        }
+thread {
+    Log.d(ReadingListApp.TAG, "On thread: ${Thread.currentThread().name}")
+    TimeUnit.SECONDS.sleep(2L)
+    viewAdapter.readingList = ReadingList(
+        title ="Empty Book List"
+    )
+}
 ```
 The intention here is to start a new thread, log which thread it is, wait 2 seconds then update the adapter.
 
@@ -136,16 +136,16 @@ private val handler = Handler(Looper.getMainLooper())
 
 Then, update our `thread` block
 ```kotlin
-        thread {
-            Log.d(ReadingListApp.TAG, "On thread: ${Thread.currentThread().name}")
-            TimeUnit.SECONDS.sleep(2L)
-            handler.post {
-                Log.d(ReadingListApp.TAG, "Now on thread: ${Thread.currentThread().name}")
-                viewAdapter.readingList = ReadingList(
-                    title ="Empty Book List"
-                )
-            }
-        }
+thread {
+    Log.d(ReadingListApp.TAG, "On thread: ${Thread.currentThread().name}")
+    TimeUnit.SECONDS.sleep(2L)
+    handler.post {
+        Log.d(ReadingListApp.TAG, "Now on thread: ${Thread.currentThread().name}")
+        viewAdapter.readingList = ReadingList(
+            title ="Empty Book List"
+        )
+    }
+}
 ```
 Set your `Logcat` filter back to `ReadingListApp` and redeploy.
 
@@ -197,9 +197,9 @@ There are multiple Rx libraries available to us.
 
 To get started, let's update our module-level `build.gradle`.
 ```gradle
-    implementation "io.reactivex.rxjava2:rxjava:2.2.4"
-    implementation 'io.reactivex.rxjava2:rxkotlin:2.3.0'
-    implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
+implementation "io.reactivex.rxjava2:rxjava:2.2.4"
+implementation 'io.reactivex.rxjava2:rxkotlin:2.3.0'
+implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
 ```
 We won't be using the RxBinding at this time.
 
@@ -221,15 +221,15 @@ First, we we will change our return type.  Instead of returning a raw `ReadingLi
 
 Once we do that, we need to update our implementation to return a Maybe version.
 ```kotlin
-    private fun loadJsonFromAssets(): Maybe<ReadingList> {
-        return try{
-            val reader = InputStreamReader(assets.open(JSON_FILE))
-            Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
-        } catch (e: Exception) {
-            Log.d(ReadingListApp.TAG, "Failed to load Json from assets/$JSON_FILE",e)
-            Maybe.empty<ReadingList>()
-        }
+private fun loadJsonFromAssets(): Maybe<ReadingList> {
+    return try{
+        val reader = InputStreamReader(assets.open(JSON_FILE))
+        Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
+    } catch (e: Exception) {
+        Log.d(ReadingListApp.TAG, "Failed to load Json from assets/$JSON_FILE",e)
+        Maybe.empty<ReadingList>()
     }
+}
 ```
 > You wouldn't normally swallow errors, but we explicitly do not want an error here killing the application.  If we wanted to throw an error instead, we could use `Maybe.error`.
 
@@ -240,15 +240,15 @@ How is this version different than the previous version?  This version will allo
 Do the same thing to `loadJsonFromFiles`.
 
 ```kotlin
-    private fun loadJsonFromFiles(): Maybe<ReadingList> {
-        return try {
-            val reader = FileReader(File(filesDir, JSON_FILE))
-            Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
-        } catch (e: Exception) {
-            Log.d(ReadingListApp.TAG, "Failed to load Json from files/$JSON_FILE",e)
-            Maybe.empty<ReadingList>()
-        }
+private fun loadJsonFromFiles(): Maybe<ReadingList> {
+    return try {
+        val reader = FileReader(File(filesDir, JSON_FILE))
+        Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
+    } catch (e: Exception) {
+        Log.d(ReadingListApp.TAG, "Failed to load Json from files/$JSON_FILE",e)
+        Maybe.empty<ReadingList>()
     }
+}
 ```
 
 #### loadJson
@@ -256,10 +256,10 @@ Do the same thing to `loadJsonFromFiles`.
 For `loadJson`, we again want to return a `Maybe<ReadingList>` but this time we will rely on the `switchIfEmpty` keyword to complete the logic.
 
 ```kotlin
-    private fun loadJson(): Maybe<ReadingList> {
-        return loadJsonFromFiles()
-            .switchIfEmpty(loadJsonFromAssets())
-    }
+private fun loadJson(): Maybe<ReadingList> {
+    return loadJsonFromFiles()
+        .switchIfEmpty(loadJsonFromAssets())
+}
 ```
 #### Disposable
 
@@ -274,26 +274,26 @@ We'll get to this in just a moment.
 Now we need to update our `onCreate` to utilize the new method.
 
 ```kotlin
-        loadJsonDisposable = loadJson()
-            .subscribeOn(Schedulers.newThread())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribeBy(
-                onSuccess = {
-                    Log.i(ReadingListApp.TAG, "${it.books.size} books loaded")
-                    viewAdapter.readingList = it
-                    saveJson(it)
-                },
-                onError = {
-                    Log.e(ReadingListApp.TAG, "Error loading books: ${it.message}", it)
-                    it.message?.let {
-                        Snackbar.make(binding.recycler, it, Snackbar.LENGTH_LONG)
-                            .show()
-                    }
-                },
-                onComplete = {
-                    Log.w(ReadingListApp.TAG, "Unable to load any books")
-                }
-            )
+loadJsonDisposable = loadJson()
+    .subscribeOn(Schedulers.newThread())
+    .observeOn(AndroidSchedulers.mainThread())
+    .subscribeBy(
+        onSuccess = {
+            Log.i(ReadingListApp.TAG, "${it.books.size} books loaded")
+            viewAdapter.readingList = it
+            saveJson(it)
+        },
+        onError = {
+            Log.e(ReadingListApp.TAG, "Error loading books: ${it.message}", it)
+            it.message?.let {
+                Snackbar.make(binding.recycler, it, Snackbar.LENGTH_LONG)
+                    .show()
+            }
+        },
+        onComplete = {
+            Log.w(ReadingListApp.TAG, "Unable to load any books")
+        }
+    )
 ```
 Admittedly, this code snippet seems longer.  It is, however, doing a lot more.
 
@@ -308,10 +308,10 @@ Override `onDestroy`
 If that variable is set, we want to dispose of it.   This allows us to tell the system we no longer care about the results of that file being loaded if we are shutting down.
 
 ```kotlin
-    override fun onDestroy() {
-        loadJsonDisposable?.dispose()
-        super.onDestroy()
-    }
+override fun onDestroy() {
+    loadJsonDisposable?.dispose()
+    super.onDestroy()
+}
 ```
 
 #### saveJson
@@ -321,18 +321,18 @@ You'll notice that we are still saving the json on the UI thread.  Let's change 
 Looking at our `saveJson` method, we take a parameter, but don't return anything.  What we will want to use for this is `Completable` which allows us to specify success/error.
 
 ```kotlin
-    private fun saveJson(readingList: ReadingList): Completable {
-        return try{
-            val writer = FileWriter(File(filesDir, JSON_FILE))
-            app.gson.toJson(readingList, writer)
-            writer.flush()
-            writer.close()
-            Completable.complete()
-        }catch(e: Exception){
-            Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE",e)
-            Completable.error(e)
-        }
+private fun saveJson(readingList: ReadingList): Completable {
+    return try{
+        val writer = FileWriter(File(filesDir, JSON_FILE))
+        app.gson.toJson(readingList, writer)
+        writer.flush()
+        writer.close()
+        Completable.complete()
+    }catch(e: Exception){
+        Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE",e)
+        Completable.error(e)
     }
+}
 ```
 We just specify that we are `complete` or that there was an `error` (as well as update the return type).
 
@@ -341,10 +341,10 @@ We call this from two places.
 #### onCreate
 
 ```kotlin
-                    saveJson(it)
-                        .subscribeOn(Schedulers.newThread())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe()
+saveJson(it)
+    .subscribeOn(Schedulers.newThread())
+    .observeOn(AndroidSchedulers.mainThread())
+    .subscribe()
 ```
 We're already logging the failure, so we won't do any extra handling here.  Worst case scenario, next time we start the app it starts with the same content it did this time.
 
@@ -353,51 +353,51 @@ We're already logging the failure, so we won't do any extra handling here.  Wors
 In `onActivityResult` it's a different story.  If we fail to save the changes, then that book won't exist the next time we launch the app.  In this case, we will show a snackbar if there is an error, and we will only add the book to the UI if it succeeded.
 
 ```kotlin
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        // We ignore any other request we see
-        if (requestCode == EDIT_REQUEST_CODE || requestCode == NEW_REQUEST_CODE) {
-            // We ignore any canceled result
-            if (resultCode == Activity.RESULT_OK) {
-                // Grab the books from the data
-                val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
-                val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
-                if (edited != null) {
-                    // Grab the old reading list since it is read-only
-                    viewAdapter.readingList?.let { oldReadingList ->
-                        // Create a new ReadingList
-                        val newReadingList = ReadingList(
-                            title = oldReadingList.title,
-                            books = oldReadingList.books
-                                .toMutableList()
-                                .filterNot {
-                                    it.title == source?.title
-                                    && it.author == source?.author
-                                    && it.year == source?.year
-                                }.plus(edited)
-                                .toList()
-                        )
-                        // Save the results
-                        saveJson(newReadingList)
-                            .subscribeOn(Schedulers.newThread())
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribeBy(
-                                onComplete = {
-                                    // And update our view
-                                    viewAdapter.readingList = newReadingList
-                                },
-                                onError = {
-                                    it.message?.let {
-                                        Snackbar.make(binding.recycler, it, Snackbar.LENGTH_LONG)
-                                            .show()
-                                    }
+override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    // We ignore any other request we see
+    if (requestCode == EDIT_REQUEST_CODE || requestCode == NEW_REQUEST_CODE) {
+        // We ignore any canceled result
+        if (resultCode == Activity.RESULT_OK) {
+            // Grab the books from the data
+            val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
+            val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
+            if (edited != null) {
+                // Grab the old reading list since it is read-only
+                viewAdapter.readingList?.let { oldReadingList ->
+                    // Create a new ReadingList
+                    val newReadingList = ReadingList(
+                        title = oldReadingList.title,
+                        books = oldReadingList.books
+                            .toMutableList()
+                            .filterNot {
+                                it.title == source?.title
+                                && it.author == source?.author
+                                && it.year == source?.year
+                            }.plus(edited)
+                            .toList()
+                    )
+                    // Save the results
+                    saveJson(newReadingList)
+                        .subscribeOn(Schedulers.newThread())
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribeBy(
+                            onComplete = {
+                                // And update our view
+                                viewAdapter.readingList = newReadingList
+                            },
+                            onError = {
+                                it.message?.let {
+                                    Snackbar.make(binding.recycler, it, Snackbar.LENGTH_LONG)
+                                        .show()
                                 }
-                            )
-                    }
+                            }
+                        )
                 }
             }
         }
-        super.onActivityResult(requestCode, resultCode, data)
     }
+    super.onActivityResult(requestCode, resultCode, data)
+}
 ```
 
 Now, this introduces an interesting side effect.  If it takes a long time to save the file, it would then take a long time for their newly edited book to appear in the list.  A better approach would probably be to add it with some indicator that it is pending; then update it once it is complete.  We'll leave that as an exercise for you to do at your leisure.
@@ -405,4 +405,6 @@ Now, this introduces an interesting side effect.  If it takes a long time to sav
 
 We've changed our method signatures pretty drastically.  Maybe we should run our `test` and `androidTest`?
 
-[Continue to Drawing -->](Drawing)
+
+* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Threading)
+* [Continue to Drawing -->](Drawing)
