@@ -48,42 +48,42 @@ There are [multiple log methods](https://developer.android.com/reference/android
 
 Let's start by adding a new value to your `ReadingListApp`
 ```kotlin
-    companion object {
-        const val TAG = "ReadingListApp"
-    }
+companion object {
+    const val TAG = "ReadingListApp"
+}
 ```
 
 Ok, back in our BookListActivity, we can construct our new log message.
 ```kotlin
-    private fun loadJsonFromAssets(): ReadingList? {
-        return try{
-            val reader = InputStreamReader(assets.open(JSON_FILE))
-            app.gson.fromJson(reader, ReadingList::class.java)
-        } catch (e: Exception) {
-            Log.d(ReadingListApp.TAG, "Failed to load Json from assets/$JSON_FILE", e)
-            null
-        }
+private fun loadJsonFromAssets(): ReadingList? {
+    return try{
+        val reader = InputStreamReader(assets.open(JSON_FILE))
+        app.gson.fromJson(reader, ReadingList::class.java)
+    } catch (e: Exception) {
+        Log.d(ReadingListApp.TAG, "Failed to load Json from assets/$JSON_FILE", e)
+        null
     }
+}
 ```
 You will notice that the TODO no longer shows up on the bottom of the screen.
 
 Let's go ahead and update the other two in this class as well.
 ```kotlin
-            Log.d(ReadingListApp.TAG, "Failed to load Json from files/$JSON_FILE", e)
+Log.d(ReadingListApp.TAG, "Failed to load Json from files/$JSON_FILE", e)
 ```
 and
 ```kotlin
-            Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE", e)
+Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE", e)
 ```
 
 While we are at it, let's add an "`i`nformational" log as well.  The format is basically the same as the debug log.  Add a log to your `onCreate`.
 
 ```kotlin
-        loadJson()?.let {
-            Log.i(ReadingListApp.TAG, "${it.books.size} books loaded")
-            viewAdapter.readingList = it
-            saveJson(it)
-        }
+loadJson()?.let {
+    Log.i(ReadingListApp.TAG, "${it.books.size} books loaded")
+    viewAdapter.readingList = it
+    saveJson(it)
+}
 ```
 
 To see these logs, click on the `Logcat` button on the bottom of the screen.
@@ -104,17 +104,17 @@ We can temporarily force ourselves to mis-save it.
 
 Update our save routine.
 ```kotlin
-    private fun saveJson(readingList: ReadingList) {
-        try{
-            val writer = FileWriter(File(filesDir, JSON_FILE))
-            app.gson.toJson(readingList, writer)
-            writer.append("XYZ") // @TODO temporary for testing - REMOVE
-            writer.flush()
-            writer.close()
-        }catch(e: Exception){
-            Log.d(app.TAG, "Failed to save Json to files/$JSON_FILE", e)
-        }
+private fun saveJson(readingList: ReadingList) {
+    try{
+        val writer = FileWriter(File(filesDir, JSON_FILE))
+        app.gson.toJson(readingList, writer)
+        writer.append("XYZ") // @TODO temporary for testing - REMOVE
+        writer.flush()
+        writer.close()
+    }catch(e: Exception){
+        Log.d(app.TAG, "Failed to save Json to files/$JSON_FILE", e)
     }
+}
 ```
 This will output an additional invalid `XYZ` at the end of the json.
 
@@ -196,9 +196,9 @@ If you look at your TODO list, we have one more. Let's complete that.  It's in y
 
 Let's use a `w`arning log statement this time.
 ```kotlin
-                else -> {
-                    Log.w(ReadingListApp.TAG, "Trying to bind to unknown type: ${holder.binding}")
-                }
+else -> {
+    Log.w(ReadingListApp.TAG, "Trying to bind to unknown type: ${holder.binding}")
+}
 ```
 Now, if we add a new type to `getItemViewType` and forget to update `onBindViewHolder`, we'll get a warning; which looks something like this:
 ```
