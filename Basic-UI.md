@@ -920,15 +920,15 @@ Inside the `TextView` tag, after the `android:text="Hello World!"` line, hit ent
 It should now look like
 
 ```xml
-    <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Hello World!"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+<TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
 ```
 Deploy your application and see the results.
 
@@ -964,9 +964,9 @@ Below the TextView, but still inside the ConstraintLayout (remember that we can 
 Here's what we have so far.
 
 ```xml
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+<ImageView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />
 ```
 
 Add another attribute to the ImageView. As you type `android:` you will see `src` as an option. Select that and you will see `@drawable/earth` as an option.  That is the image you just saved.  Select it.
@@ -1127,27 +1127,27 @@ Inside the `styles.xml` file, inside the main `resources` tag, we will add anoth
 
 So far, you should have this:
 ```xml
-    <style name="LightTitle">
-        
-    </style>
+<style name="LightTitle">
+    
+</style>
 ```
 
 > It is somewhat arbitrary what should be in the layout and what should be in the style.  Each team might have their own policies.  To keep it simple, we will assume _styling_ goes in styles and _laying out_ goes in the layout.
 
 Looking at our current TextView, we have
 ```xml
-    <TextView
-        android:id="@+id/hello_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/hello"
-        android:textStyle="bold"
-        android:textSize="24sp"
-        android:textColor="@color/cornsilk"
-        app:layout_constraintBottom_toTopOf="@+id/earth_image"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+<TextView
+    android:id="@+id/hello_text"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="@string/hello"
+    android:textStyle="bold"
+    android:textSize="24sp"
+    android:textColor="@color/cornsilk"
+    app:layout_constraintBottom_toTopOf="@+id/earth_image"
+    app:layout_constraintLeft_toLeftOf="parent"
+    app:layout_constraintRight_toRightOf="parent"
+    app:layout_constraintTop_toTopOf="parent"/>
 ```
 
 * The `id` must stay at the layout. 
@@ -1162,11 +1162,11 @@ Ok, so let's move `textStyle`, `textSize` and `textColor`.
 
 In your new style, add the following attributes to match what we already have in the layout:
 ```xml
-    <style name="LightTitle">
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">24sp</item>
-        <item name="android:textColor">@color/cornsilk</item>
-    </style>
+<style name="LightTitle">
+    <item name="android:textStyle">bold</item>
+    <item name="android:textSize">24sp</item>
+    <item name="android:textColor">@color/cornsilk</item>
+</style>
 ```
 The name of each item matches the parameter name in the layout.  The values are the same, but without the wrapping quotes.
 
@@ -1190,14 +1190,14 @@ Now, add `parent="MyTitle"` to `LightTitle`.
 
 End result should look something like
 ```xml
-    <style name="MyTitle">
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">24sp</item>
-    </style>
+<style name="MyTitle">
+    <item name="android:textStyle">bold</item>
+    <item name="android:textSize">24sp</item>
+</style>
 
-    <style name="LightTitle" parent="MyTitle">
-        <item name="android:textColor">@color/cornsilk</item>
-    </style>
+<style name="LightTitle" parent="MyTitle">
+    <item name="android:textColor">@color/cornsilk</item>
+</style>
 ```
 
 You now have two styles. One generic title style, and one specifically light colored.  The `LightTitle` inherits the attributes from `MyTitle`.  In this way you can organize your styles so that a simple change has application-wide impact.
