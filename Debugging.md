@@ -228,7 +228,7 @@ A breakpoint indicates where you would like execution to pause, so that you can 
 
 [![Launch Debug Session](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging5.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging5.png)
 
-Near the green play button is a `debug` button.  You can identify it because it looks like a gray bug with a play button on it.
+Near the green `Run 'app'` "play" button is a `Debug 'app'` button.  You can identify it because it looks like a gray bug with a play button on it.
 
 Click that button to launch a debugging session.
 
