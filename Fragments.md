@@ -154,20 +154,21 @@ Use the Quick Fix to add the activity to the manifest.
 Open your `AndroidManifest.xml` and copy the `intent-filter` from `.BookListActivity` to `.BookListV2Activity`. 
 
 ```xml
-<activity
-    android:name=".BookListV2Activity">
+<activity android:name=".BookListV2Activity">
     <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
+
         <category android:name="android.intent.category.LAUNCHER"/>
     </intent-filter>
 </activity>
 ```
+
 Highlight the entire `intent-filter` block of code for the original `BookListActivity`.  Use `Ctrl+/` (or `Command+/` on a Mac) to comment out that block of code.
 
 You can deploy your application now, but it won't do much.  The old application code is still here, but it is no longer being launched.
 
 > If you choose to keep both, you can add an `android:label` to the `activity` element to give them each different names in the phones' application drawer.
-
+>
 > If you wanted to keep both active by default, you _could_ change your configuration under `Run | Edit Configurations` to specify which one should start up.  
 
 # supportFragmentManager
