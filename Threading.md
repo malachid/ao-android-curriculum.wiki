@@ -280,7 +280,7 @@ We'll get to this in just a moment.
 
 #### onCreate
 
-Now we need to update our `onCreate` to utilize the new method.
+Now we need to update our `onCreate` to utilize the new method.  Replace the `loadJson` block inside `onCreate` with this:
 
 ```kotlin
 loadJsonDisposable = loadJson()
