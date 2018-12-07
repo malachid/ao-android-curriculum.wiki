@@ -216,7 +216,7 @@ Let's look at an example.
 
 Open `BookListActivity` and scroll down to `onActivityResult`.
 
-In the margin near the line numbers, click here to set a breakpoint
+In the margin near the line numbers, click here to set a breakpoint.  Make sure you match the content of the line rather than the particular line number.
 [![Set Breakpoint](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging3.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging3.png)
 
 When set it will look like this
