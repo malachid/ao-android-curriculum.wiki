@@ -183,7 +183,7 @@ The common use case was downloading data from the internet in the background thr
 
 Unfortunately, common patterns of usage led to unnecessary calls on the UI thread (remember what happens when it gets clogged up?) as well as calls being made on objects that no longer existed (because the network calls took so long to execute).
 
-If you run into it in legacy code, I would highly recommend tagging it for refactoring.  If you would like more information on `AsyncTask` you can review the [JavaDocs](https://developer.android.com/reference/android/os/AsyncTask).
+If you run into it in legacy code, I would highly recommend tagging it for refactoring (`// @TODO`).  If you would like more information on `AsyncTask` you can review the [JavaDocs](https://developer.android.com/reference/android/os/AsyncTask).
 
 # Anko
 
@@ -262,7 +262,7 @@ private fun loadJsonFromFiles(): Maybe<ReadingList> {
 
 #### loadJson
 
-For `loadJson`, we again want to return a `Maybe<ReadingList>` but this time we will rely on the `switchIfEmpty` keyword to complete the logic.
+For `loadJson`, we again want to return a `Maybe<ReadingList>` but this time we will rely on the `Maybe.switchIfEmpty` keyword to complete the logic.
 
 ```kotlin
 private fun loadJson(): Maybe<ReadingList> {
