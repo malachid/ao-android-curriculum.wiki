@@ -316,7 +316,7 @@ Switch back to the `Debugging` tab.
 
 On the far left of the screen you will see your debugging controls.
 
-There is a green `Resume Program` button.  This should _**NOT**_ be confused with the green play button at the top of the screen.  If you click the play button instead, it will stop the debugging session and redeploy your application.
+There is a green `Resume Program` button.  This should _**NOT**_ be confused with the green `Run 'app'` "play" button at the top of the screen.  If you click the `Run 'app'` button instead, it will stop the debugging session and redeploy your application.
 
 The `Resume Program` button will continue execution until it finds another breakpoint.
 
