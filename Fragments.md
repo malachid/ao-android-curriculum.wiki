@@ -163,13 +163,13 @@ Use the Quick Fix to add the activity to the manifest.
 Open your `AndroidManifest.xml` and copy the `intent-filter` from `.BookListActivity` to `.BookListV2Activity`. 
 
 ```xml
-        <activity
-            android:name=".BookListV2Activity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
-        </activity>
+<activity
+    android:name=".BookListV2Activity">
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+    </intent-filter>
+</activity>
 ```
 Highlight the entire `intent-filter` block of code for the original `BookListActivity`.  Use `Ctrl+/` (or `Command+/` on a Mac) to comment out that block of code.
 
@@ -278,9 +278,9 @@ You will notice that we are passing in our `ReadingListApp` as a parameter.  Thi
 
 Open your `ReadingListApp` and create a val for the new service.
 ```kotlin
-    val bookListService: BookListService by lazy {
-        BookListService(app = this)
-    }
+val bookListService: BookListService by lazy {
+    BookListService(app = this)
+}
 ```
 The first time the `bookListService` is referenced, it will call the `BookListService` constructor.  If we remove the `by lazy`, it would be initialized immediately, probably before the UI is even loaded.
 
@@ -292,15 +292,15 @@ Now, we will copy a lot of the logic from the original `BookListActivity` into t
 
 We'll copy the Json filename into `BookListService`.
 ```kotlin
-    companion object {
-        const val JSON_FILE = "BooksAndAuthors.json"
-    }
+companion object {
+    const val JSON_FILE = "BooksAndAuthors.json"
+}
 ```
 #### BehaviorSubject
 
 Add a variable in `BookListService` to store the current reading list.
 ```kotlin
-    val readingList: BehaviorSubject<ReadingList> = BehaviorSubject.create()
+val readingList: BehaviorSubject<ReadingList> = BehaviorSubject.create()
 ```
 A `BehaviorSubject` allows us to cache the current value.  You can read the current value, or wait for a value to be set.
 
@@ -308,25 +308,25 @@ A `BehaviorSubject` allows us to cache the current value.  You can read the curr
 
 Next, we'll grab our old `load..` functions from `BookListActivity`.  With some minor changes to the method names and the logs, add them to our `BookListService`.
 ```kotlin
-    private fun loadFromAssets(): Maybe<ReadingList> {
-        return try{
-            val reader = InputStreamReader(app.assets.open(JSON_FILE))
-            Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
-        } catch (e: Exception) {
-            Log.d(ReadingListApp.TAG, "Failed to load Json from assets/${BookListService.JSON_FILE}",e)
-            Maybe.empty<ReadingList>()
-        }
+private fun loadFromAssets(): Maybe<ReadingList> {
+    return try{
+        val reader = InputStreamReader(app.assets.open(JSON_FILE))
+        Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
+    } catch (e: Exception) {
+        Log.d(ReadingListApp.TAG, "Failed to load Json from assets/${BookListService.JSON_FILE}",e)
+        Maybe.empty<ReadingList>()
     }
+}
 
-    private fun loadFromFiles(): Maybe<ReadingList> {
-        return try {
-            val reader = FileReader(File(app.filesDir, JSON_FILE))
-            Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
-        } catch (e: Exception) {
-            Log.d(ReadingListApp.TAG, "Failed to load Json from files/${BookListService.JSON_FILE}",e)
-            Maybe.empty<ReadingList>()
-        }
+private fun loadFromFiles(): Maybe<ReadingList> {
+    return try {
+        val reader = FileReader(File(app.filesDir, JSON_FILE))
+        Maybe.just(app.gson.fromJson(reader, ReadingList::class.java))
+    } catch (e: Exception) {
+        Log.d(ReadingListApp.TAG, "Failed to load Json from files/${BookListService.JSON_FILE}",e)
+        Maybe.empty<ReadingList>()
     }
+}
 ```
 You'll also notice that we are referencing the `app` for the context.
 
@@ -334,17 +334,17 @@ You'll also notice that we are referencing the `app` for the context.
 
 Next, we'll grab the logic that was in both `loadJson()` and `onCreate` and put them into a new `BookListService.init` block.
 ```kotlin
-    init {
-        val loadDisposable = loadFromFiles()
-            .switchIfEmpty(loadFromAssets())
-            .subscribeOn(Schedulers.newThread())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribeBy(
-                onSuccess = readingList::onNext,
-                onError = { Log.w(ReadingListApp.TAG, "Error loading books", it) },
-                onComplete = { Log.w(ReadingListApp.TAG, "No books found") }
-            )
-    }
+init {
+    val loadDisposable = loadFromFiles()
+        .switchIfEmpty(loadFromAssets())
+        .subscribeOn(Schedulers.newThread())
+        .observeOn(AndroidSchedulers.mainThread())
+        .subscribeBy(
+            onSuccess = readingList::onNext,
+            onError = { Log.w(ReadingListApp.TAG, "Error loading books", it) },
+            onComplete = { Log.w(ReadingListApp.TAG, "No books found") }
+        )
+}
 ```
 This function will get called when the class is initialized, so might get executed before we have any UI (depending on the `by lazy` above), so we are not showing any UI errors. Besides, remember that our Service does not use the UI.
 
@@ -356,29 +356,29 @@ The `onSuccess` might look a little weird.  Here we are using a method reference
 
 Next, we'll copy our `saveJson` function over and rename.
 ```kotlin
-    fun save(readingList: ReadingList): Completable {
-        return try{
-            val writer = FileWriter(File(app.filesDir, BookListService.JSON_FILE))
-            app.gson.toJson(readingList, writer)
-            writer.flush()
-            writer.close()
-            this.readingList.onNext(readingList)
-            complete()
-        }catch(e: Exception){
-            Log.d(ReadingListApp.TAG, "Failed to save Json to files/${BookListService.JSON_FILE}",e)
-            error(e)
-        }
+fun save(readingList: ReadingList): Completable {
+    return try{
+        val writer = FileWriter(File(app.filesDir, BookListService.JSON_FILE))
+        app.gson.toJson(readingList, writer)
+        writer.flush()
+        writer.close()
+        this.readingList.onNext(readingList)
+        complete()
+    }catch(e: Exception){
+        Log.d(ReadingListApp.TAG, "Failed to save Json to files/${BookListService.JSON_FILE}",e)
+        error(e)
     }
+}
 ```
 The one key difference here is that we are adding the `this.readingList.onNext(readingList)` before we return success.  This allows us to make sure they are in sync.
 
 You might remember that we also did that in the `init` function above.  Let's change the `init` function to call this `save` function instead:
 ```kotlin
-            .subscribeBy(
-                onSuccess = { readingList -> save(readingList) },
-                onError = { Log.w(ReadingListApp.TAG, "Error loading books", it) },
-                onComplete = { Log.w(ReadingListApp.TAG, "No books found") }
-            )
+.subscribeBy(
+    onSuccess = { readingList -> save(readingList) },
+    onError = { Log.w(ReadingListApp.TAG, "Error loading books", it) },
+    onComplete = { Log.w(ReadingListApp.TAG, "No books found") }
+)
 ```
 
 #### onActivityResult
@@ -386,24 +386,24 @@ You might remember that we also did that in the `init` function above.  Let's ch
 Lastly, let's copy the edit section from `onActivityResult` over into a new `edit` function.
 
 ```kotlin
-    fun edit(source: Book?, edited: Book): Completable {
-        return readingList.value?.let { oldReadingList ->
-            // Create a new ReadingList
-            val newReadingList = ReadingList(
-                title = oldReadingList.title,
-                books = oldReadingList.books
-                    .toMutableList()
-                    .filterNot {
-                        it.title == source?.title
-                        && it.author == source?.author
-                        && it.year == source?.year
-                    }.plus(edited)
-                    .toList()
-            )
-            // Save the results
-            save(newReadingList)
-        } ?: error(IllegalArgumentException("Reading List not found"))
-    }
+fun edit(source: Book?, edited: Book): Completable {
+    return readingList.value?.let { oldReadingList ->
+        // Create a new ReadingList
+        val newReadingList = ReadingList(
+            title = oldReadingList.title,
+            books = oldReadingList.books
+                .toMutableList()
+                .filterNot {
+                    it.title == source?.title
+                    && it.author == source?.author
+                    && it.year == source?.year
+                }.plus(edited)
+                .toList()
+        )
+        // Save the results
+        save(newReadingList)
+    } ?: error(IllegalArgumentException("Reading List not found"))
+}
 ```
 You might be wondering why we are stopping at the `save` call.  If you look at the original code, it would next update the UI.  Since the Service doesn't deal with the UI, we will still want to do that in the caller.
 
@@ -415,18 +415,18 @@ You might be wondering why we are stopping at the `save` call.  If you look at t
 
 Let's first create a couple variables to hold our new service.
 ```kotlin
-    private var app: ReadingListApp? = null
-    private var bookListService: BookListService? = null
+private var app: ReadingListApp? = null
+private var bookListService: BookListService? = null
 ```
 And then set them up when the Fragment is attached.  Make sure to override the correct method as there are two with the same name.
 ```kotlin
-    override fun onAttach(context: Context?) {
-        super.onAttach(context)
-        context?.let {
-            app = it.applicationContext as? ReadingListApp
-            bookListService = app?.bookListService
-        }
+override fun onAttach(context: Context?) {
+    super.onAttach(context)
+    context?.let {
+        app = it.applicationContext as? ReadingListApp
+        bookListService = app?.bookListService
     }
+}
 ```
 It is important to understand that the `context` _can_ be null.  It's quite unfortunate and annoying.  If it is, we will simply not be able to setup our variables.  It's because of this that we can not use `lateinit`.  If we specify that the variables are `lateinit`, they must be initialized.  If the `context` is null, how would we do so?
 
@@ -435,11 +435,11 @@ It is important to understand that the `context` _can_ be null.  It's quite unfo
 We'll make sure to clean up when we are done.
 
 ```kotlin
-    override fun onDetach() {
-        super.onDetach()
-        bookListService = null
-        app = null
-    }
+override fun onDetach() {
+    super.onDetach()
+    bookListService = null
+    app = null
+}
 ```
 
 #### newInstance
@@ -450,20 +450,20 @@ We need a way to create an instance of this class with for a specified `Book`.  
 Instead, we will create a static method to be called.  This is similar to what we did earlier for the `Intent`.
 
 ```kotlin
-    companion object {
-        val PARAM_SOURCE_BOOK = "${EditBookFragment::class.java}.name::source"
+companion object {
+    val PARAM_SOURCE_BOOK = "${EditBookFragment::class.java}.name::source"
 
-        @JvmStatic
-        fun newInstance(app: ReadingListApp, source: Book? = null): EditBookFragment {
-            return EditBookFragment().apply {
-                arguments = Bundle().also { bundle ->
-                    source?.let { book ->
-                        bundle.putString(PARAM_SOURCE_BOOK, app.gson.toJson(book))
-                    }
+    @JvmStatic
+    fun newInstance(app: ReadingListApp, source: Book? = null): EditBookFragment {
+        return EditBookFragment().apply {
+            arguments = Bundle().also { bundle ->
+                source?.let { book ->
+                    bundle.putString(PARAM_SOURCE_BOOK, app.gson.toJson(book))
                 }
             }
         }
     }
+}
 ```
 You'll notice that we added a `@JvmStatic`.  This is a Kotlin annotation that tells the compiler to make sure it can be called statically from Java code as well.
 
@@ -482,24 +482,24 @@ At this point, the `app` does exist.
 
 We will want to copy some logic over from `EditBookActivity.onCreate` into `EditBookFragment.onCreateView`.
 ```kotlin
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_edit_book, container,false)
-        sourceBook?.let {
-            binding.book = EditableBook(source = it)
-        } ?: let {
-            binding.book = EditableBook()
-        }
-        return binding.root
+override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    binding = DataBindingUtil.inflate(inflater, R.layout.fragment_edit_book, container,false)
+    sourceBook?.let {
+        binding.book = EditableBook(source = it)
+    } ?: let {
+        binding.book = EditableBook()
     }
+    return binding.root
+}
 ```
 
 #### onCreateOptionsMenu
 
 Copy logic from `onCreateOptionsMenu` (note the signature is different)
 ```kotlin
-    override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater?) {
-        inflater?.inflate(R.menu.menu_edit_book, menu)
-    }
+override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater?) {
+    inflater?.inflate(R.menu.menu_edit_book, menu)
+}
 ```
 
 #### onActivityCreated
@@ -509,10 +509,10 @@ Unlike before, we need to tell the system that we want to show those options, or
 Add this to your `EditBookFragment`
 
 ```kotlin
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-        setHasOptionsMenu(true)
-    }
+override fun onActivityCreated(savedInstanceState: Bundle?) {
+    super.onActivityCreated(savedInstanceState)
+    setHasOptionsMenu(true)
+}
 ```
 
 #### onOptionsItemSelected
@@ -520,36 +520,36 @@ Add this to your `EditBookFragment`
 Our `onOptionsItemSelected` will use the same _concept_ as before, but in a slightly different way.
 
 ```kotlin
-    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        return when(item?.itemId) {
-            R.id.action_save -> {
-                binding.book?.let { editableBook ->
-                    bookListService?.let { service ->
-                        service.edit(
-                            source = editableBook.source,
-                            edited = editableBook.edited()
-                        )
-                            .subscribeOn(Schedulers.newThread())
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribeBy(
-                                onComplete = {
-                                    // It's updated, so we are done
-                                    activity?.supportFragmentManager?.popBackStack()
-                                },
-                                onError = { t ->
-                                    t.message?.let { msg ->
-                                        Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG)
-                                            .show()
-                                    }
+override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+    return when(item?.itemId) {
+        R.id.action_save -> {
+            binding.book?.let { editableBook ->
+                bookListService?.let { service ->
+                    service.edit(
+                        source = editableBook.source,
+                        edited = editableBook.edited()
+                    )
+                        .subscribeOn(Schedulers.newThread())
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribeBy(
+                            onComplete = {
+                                // It's updated, so we are done
+                                activity?.supportFragmentManager?.popBackStack()
+                            },
+                            onError = { t ->
+                                t.message?.let { msg ->
+                                    Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG)
+                                        .show()
                                 }
-                            )
-                    }
+                            }
+                        )
                 }
-                true
             }
-            else -> super.onOptionsItemSelected(item)
+            true
         }
+        else -> super.onOptionsItemSelected(item)
     }
+}
 ```
 If we successfully edit the book, we `popBackStack`, ie return back to the previous screen.  This is basically hitting the back arrow.
 
@@ -560,49 +560,49 @@ If we successfully edit the book, we `popBackStack`, ie return back to the previ
 Like with `EditBookFragment`, let's first create a couple variables to hold our new service.  We'll also reference our Fragment Manager since we will be re-using it.
 
 ```kotlin
-    private var app: ReadingListApp? = null
-    private var bookListService: BookListService? = null
-    private var fragManager: FragmentManager? = null
+private var app: ReadingListApp? = null
+private var bookListService: BookListService? = null
+private var fragManager: FragmentManager? = null
 ```
 And then set them up when the Fragment is attached.  Make sure to override the correct method as there are two with the same name.
 ```kotlin
-    override fun onAttach(context: Context?) {
-        super.onAttach(context)
-        context?.let {
-            app = it.applicationContext as? ReadingListApp
-            bookListService = app?.bookListService
-            fragManager = (it as BookListV2Activity).supportFragmentManager
-        }
+override fun onAttach(context: Context?) {
+    super.onAttach(context)
+    context?.let {
+        app = it.applicationContext as? ReadingListApp
+        bookListService = app?.bookListService
+        fragManager = (it as BookListV2Activity).supportFragmentManager
     }
+}
 ```
 Make sure to do our cleanup.
 ```kotlin
-    override fun onDetach() {
-        super.onDetach()
-        disposable?.dispose()
-        bookListService = null
-        app = null
-        fragManager = null
-    }
+override fun onDetach() {
+    super.onDetach()
+    disposable?.dispose()
+    bookListService = null
+    app = null
+    fragManager = null
+}
 ```
 
 #### viewAdapter
 
 Continuing to copy functionality over, we are going to make a new version of our `viewAdapter`.
 ```kotlin
-    private val viewAdapter = ReadingListAdapter(
-        bookClicked = { book ->
-            app?.let { readingListApp ->
-                childFragmentManager
-                    .beginTransaction()
-                    .replace(R.id.container, EditBookFragment.newInstance(
-                        app = readingListApp,
-                        source= book))
-                    .addToBackStack(null)
-                    .commit()
-            }
+private val viewAdapter = ReadingListAdapter(
+    bookClicked = { book ->
+        app?.let { readingListApp ->
+            childFragmentManager
+                .beginTransaction()
+                .replace(R.id.container, EditBookFragment.newInstance(
+                    app = readingListApp,
+                    source= book))
+                .addToBackStack(null)
+                .commit()
         }
-    )
+    }
+)
 ```
 Since the `Context` and thus the `app` could be null, we have to account for that. 
 
@@ -614,28 +614,28 @@ We'll continue copying from `BookListActivity.onCreate` to `BookListFragment.onC
 
 Our recycler looks the basically the same.  We just need to deal with the Context differently.
 ```kotlin
-        binding.recycler.apply {
-            setHasFixedSize(true)
-            activity?.let {
-                layoutManager = LinearLayoutManager(it)
-                addItemDecoration(CustomDivider(context = it as Context))
-            }
-            adapter = viewAdapter
-        }
+binding.recycler.apply {
+    setHasFixedSize(true)
+    activity?.let {
+        layoutManager = LinearLayoutManager(it)
+        addItemDecoration(CustomDivider(context = it as Context))
+    }
+    adapter = viewAdapter
+}
 ```
 
 For the FAB, we want to mimic what we did for our `bookClicked` listener above
 ```kotlin
-        binding.fab.setOnClickListener {
-            app?.let { readingListApp ->
-                fragManager?.let {
-                    it.beginTransaction()
-                    .replace(R.id.container, EditBookFragment.newInstance(app = readingListApp))
-                    .addToBackStack(null)
-                    .commit()
-                }
-            }
+binding.fab.setOnClickListener {
+    app?.let { readingListApp ->
+        fragManager?.let {
+            it.beginTransaction()
+            .replace(R.id.container, EditBookFragment.newInstance(app = readingListApp))
+            .addToBackStack(null)
+            .commit()
         }
+    }
+}
 ```
 #### Monitoring books being loaded
 
@@ -645,27 +645,28 @@ private var disposable: Disposable? = null
 ```
 Then watch the `BehaviorSubject` for changes and update our `viewAdapter` inside `onCreateView`.
 ```kotlin
-        bookListService?.let { service ->
-            disposable = service.readingList
-                .toFlowable(BackpressureStrategy.LATEST)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe {
-                    Log.i(ReadingListApp.TAG, "${it.books.size} books loaded")
-                    viewAdapter.readingList = it
-                }
+bookListService?.let { service ->
+    disposable = service.readingList
+        .toFlowable(BackpressureStrategy.LATEST)
+        .observeOn(AndroidSchedulers.mainThread())
+        .subscribe {
+            Log.i(ReadingListApp.TAG, "${it.books.size} books loaded")
+            viewAdapter.readingList = it
         }
+}
 ```
 And lastly, make sure to dispose of it when we don't need it anymore.
 ```kotlin
-    override fun onDetach() {
-        super.onDetach()
-        disposable?.dispose()
-        bookListService = null
-        app = null
-        fragManager = null
-    }
+override fun onDetach() {
+    super.onDetach()
+    disposable?.dispose()
+    bookListService = null
+    app = null
+    fragManager = null
+}
 ```
 
 Deploy your application and make sure everything is working.
 
-[Continue to Animation -->](Animation)
+* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Fragments)
+* [Continue to Animation -->](Animation)
