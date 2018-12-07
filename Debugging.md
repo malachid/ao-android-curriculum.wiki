@@ -28,11 +28,11 @@ It's important to note that only the _first_ line of text will show up here, so 
 
 If you double-click on one of those entries, it will take you directly to that line of code in the editor.  We'll be using that feature in the next section.
 
-> One word of caution: The TODO are only useful if you actually look at them.  Adding hundreds of them might lead you to ignoring them.  Recommendation would be to add them (with issue tracking identifiers) with the goal of removing them as soon as feasible.
+> One word of caution: The TODO are only useful if you actually look at them.  Adding hundreds of them might lead you to ignoring them.  Recommendation would be to add them (with issue tracking identifiers) with the goal of removing them as soon as feasible.  
 
 # Logging
 
-There are multiple logging libraries available (like Timber, log4j, etc).  We're going to focus on Log.d, which is built into Android.
+There are multiple logging libraries available (like Timber, log4j, etc).  We're going to focus on Androids' built-in logging facility.  Devs sometimes refer to this in the vernacular as `Log.d`, though that is just one of the methods.
 
 Double-click on the `BookListActivity` TODOs.  Pick the `loadJsonFromAssets` one.
 
