@@ -304,6 +304,8 @@ loadJsonDisposable = loadJson()
         }
     )
 ```
+> For the `Snackbar` import, you will use `com.google.android.material.snackbar.Snackbar`.
+
 Admittedly, this code snippet seems longer.  It is, however, doing a lot more.
 
 Here, we are using `RxAndroid` to specify that we want to load the json on a new background thread, but call the onSuccess method on the main UI thread.  If we successfully load _either_ of the json files, we log it, update the adapter and save it.  If there is an error, we are currently logging it and showing a snackbar at the bottom of the page.  If we fail to load any books, but there is no error (we are currently swallowing them after all) then it will just log a warning.
