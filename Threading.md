@@ -349,7 +349,7 @@ We just specify that we are `complete` or that there was an `error` (as well as 
 
 We call this from two places.  
 
-#### onCreate
+##### onCreate
 
 ```kotlin
 saveJson(it)
@@ -359,7 +359,7 @@ saveJson(it)
 ```
 We're already logging the failure, so we won't do any extra handling here.  Worst case scenario, next time we start the app it starts with the same content it did this time.
 
-#### onActivityResult
+##### onActivityResult
 
 In `onActivityResult` it's a different story.  If we fail to save the changes, then that book won't exist the next time we launch the app.  In this case, we will show a snackbar if there is an error, and we will only add the book to the UI if it succeeded.
 
