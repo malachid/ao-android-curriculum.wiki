@@ -266,7 +266,9 @@ Click this button. The tooltip says `Evaluate Expression`.
 
 [![Evaluate Window](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging8.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/debugging8.png)
 
-Enter `app.gson.toJson(source)` and click `Evaluate`.
+You can enter most expressions that would be valid if they were entered in the source code where the breakpoint is currently at.
+
+Make sure the text box has focus, and enter `app.gson.toJson(source)` and click `Evaluate`.
 
 You'll notice that the results look more like our `Variables` window than the pretty printing that `Gson` would normally provide for us.
 
