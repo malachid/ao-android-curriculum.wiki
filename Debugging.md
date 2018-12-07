@@ -24,7 +24,7 @@ This window allows us to quickly find all of them throughout the codebase.
 
 > If you are using an issue tracker like JIRA, best practice is to include the ticket number at the beginning of the comment, like `// @TODO [MYAPP-1234] Remove this once server is ready`.  That will greatly simplify cross-correlation.
 
-It's important to note that only the _first_ line of text will show up here, so on multi-line comments, make sure to make the first line count.
+It's important to note that only the _first_ line of text will show up here, so on multi-line comments, make sure to make the first line count.  The latest version of IntelliJ just changed that within the last month, so it will likely roll out to Android Studio fairly soon.
 
 If you double-click on one of those entries, it will take you directly to that line of code in the editor.  We'll be using that feature in the next section.
 
@@ -377,5 +377,5 @@ The debugger should have interrupted your saving process.  Go ahead and click on
 
 While outside the scope of this class, you can find more information about the profilers available in the IDE on the [Android Site](https://developer.android.com/studio/profile/).
 
-
-[Continue to Threading -->](Threading)
+* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Debugging)
+* [Continue to Threading -->](Threading)
