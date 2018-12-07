@@ -152,6 +152,7 @@ override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, sta
 }
 ```
 The IDE will show you that this is `outRect.set(left, top, right, bottom)`.`
+> Unless you are debugging, you probably don't want to keep active logging in these calls since they will slow down the rendering.
 
 #### drawLines, onDraw, onDrawOver
 
