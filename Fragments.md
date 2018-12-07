@@ -188,33 +188,25 @@ Sync your application.
 
 #### Back in BookListV2Activity
 
+Add our binding var
+```kotlin
+private lateinit var binding: ActivityBookListV2Binding
+```
+
 Override the `onCreate(savedInstanceState: Bundle?)` method.  There are a lot of `onCreate` methods, so make sure you grab the correct one.
 
 ```kotlin
-package com.aboutobjects.curriculum.readinglist
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    binding = DataBindingUtil.setContentView(this, R.layout.activity_book_list_v2)
 
-import android.os.Bundle
-import android.util.Log
-import androidx.databinding.DataBindingUtil
-import androidx.appcompat.app.AppCompatActivity
-import com.aboutobjects.curriculum.readinglist.databinding.ActivityBookListV2Binding
-import com.aboutobjects.curriculum.readinglist.ui.BookListFragment
-
-class BookListV2Activity: AppCompatActivity() {
-    private lateinit var binding: ActivityBookListV2Binding
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = DataBindingUtil.setContentView(this, R.layout.activity_book_list_v2)
-
-        savedInstanceState?.let {
-            Log.d(ReadingListApp.TAG, "UI already loaded")
-        } ?: let {
-            supportFragmentManager
-                .beginTransaction()
-                .add(R.id.container, BookListFragment())
-                .commitAllowingStateLoss()
-        }
+    savedInstanceState?.let {
+        Log.d(ReadingListApp.TAG, "UI already loaded")
+    } ?: let {
+        supportFragmentManager
+            .beginTransaction()
+            .add(R.id.container, BookListFragment())
+            .commitAllowingStateLoss()
     }
 }
 ```
