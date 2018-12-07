@@ -55,7 +55,7 @@ Now, you might be tempted to use the `New | Fragment | Fragment (Blank)` option 
 
 Just like you've done before, create a new Kotlin class in your `ui` package called `EditBookFragment`. 
 
-It will extend `Fragment`.
+It will extend `androidx.fragment.app.Fragment`.
 
 ```kotlin
 package com.aboutobjects.curriculum.readinglist.ui
