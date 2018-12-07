@@ -38,7 +38,7 @@ Double-click on the `BookListActivity` TODOs.  Pick the `loadJsonFromAssets` one
 
 We're going to replace `// @TODO introduce logging` with a log statement.
 
-There are [multiple log methods](https://developer.android.com/reference/android/util/Log) available.  For now, we will focus on `d`ebug-level logging. It takes the form of `Log.d(tag, message, throwable)`.
+There are [multiple log methods](https://developer.android.com/reference/android/util/Log) available.  For now, we will focus on "`d`ebug"-level logging. It takes the form of `Log.d(tag, message, throwable)`.
 
 > Most of the documentation you find out there will encourage you to specify a tag based on the class name.  As such every class in your application has a different tag.  While that can be very helpful for you to differentiate different parts of your application, it is extremely annoying to any developer that is trying to filter out the noise.  They have to filter out every single tag that they don't want to listen to, but there is a character limit.
 >
@@ -76,7 +76,7 @@ and
             Log.d(ReadingListApp.TAG, "Failed to save Json to files/$JSON_FILE",e)
 ```
 
-While we are at it, let's add an `i`nformational log as well.  The format is basically the same as the debug log.  Add a log to your `onCreate`.
+While we are at it, let's add an "`i`nformational" log as well.  The format is basically the same as the debug log.  Add a log to your `onCreate`.
 
 ```kotlin
         loadJson()?.let {
@@ -96,7 +96,7 @@ You should see a log like this:
 ```
 2018-11-22 11:34:32.202 10761-10761/com.aboutobjects.curriculum.readinglist I/ReadingListApp: 19 books loaded
 ```
-This gives you your timestamp, process information, package name, log level (`I`nfo in this case), the tag (`ReadingListApp`) and your message (`19 books loaded`, because I have one that I added through our UI).
+This gives you your timestamp, process information, package name, log level ("`I`nfo" in this case), the tag (`ReadingListApp`) and your message (`19 books loaded`, because I have one that I added through our UI).
 
 How would we validate the failure message?
 
