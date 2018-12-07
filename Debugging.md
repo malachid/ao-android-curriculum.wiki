@@ -184,7 +184,7 @@ It also told us where it failed: `BookListActivity.loadJsonFromFiles(BookListAct
 
 In this case, it also told us the `Caused by` was `malformed JSON at line 157 column 3`
 
-Remove the bad line we added from the `saveJson` and re-deploy.
+Remove the bad line we added from the `saveJson`, clear logcat and re-deploy.
 
 So why did it still fail?
 
