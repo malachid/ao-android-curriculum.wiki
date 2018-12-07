@@ -37,7 +37,7 @@ Right-click on your `res/layout` folder and choose `Paste`.
 
 [![Copy Fragment](https://github.com/malachid/ao-android-curriculum/wiki/images/fragment1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/fragment1.png)
 
-Enter `fragment_edit_book.xml` and click `OK`.
+Enter `fragment_edit_book.xml` as the new name and click `OK`.
 
 #### fragment_book_list.xml
 
@@ -51,9 +51,11 @@ Just like before, we are going to create new classes to represent these layouts.
 
 #### EditBookFragment
 
-Now, it might be tempted to use the `New | Fragment | Fragment (Blank)` option here, but it adds a lot of unnecessary cruft that you don't need.  Let's do it by hand instead.
+Now, you might be tempted to use the `New | Fragment | Fragment (Blank)` option here, but it adds a lot of unnecessary cruft that you don't need.  Let's do it by hand instead.
 
-Just like you've done before, create a new Kotlin class in your `ui` package called `EditBookFragment`. It will extend `Fragment`.
+Just like you've done before, create a new Kotlin class in your `ui` package called `EditBookFragment`. 
+
+It will extend `Fragment`.
 
 ```kotlin
 package com.aboutobjects.curriculum.readinglist.ui
@@ -63,7 +65,12 @@ import androidx.fragment.app.Fragment
 class EditBookFragment: Fragment() {
 }
 ```
-For now, override the `onCreateView` method to reference our new layout.
+Add a new var to hold our binding class.
+```kotlin
+private lateinit var binding: FragmentEditBookBinding
+```
+
+Override the `onCreateView` method to reference our new layout.
 ```kotlin
 package com.aboutobjects.curriculum.readinglist.ui
 
