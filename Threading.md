@@ -65,7 +65,7 @@ At this stage, it is up to the user whether to wait or close your application.  
 
 If they do close the application, Google will report the crash in your dashboard and it is up to you to figure out why it is happening.
 
-Go ahead and remove the new line of code and optimize your imports.
+Go ahead and remove the new line of code.
 
 # Background Thread
 
@@ -136,6 +136,8 @@ Define a new variable
 ```kotlin
 private val handler = Handler(Looper.getMainLooper())
 ```
+> Make sure to use the `android.os` import not the `java.util` one.
+
 
 Then, update our `thread` block
 ```kotlin
