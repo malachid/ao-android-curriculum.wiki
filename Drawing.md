@@ -45,6 +45,8 @@ It may start you in `Design` mode. Switch to `Text` mode. We're going to replace
 </shape>
 ```
 
+Documentation for this format can be found on the [Android Developer site](https://developer.android.com/guide/topics/resources/drawable-resource#Shape).
+
 ### item_title.xml
 
 Open your `item_title.xml` and  add a new background element to the TextView:
