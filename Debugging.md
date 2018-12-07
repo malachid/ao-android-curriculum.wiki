@@ -359,9 +359,9 @@ We can do that.
 
 First, let's get ourselves into that state.
 
-If your application is currently running, click the red stop button at the top of the screen so we can start this exercise from scratch.
+If your application is currently running, click the red `Stop 'app'` button at the top of the screen so we can start this exercise from scratch.
 
-Deploy (not Debug) your application.
+Deploy (not Debug) your application, with the `Run 'app' button`.
 
 Edit a book and confirm that the debugger doesn't interject.
 
