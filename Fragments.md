@@ -282,7 +282,7 @@ companion object {
 ```
 #### BehaviorSubject
 
-Add a variable in `BookListService` to store the current reading list.
+Add a variable in `BookListService` (not in the `companion object`) to store the current reading list.
 ```kotlin
 val readingList: BehaviorSubject<ReadingList> = BehaviorSubject.create()
 ```
@@ -330,6 +330,8 @@ init {
         )
 }
 ```
+> It's generally a good idea to put this block about the function definitions; but it could go above or below the var/val definitions.
+
 This function will get called when the class is initialized, so might get executed before we have any UI (depending on the `by lazy` above), so we are not showing any UI errors. Besides, remember that our Service does not use the UI.
 
 The `onSuccess` might look a little weird.  Here we are using a method reference shortcut to call `readingList.onNext(it)`.  We can't do the same thing for the logs because the parameters don't match.
