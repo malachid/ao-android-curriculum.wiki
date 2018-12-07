@@ -19,9 +19,9 @@ Android allows us to specify drawable resources in XML.
 ### colors.xml
 First, let's define a couple colors.  Open your `colors.xml`.  Add these
 ```xml
-    <color name="cornflower">#6495ed</color>
-    <color name="lightGray">#d3d3d3</color>
-    <color name="hanBlue">#446ccf</color>
+<color name="cornflower">#6495ed</color>
+<color name="lightGray">#d3d3d3</color>
+<color name="hanBlue">#446ccf</color>
 ```
 ### bg_title.xml
 
@@ -119,22 +119,22 @@ Let's setup a couple variables to use.
 Since we have one method that will draw "under" and one that will draw "over", let's setup two sets of variables so that we can clearly see what is happening.
 
 ```kotlin
-    private val overPaint = Paint()
-    private val underPaint = Paint()
-    private val thickness = TypedValue.applyDimension(
-        TypedValue.COMPLEX_UNIT_DIP,
-        5.5f,
-        context.resources.displayMetrics
-    )
-    private val center = thickness / 2
+private val overPaint = Paint()
+private val underPaint = Paint()
+private val thickness = TypedValue.applyDimension(
+    TypedValue.COMPLEX_UNIT_DIP,
+    5.5f,
+    context.resources.displayMetrics
+)
+private val center = thickness / 2
 
-    init {
-        overPaint.color = Color.WHITE
-        overPaint.strokeWidth = thickness / 3
+init {
+    overPaint.color = Color.WHITE
+    overPaint.strokeWidth = thickness / 3
 
-        underPaint.color = Color.BLUE
-        underPaint.strokeWidth = thickness
-    }
+    underPaint.color = Color.BLUE
+    underPaint.strokeWidth = thickness
+}
 ```
 
 Here we setup two `Paint` objects and set the "under" one to BLUE and the "over" one to WHITE.  We are setting the thickness of the BLUE one to 5.5 [dp](Basic-UI#ic_launcherpng-ic_launcher_roundpng-hdpi-mdpi-xhdpi-xxhdpi-xxxhdpi) and the WHITE one to 1/3rd of that.  Since both will be centered, the end result will be a WHITE line centered within a thicker BLUE line.
@@ -143,9 +143,9 @@ Here we setup two `Paint` objects and set the "under" one to BLUE and the "over"
 
 Let's start by updating our `getItemOffsets`.  We'll simply make enough room for our line.
 ```kotlin
-    override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
-        outRect.set(0, 0, 0, thickness.toInt())
-    }
+override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+    outRect.set(0, 0, 0, thickness.toInt())
+}
 ```
 The IDE will show you that this is `outRect.set(left, top, right, bottom)`.`
 
@@ -156,28 +156,28 @@ Since both `onDraw` and `onDrawOver` are going to draw a centered line, and the 
 First, we'll create a generic method that also takes a `Paint` variable.
 
 ```kotlin
-    private fun drawLines(c: Canvas, parent: RecyclerView, paint: Paint) {
-        for (i in 0 until parent.childCount) {
-            val view = parent.getChildAt(i)
-            c.drawLine(view.left.toFloat(),
-                view.bottom.toFloat() + center,
-                view.right.toFloat(),
-                view.bottom.toFloat() + center,
-                paint)
-        }
+private fun drawLines(c: Canvas, parent: RecyclerView, paint: Paint) {
+    for (i in 0 until parent.childCount) {
+        val view = parent.getChildAt(i)
+        c.drawLine(view.left.toFloat(),
+            view.bottom.toFloat() + center,
+            view.right.toFloat(),
+            view.bottom.toFloat() + center,
+            paint)
     }
+}
 ```
 The `c.drawLine(startX, startY, stopX, stopY, paint)` wants us to specify the center.  If startY and stopY are different, you will get a diagonal line. We are specifying that the startY/stopY should be below the previous view, at the center of our thickness.
 
 Now we can implement our `onDraw` and `onDrawOver`
 ```kotlin
-    override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
-        drawLines(c, parent, underPaint)
-    }
+override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+    drawLines(c, parent, underPaint)
+}
 
-    override fun onDrawOver(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
-        drawLines(c, parent, overPaint)
-    }
+override fun onDrawOver(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+    drawLines(c, parent, overPaint)
+}
 ```
 Deploy your application.
 
@@ -196,4 +196,5 @@ This just scratches the surface of custom drawing.  If you are interested in mor
 * [LWJGL](https://github.com/LWJGL/android-test)
 > LWJGL is a Java library that enables cross-platform access to popular native APIs useful in the development of graphics (OpenGL, Vulkan), audio (OpenAL) and parallel computing (OpenCL) applications.
 
-[Continue to Fragments -->](Fragments)
+* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Drawing)
+* [Continue to Fragments -->](Fragments)
