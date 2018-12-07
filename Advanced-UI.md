@@ -384,11 +384,11 @@ We can.
 
 Inside the data block, let's specify a variable.  Remember, auto-completion is your friend here.
 ```xml
-    <data>
-        <variable
-            name="book"
-            type="com.aboutobjects.curriculum.readinglist.model.Book" />
-    </data>
+<data>
+    <variable
+        name="book"
+        type="com.aboutobjects.curriculum.readinglist.model.Book" />
+</data>
 ```
 > Note that the type is fully-qualified
 
@@ -430,11 +430,11 @@ Before we replace the TODOs that were created, we need some data to work with.  
 At the top of the class, let's add a new variable to hold that model.
 
 ```kotlin
-    var readingList: ReadingList? = null
-        set(value) {
-            field = value
-            notifyDataSetChanged()
-        }
+var readingList: ReadingList? = null
+    set(value) {
+        field = value
+        notifyDataSetChanged()
+    }
 ```
 Here, we set it to `null` by default since it is not loaded yet.  Then, whenever the data is set, we notify listeners that the data has changed.
 
@@ -444,19 +444,19 @@ Now, looking at our three TODO, it seems that the `getItemCount` might be the ea
 
 We can replace
 ```kotlin
-    override fun getItemCount(): Int {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
+override fun getItemCount(): Int {
+    TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+}
 ```
 with
 ```kotlin
-    override fun getItemCount(): Int {
-        return readingList?.books.orEmpty().size
-    }
+override fun getItemCount(): Int {
+    return readingList?.books.orEmpty().size
+}
 ```
 And actually, we can even reduce it a _little_ more...
 ```kotlin
-    override fun getItemCount(): Int = readingList?.books.orEmpty().size
+override fun getItemCount(): Int = readingList?.books.orEmpty().size
 ```
 
 ### onCreateViewHolder
@@ -477,9 +477,9 @@ For now, we only have one row type, so just return it.
 
 Now, back to `onCreateViewHolder`.  The viewType passed into that method will now be our layout id, which means we can do this:
 ```kotlin
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DataboundViewHolder<ItemBookBinding> {
-        return DataboundViewHolder(layoutId = viewType, parent = parent)
-    }
+override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DataboundViewHolder<ItemBookBinding> {
+    return DataboundViewHolder(layoutId = viewType, parent = parent)
+}
 ```
 
 ### onBindViewHolder
@@ -487,11 +487,11 @@ Now, back to `onCreateViewHolder`.  The viewType passed into that method will no
 That leaves the `onBindViewHolder`.  This one takes the view holder created above and binds our data to it.
 
 ```kotlin
-    override fun onBindViewHolder(holder: DataboundViewHolder<ItemBookBinding>, position: Int) {
-        readingList?.let {
-            holder.binding.book = it.books[position]
-        } // else... what do we do?
-    }
+override fun onBindViewHolder(holder: DataboundViewHolder<ItemBookBinding>, position: Int) {
+    readingList?.let {
+        holder.binding.book = it.books[position]
+    } // else... what do we do?
+}
 ```
 If the reading list is loaded, we get the specified book model and set it on the binding class that was auto-generated; which will in turn set the title, author and year.
 
@@ -565,19 +565,19 @@ Open your `BookListActivity`.
 
 First, add two more variables
 ```kotlin
-    private val viewAdapter = ReadingListAdapter()
-    private lateinit var viewManager: RecyclerView.LayoutManager
+private val viewAdapter = ReadingListAdapter()
+private lateinit var viewManager: RecyclerView.LayoutManager
 ```
 We are able to define the adapter already because we chose to allowing setting the ReadingList in it after the fact.
 
 Now, in our `onCreate`, immediately after we define `binding` let's define the `viewManager` and setup our `recyclerView`.
 ```kotlin
-        viewManager = LinearLayoutManager(this)
-        binding.recycler.apply {
-            setHasFixedSize(true)
-            layoutManager = viewManager
-            adapter = viewAdapter
-        }
+viewManager = LinearLayoutManager(this)
+binding.recycler.apply {
+    setHasFixedSize(true)
+    layoutManager = viewManager
+    adapter = viewAdapter
+}
 ```
 The other common layout manager is the GridLayoutManager; but LinearLayoutManager is by far the most commonly used.
 
@@ -647,12 +647,12 @@ That's starting to look a lot better. Can we add a divider in between the rows?
 
 Edit the `recycler` closure in our `BookListActivity` and add a DividerItemDecoration
 ```kotlin
-        binding.recycler.apply {
-            setHasFixedSize(true)
-            layoutManager = viewManager
-            addItemDecoration(DividerItemDecoration(this@BookListActivity, DividerItemDecoration.VERTICAL))
-            adapter = viewAdapter
-        }
+binding.recycler.apply {
+    setHasFixedSize(true)
+    layoutManager = viewManager
+    addItemDecoration(DividerItemDecoration(this@BookListActivity, DividerItemDecoration.VERTICAL))
+    adapter = viewAdapter
+}
 ```
 We specify `this@BookListActivity` because `this` refers to the `binding.recycler` itself.
 
@@ -701,41 +701,41 @@ class ReadingListAdapter : RecyclerView.Adapter<DataboundViewHolder<ViewDataBind
 
 Now, starting with `getItemCount`, we know that we will have 1 extra element for the title.
 ```kotlin
-    override fun getItemCount(): Int {
-        return readingList?.let { 
-            it.books.size + 1 // +1 for title
-        } ?: 0 // no title if not loaded
-    } 
+override fun getItemCount(): Int {
+    return readingList?.let { 
+        it.books.size + 1 // +1 for title
+    } ?: 0 // no title if not loaded
+} 
 ```
 Next we look at `getItemViewType`.  We know that the first (item 0) will be the title and that any other item will be a book.
 ```kotlin
-    override fun getItemViewType(position: Int): Int {
-        return when(position) {
-            0 -> R.layout.item_title
-            else -> R.layout.item_book
-        }
+override fun getItemViewType(position: Int): Int {
+    return when(position) {
+        0 -> R.layout.item_title
+        else -> R.layout.item_book
     }
+}
 ```
 Since we are using the `getItemViewType` to specify the layout id, the `onCreateViewHolder` doesn't have to change anything but the signature.  
 ```kotlin
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DataboundViewHolder<ViewDataBinding> {
-        return DataboundViewHolder(layoutId = viewType, parent = parent)
-    }
+override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DataboundViewHolder<ViewDataBinding> {
+    return DataboundViewHolder(layoutId = viewType, parent = parent)
+}
 ```
 
 The `onBindViewHolder` has to change both the signature and the implementation.
 ```kotlin
-    override fun onBindViewHolder(holder: DataboundViewHolder<ViewDataBinding>, position: Int) {
-        readingList?.let {
-            when(holder.binding) {
-                is ItemTitleBinding -> holder.binding.readinglist = it
-                is ItemBookBinding -> holder.binding.book = it.books[position - 1]
-                else -> {
-                    // @TODO add logging
-                }
+override fun onBindViewHolder(holder: DataboundViewHolder<ViewDataBinding>, position: Int) {
+    readingList?.let {
+        when(holder.binding) {
+            is ItemTitleBinding -> holder.binding.readinglist = it
+            is ItemBookBinding -> holder.binding.book = it.books[position - 1]
+            else -> {
+                // @TODO add logging
             }
-        } // else... what do we do?
-    }
+        }
+    } // else... what do we do?
+}
 ```
 Here, we are relying on our `DataboundViewHolder` having knowledge of what type it is. We _could_ use the position index like in `getItemViewType`, but why duplicate logic?
 
@@ -793,46 +793,46 @@ Open the `BookListActivity`.  You'll notice that the `helloText` and `loginText`
 
 Remove:
 ```kotlin
-            binding.helloText.text = getBooksLoadedMessage(it.books.size)
+binding.helloText.text = getBooksLoadedMessage(it.books.size)
 ```
 Since we are no longer showing the timestamp, you can also remove:
 ```kotlin
-        prefs.getString(KEY_TIMESTAMP, null)?.let {
-            val time = timestampFormat.parse(it)
-            binding.loginText.text = resources.getString(R.string.last_login, displayFormat.format(time))
-        }
+prefs.getString(KEY_TIMESTAMP, null)?.let {
+    val time = timestampFormat.parse(it)
+    binding.loginText.text = resources.getString(R.string.last_login, displayFormat.format(time))
+}
 
-        prefs.edit {
-            putString(KEY_TIMESTAMP, timestamp())
-        }
+prefs.edit {
+    putString(KEY_TIMESTAMP, timestamp())
+}
 ```
 Now, scrolling up to the top of the page, you will notice some variables (like `timestamp`) are grayed out.  That's because they are no longer in use.  Let's remove some more.  Remove these.
 ```kotlin
-    private val displayFormat: SimpleDateFormat by lazy {
-        SimpleDateFormat(displayPattern, Locale.getDefault())
-    }
+private val displayFormat: SimpleDateFormat by lazy {
+    SimpleDateFormat(displayPattern, Locale.getDefault())
+}
 
-    private fun timestamp(): String {
-        return timestampFormat.format(Calendar.getInstance().time)
-    }
+private fun timestamp(): String {
+    return timestampFormat.format(Calendar.getInstance().time)
+}
 
-    private val prefs: SharedPreferences by lazy {
-        getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
-    }
+private val prefs: SharedPreferences by lazy {
+    getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
+}
 ```
 More is grayed out, remove this:
 ```kotlin
-    private val timestampFormat: SimpleDateFormat by lazy {
-        // Don't set Locale.getDefault() in companion because user may change it at runtime
-        SimpleDateFormat(timestampPattern, Locale.getDefault())
-    }
+private val timestampFormat: SimpleDateFormat by lazy {
+    // Don't set Locale.getDefault() in companion because user may change it at runtime
+    SimpleDateFormat(timestampPattern, Locale.getDefault())
+}
 ```
 If you look at the `companion object` some of those variables are also grayed out. Remove these.
 ```kotlin
-        // from https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
-        const val timestampPattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
-        const val displayPattern = "yyyy.MM.dd 'at' HH:mm:ss z"
-        val KEY_TIMESTAMP = "${BookListActivity::class.java.name}::timestamp"
+// from https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
+const val timestampPattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+const val displayPattern = "yyyy.MM.dd 'at' HH:mm:ss z"
+val KEY_TIMESTAMP = "${BookListActivity::class.java.name}::timestamp"
 ```
 We're almost done with this file.
 
@@ -844,24 +844,24 @@ You'll notice that we have `loadJson` as its' own method, but the save json logi
 
 First, we will copy the logic from `onCreate` into a new method
 ```kotlin
-    private fun saveJson(readingList: ReadingList) {
-        try{
-            val writer = FileWriter(File(filesDir, JSON_FILE))
-            app.gson.toJson(readingList, writer)
-            writer.flush()
-            writer.close()
-        }catch(e: Exception){
-            // @TODO introduce logging
-        }
+private fun saveJson(readingList: ReadingList) {
+    try{
+        val writer = FileWriter(File(filesDir, JSON_FILE))
+        app.gson.toJson(readingList, writer)
+        writer.flush()
+        writer.close()
+    }catch(e: Exception){
+        // @TODO introduce logging
     }
+}
 ```
 
 Then update our `onCreate`
 ```kotlin
-        loadJson()?.let {
-            viewAdapter.readingList = it
-            saveJson(it)
-        }
+loadJson()?.let {
+    viewAdapter.readingList = it
+    saveJson(it)
+}
 ```
 
 We can deploy our application successfully now, and it's looking a lot better.  But we are missing something.  Do you know what it is?
@@ -889,13 +889,13 @@ Open `BookListActivityUITests`.  You'll notice that, like in our `BookListActivi
 
 Although not a very useful test, let's replace `lastLogin_isDisplayed` with one that will pass for now
 ```kotlin
-    @Test
-    fun recycler_isDisplayed() {
-        val scenario = ActivityScenario.launch(BookListActivity::class.java)
+@Test
+fun recycler_isDisplayed() {
+    val scenario = ActivityScenario.launch(BookListActivity::class.java)
 
-        onView(withId(R.id.recycler))
-            .check(matches(isDisplayed()))
-    }
+    onView(withId(R.id.recycler))
+        .check(matches(isDisplayed()))
+}
 ```
 Run your tests and verify everything passes now.
 
@@ -930,18 +930,18 @@ We'll update our xml to use the callback.
 
 Add a new variable in the `data` block
 ```xml
-        <variable
-            name="listener"
-            type="com.aboutobjects.curriculum.readinglist.ui.BookClickListener" />
+<variable
+    name="listener"
+    type="com.aboutobjects.curriculum.readinglist.ui.BookClickListener" />
 ```
 Then we will update our layout to add the `focusable`,`clickable` and finally `onClick`.
 ```xml
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:focusable="true"
-        android:clickable="true"
-        android:onClick="@{() -> listener.onBookClicked(book)}">
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:focusable="true"
+    android:clickable="true"
+    android:onClick="@{() -> listener.onBookClicked(book)}">
 ```
 
 > Note, if we only wanted access to the `view` and not the `book`, there is a much simpler way of doing it using [method references](https://developer.android.com/topic/libraries/data-binding/expressions), but the `Book` model is what really matters to us.
@@ -960,10 +960,10 @@ class ReadingListAdapter(
 ```
 And then update the `onBindViewHolder` for the book case (we don't currently allow clicking on the title)
 ```kotlin
-                is ItemBookBinding -> {
-                    holder.binding.book = it.books[position - 1]
-                    holder.binding.listener = BookClickListener(bookClicked)
-                }
+is ItemBookBinding -> {
+    holder.binding.book = it.books[position - 1]
+    holder.binding.listener = BookClickListener(bookClicked)
+}
 ```
 
 ### BookListActivity
@@ -975,11 +975,11 @@ If you look closely at our line that says `private val viewAdapter = ReadingList
 Let's do that now.
 
 ```kotlin
-    private val viewAdapter = ReadingListAdapter(
-        bookClicked = {
-            // @TODO do something with `it`
-        }
-    )
+private val viewAdapter = ReadingListAdapter(
+    bookClicked = {
+        // @TODO do something with `it`
+    }
+)
 ```
 We need to create a new screen to launch when the book is clicked.
 
@@ -1042,9 +1042,9 @@ Do the same for the `author` and `year` fields, except make the `year` field a `
 
 Back in the Text view, add our empty data block
 ```xml
-    <data>
-        
-    </data>
+<data>
+    
+</data>
 ```
 
 You'll notice our warning about the three strings.  Let's fix that with the Quick Fix (either the keyboard shortcut or the lightbulb) by clicking in the string itself (ie inside the word `Title`, not just anywhere on the line) and choosing `Extract string resource`.
@@ -1060,12 +1060,12 @@ When you have fixed all three strings, rebuild to regenerate the binding classes
 Update the `EditBookActivity` to show the new UI.
 
 ```kotlin
-    private lateinit var binding: ActivityEditBookBinding
+private lateinit var binding: ActivityEditBookBinding
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = DataBindingUtil.setContentView(this, R.layout.activity_edit_book)
-    }
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    binding = DataBindingUtil.setContentView(this, R.layout.activity_edit_book)
+}
 ```
 
 > Remember, if you are copy/pasting the binding class may not auto-complete.  If that is the case, just type that class name.
@@ -1074,16 +1074,16 @@ Now, how are we going to tell it _which_ book to display information about?  We 
 
 We will add a function to our `companion object` that can be called statically (before we create the EditBookActivity instance).
 ```kotlin
-    companion object {
-        val EXTRA_BOOK = "${EditBookActivity::class.java}.name::book"
+companion object {
+    val EXTRA_BOOK = "${EditBookActivity::class.java}.name::book"
 
-        fun getIntent(context: Context, book: Book): Intent {
-            val gson = (context.applicationContext as ReadingListApp).gson
-            return Intent(context, EditBookActivity::class.java).apply {
-                putExtra(EXTRA_BOOK, gson.toJson(book))
-            }
+    fun getIntent(context: Context, book: Book): Intent {
+        val gson = (context.applicationContext as ReadingListApp).gson
+        return Intent(context, EditBookActivity::class.java).apply {
+            putExtra(EXTRA_BOOK, gson.toJson(book))
         }
     }
+}
 ```
 
 Here, we ask the caller to provide their context (because we do not have one yet) and the `Book` they would like to edit.  Since the Intent doesn't know how to handle that type of model, we are converting it to something it can handle, in this case a json string.  
@@ -1092,14 +1092,14 @@ Here, we ask the caller to provide their context (because we do not have one yet
 
 We need to update our `BookListActivity` to call it
 ```kotlin
-    private val viewAdapter = ReadingListAdapter(
-        bookClicked = {
-            startActivity(EditBookActivity.getIntent(
-                context = this,
-                book = it
-            ))
-        }
-    )
+private val viewAdapter = ReadingListAdapter(
+    bookClicked = {
+        startActivity(EditBookActivity.getIntent(
+            context = this,
+            book = it
+        ))
+    }
+)
 ```
 > Note that in the IDE, the `bookClicked = {` line also includes a hint that says `it: Book`.
 
@@ -1107,21 +1107,21 @@ That will suffice to call the new edit activity.  But we still need to consume i
 
 Back in the `EditBookActivity` we add a new variable to read the new parameter from the intent.
 ```kotlin
-    private val extraBook: String? by lazy { intent?.getStringExtra(EXTRA_BOOK) }
+private val extraBook: String? by lazy { intent?.getStringExtra(EXTRA_BOOK) }
 ```
 That, of course, is still reading it as a String.
 
 Add our convenience variable from before
 ```kotlin
-    private val app: ReadingListApp by lazy { application as ReadingListApp }
+private val app: ReadingListApp by lazy { application as ReadingListApp }
 ```
 
 Then in `onCreate` we can do
 ```
-        extraBook?.let {
-            val book = app.gson.fromJson(it, Book::class.java)
-            // @TODO use the book
-        }
+extraBook?.let {
+    val book = app.gson.fromJson(it, Book::class.java)
+    // @TODO use the book
+}
 ```
 
 We could just bind that book to our xml like before, but then it is just readable.  We want it to be editable.  How are we going to do that?
@@ -1168,19 +1168,19 @@ class EditableBook(val source: Book) {
 Add a `EditableBook` variable to the `activity_edit_book.xml` called `book`.
 
 ```xml
-    <data>
-        <variable
-            name="book"
-            type="com.aboutobjects.curriculum.readinglist.model.EditableBook" />
-    </data>
+<data>
+    <variable
+        name="book"
+        type="com.aboutobjects.curriculum.readinglist.model.EditableBook" />
+</data>
 ```
 Like before, we will update the `android:text` value for each of the `EditText` classes; however, this time we will add an equals sign to signify two-way databinding.
 ```xml
-                android:text="@={book.title}"
+android:text="@={book.title}"
 ...
-                android:text="@={book.author}"
+android:text="@={book.author}"
 ...
-                android:text="@={book.year}"
+android:text="@={book.year}"
 ```
 
 Rebuild to regenerate the binding classes.
@@ -1191,11 +1191,11 @@ Rebuild to regenerate the binding classes.
 
 Let's update our `onCreate`
 ```kotlin
-        extraBook?.let {
-            binding.book = EditableBook(
-                source = app.gson.fromJson(it, Book::class.java)
-            )
-        }
+extraBook?.let {
+    binding.book = EditableBook(
+        source = app.gson.fromJson(it, Book::class.java)
+    )
+}
 ```
 
 Rebuild and deploy your application.
@@ -1271,10 +1271,10 @@ To make your new menu show up, edit your `EditBookActivity`.
 Use the Override command (`Code | Override Methods` in the toolbar, or Ctrl+O) to implement `onCreateOptionsMenu`.
 
 ```kotlin
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.menu_edit_book, menu)
-        return true
-    }
+override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    menuInflater.inflate(R.menu.menu_edit_book, menu)
+    return true
+}
 ```
 The `R.menu` just means the `res/menu` folder, and `menu_edit_book` is the name of our xml. The last `menu` is the parent to add it to, which was passed into the function.
 
@@ -1282,15 +1282,15 @@ Redeploy your application.  When you go to the edit screen, you'll now see a sav
 
 For that, we need to override another method.
 ```kotlin
-    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        return when(item?.itemId) {
-            R.id.action_save -> {
-                // @TODO do something
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
+override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+    return when(item?.itemId) {
+        R.id.action_save -> {
+            // @TODO do something
+            true
         }
+        else -> super.onOptionsItemSelected(item)
     }
+}
 ```
 Here we are referencing the `android:id` we set in the menu file.  We return `true` to signify that we handled the event.  If we didn't, we rely on the underlying framework to make a decision.
 
@@ -1307,26 +1307,26 @@ What we can do is build that business logic into the `companion object` of the `
 Open your `Author` class.  We will add a new function inside the `companion object`
 
 ```kotlin
-        fun from(name: String?): Author {
-            return when {
-                name.isNullOrEmpty()-> Author()
-                name.contains(",") -> {
-                    val index = name.indexOf(",")
-                    Author(
-                        firstName = name.substring(index + 1),
-                        lastName = name.substring(0, index)
-                    )
-                }
-                name.contains(" ") -> {
-                    val index = name.indexOf(" ")
-                    Author(
-                        firstName = name.substring(0, index),
-                        lastName = name.substring(index + 1)
-                    )
-                }
-                else -> Author(lastName = name)
-            }
+fun from(name: String?): Author {
+    return when {
+        name.isNullOrEmpty()-> Author()
+        name.contains(",") -> {
+            val index = name.indexOf(",")
+            Author(
+                firstName = name.substring(index + 1),
+                lastName = name.substring(0, index)
+            )
         }
+        name.contains(" ") -> {
+            val index = name.indexOf(" ")
+            Author(
+                firstName = name.substring(0, index),
+                lastName = name.substring(index + 1)
+            )
+        }
+        else -> Author(lastName = name)
+    }
+}
 ```
 > Are there any missing use cases?  What would happen if the comma was at the end of the `name`?  This is a very good example of something you might want to write unit tests for.  There is no need for integration or ui tests here -- you just want to validate the business logic.
 
@@ -1335,13 +1335,13 @@ Open your `Author` class.  We will add a new function inside the `companion obje
 Let's add one more convenience for ourselves.  Open `EditableBook`.
 Add a new function
 ```kotlin
-    fun edited(): Book {
-        return Book(
-            title = title.get(),
-            author = Author.from(author.get()),
-            year = year.get()
-        )
-    }
+fun edited(): Book {
+    return Book(
+        title = title.get(),
+        author = Author.from(author.get()),
+        year = year.get()
+    )
+}
 ```
 What we are doing here is converting the ObservableField values into a new `Book` model and returning it. The ObservableField class has a `set(value)` and a `get(): value` function which we are utilizing. We are also using our new `Author.from(name)` function that we just created.
 
@@ -1355,21 +1355,21 @@ Open it up and look at our `bookClicked` method.  Instead of `startActivity` we 
 
 Add a request code to your `companion object`
 ```kotlin
-        const val EDIT_REQUEST_CODE = 1234 
+const val EDIT_REQUEST_CODE = 1234 
 ```
 > The number can be somewhat arbitrary.  Just be aware that it is a 16-bit number, so do not use hashCode() directly.
 
 Now, we can update our `bookClicked` handler.
 
 ```kotlin
-    private val viewAdapter = ReadingListAdapter(
-        bookClicked = {
-            startActivityForResult(EditBookActivity.getIntent(
-                context = this,
-                book = it
-            ), EDIT_REQUEST_CODE)
-        }
-    )
+private val viewAdapter = ReadingListAdapter(
+    bookClicked = {
+        startActivityForResult(EditBookActivity.getIntent(
+            context = this,
+            book = it
+        ), EDIT_REQUEST_CODE)
+    }
+)
 ```
 
 Go ahead and redeploy just to make sure nothing has broken.
@@ -1379,21 +1379,21 @@ Go ahead and redeploy just to make sure nothing has broken.
 Now we can update our `onOptionsItemSelected` to return the result.
 
 ```kotlin
-    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        return when(item?.itemId) {
-            R.id.action_save -> {
-                binding.book?.let {
-                    setResult(RESULT_OK, getIntent(
-                        context = this,
-                        book = it.edited()
-                    ))
-                    finish()
-                }
-                true
+override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+    return when(item?.itemId) {
+        R.id.action_save -> {
+            binding.book?.let {
+                setResult(RESULT_OK, getIntent(
+                    context = this,
+                    book = it.edited()
+                ))
+                finish()
             }
-            else -> super.onOptionsItemSelected(item)
+            true
         }
+        else -> super.onOptionsItemSelected(item)
     }
+}
 ```
 If the `binding.book` (our `EditableBook`) is not null, we set the result to OK and call the function we created earlier to serialize it.
 
@@ -1404,37 +1404,36 @@ This results in the calling activity getting a callback.  We should probably wri
 Override the method `onActivityResult`.
 
 ```kotlin
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        // We ignore any other request we see
-        if (requestCode == EDIT_REQUEST_CODE) {
-            // We ignore any canceled result
-            if (resultCode == Activity.RESULT_OK) {
-                // Grab the book from the data
-                data?.getStringExtra(EditBookActivity.EXTRA_BOOK)?.let {
-                    app.gson.fromJson(it, Book::class.java)?.let { book ->
-                        // Grab the old reading list since it is read-only
-                        viewAdapter.readingList?.let { oldReadingList ->
-                            // Make a writable copy of the books
-                            val booklist = oldReadingList.books.toMutableList()
-                            // and add the new book to the list -- @TODO what's wrong here?
-                            booklist.add(book)
-                            // Create a new ReadingList
-                            val newReadingList = ReadingList(
-                                title = oldReadingList.title,
-                                books = booklist
-                            )
-                            // Save the results
-                            saveJson(newReadingList)
-                            // And update our view
-                            viewAdapter.readingList = newReadingList
-                        }
+override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    // We ignore any other request we see
+    if (requestCode == EDIT_REQUEST_CODE) {
+        // We ignore any canceled result
+        if (resultCode == Activity.RESULT_OK) {
+            // Grab the book from the data
+            data?.getStringExtra(EditBookActivity.EXTRA_BOOK)?.let {
+                app.gson.fromJson(it, Book::class.java)?.let { book ->
+                    // Grab the old reading list since it is read-only
+                    viewAdapter.readingList?.let { oldReadingList ->
+                        // Make a writable copy of the books
+                        val booklist = oldReadingList.books.toMutableList()
+                        // and add the new book to the list -- @TODO what's wrong here?
+                        booklist.add(book)
+                        // Create a new ReadingList
+                        val newReadingList = ReadingList(
+                            title = oldReadingList.title,
+                            books = booklist
+                        )
+                        // Save the results
+                        saveJson(newReadingList)
+                        // And update our view
+                        viewAdapter.readingList = newReadingList
                     }
                 }
-
             }
+
         }
-        super.onActivityResult(requestCode, resultCode, data)
     }
+    super.onActivityResult(requestCode, resultCode, data)
 }
 ```
 While it looks overly complex, half of it is comments.  We grab the `Book` that was returned to us and make a new `ReadingList` model to contain that book.  We then save our new list locally and update our UI.
@@ -1459,108 +1458,108 @@ We use `EXTRA_BOOK` as the key the incoming source `Book`. Let's change this to 
 
 Replace `EXTRA_BOOK` with:
 ```kotlin
-        val EXTRA_SOURCE_BOOK = "${EditBookActivity::class.java}.name::source"
-        val EXTRA_EDITED_BOOK = "${EditBookActivity::class.java}.name::edited"
+val EXTRA_SOURCE_BOOK = "${EditBookActivity::class.java}.name::source"
+val EXTRA_EDITED_BOOK = "${EditBookActivity::class.java}.name::edited"
 ```
 Then we'll update the `getIntent` to handle both parameters. Since we are using this method both coming into the editing as well as returning from it, we'll make the `edited` book optional.
 ```kotlin
-        fun getIntent(context: Context, source: Book, edited: Book? = null): Intent {
-            val gson = (context.applicationContext as ReadingListApp).gson
-            return Intent(context, EditBookActivity::class.java).apply {
-                putExtra(EXTRA_SOURCE_BOOK, gson.toJson(source))
-                edited?.let {
-                    putExtra(EXTRA_EDITED_BOOK, gson.toJson(edited))
-                }
-            }
+fun getIntent(context: Context, source: Book, edited: Book? = null): Intent {
+    val gson = (context.applicationContext as ReadingListApp).gson
+    return Intent(context, EditBookActivity::class.java).apply {
+        putExtra(EXTRA_SOURCE_BOOK, gson.toJson(source))
+        edited?.let {
+            putExtra(EXTRA_EDITED_BOOK, gson.toJson(edited))
         }
+    }
+}
 ```
 Cleaning up any of the red error messages, we update our `extraBook`
 ```kotlin
-    private val extraBook: String? by lazy { intent?.getStringExtra(EXTRA_SOURCE_BOOK) }
+private val extraBook: String? by lazy { intent?.getStringExtra(EXTRA_SOURCE_BOOK) }
 ```
 And finally our `onOptionsItemSelected`
 ```kotlin
-    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        return when(item?.itemId) {
-            R.id.action_save -> {
-                binding.book?.let {
-                    setResult(RESULT_OK, getIntent(
-                        context = this,
-                        source = it.source,
-                        edited = it.edited()
-                    ))
-                    finish()
-                }
-                true
+override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+    return when(item?.itemId) {
+        R.id.action_save -> {
+            binding.book?.let {
+                setResult(RESULT_OK, getIntent(
+                    context = this,
+                    source = it.source,
+                    edited = it.edited()
+                ))
+                finish()
             }
-            else -> super.onOptionsItemSelected(item)
+            true
         }
+        else -> super.onOptionsItemSelected(item)
     }
+}
 ```
 
 #### BookListActivity
 
 Now to clean up the errors in `BookListActivity` caused by our changes.
 ```kotlin
-    private val viewAdapter = ReadingListAdapter(
-        bookClicked = {
-            startActivityForResult(EditBookActivity.getIntent(
-                context = this,
-                source = it
-            ), EDIT_REQUEST_CODE)
-        }
-    )
+private val viewAdapter = ReadingListAdapter(
+    bookClicked = {
+        startActivityForResult(EditBookActivity.getIntent(
+            context = this,
+            source = it
+        ), EDIT_REQUEST_CODE)
+    }
+)
 ```
 Next, `onActivityResult` will get more complicated, so let's extract some of that functionality to make it easier.  
 
 Let's start by moving the logic out that gets the Json from the `Intent` and converts it to a `Book` object.
 ```kotlin
-    private fun getBook(data: Intent?, key: String): Book? {
-        return data?.getStringExtra(key)?.let {
-            app.gson.fromJson(it, Book::class.java)
-        }
+private fun getBook(data: Intent?, key: String): Book? {
+    return data?.getStringExtra(key)?.let {
+        app.gson.fromJson(it, Book::class.java)
     }
+}
 ```
 That's going to allow us to do
 ```kotlin
-                val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
-                val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
+val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
+val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
 ```
 So we can now tweak our onActivityResult
 ```kotlin
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        // We ignore any other request we see
-        if (requestCode == EDIT_REQUEST_CODE) {
-            // We ignore any canceled result
-            if (resultCode == Activity.RESULT_OK) {
-                // Grab the books from the data
-                val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
-                val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
-                if (source != null && edited != null) {
-                    // Grab the old reading list since it is read-only
-                    viewAdapter.readingList?.let { oldReadingList ->
-                        // Create a new ReadingList
-                        val newReadingList = ReadingList(
-                            title = oldReadingList.title,
-                            books = oldReadingList.books
-                                .toMutableList()
-                                .filterNot {
-                                    it.title == source.title
-                                    && it.author == source.author
-                                    && it.year == source.year
-                                }.plus(edited)
-                                .toList()
-                        )
-                        // Save the results
-                        saveJson(newReadingList)
-                        // And update our view
-                        viewAdapter.readingList = newReadingList
-                    }
+override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    // We ignore any other request we see
+    if (requestCode == EDIT_REQUEST_CODE) {
+        // We ignore any canceled result
+        if (resultCode == Activity.RESULT_OK) {
+            // Grab the books from the data
+            val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
+            val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
+            if (source != null && edited != null) {
+                // Grab the old reading list since it is read-only
+                viewAdapter.readingList?.let { oldReadingList ->
+                    // Create a new ReadingList
+                    val newReadingList = ReadingList(
+                        title = oldReadingList.title,
+                        books = oldReadingList.books
+                            .toMutableList()
+                            .filterNot {
+                                it.title == source.title
+                                && it.author == source.author
+                                && it.year == source.year
+                            }.plus(edited)
+                            .toList()
+                    )
+                    // Save the results
+                    saveJson(newReadingList)
+                    // And update our view
+                    viewAdapter.readingList = newReadingList
                 }
             }
         }
-        super.onActivityResult(requestCode, resultCode, data)
     }
+    super.onActivityResult(requestCode, resultCode, data)
+}
 ```
 If neither the `source` or `edited` are null, then we go ahead and remove the old book and add the new one. Since we do not have some database identifier, we are filtering based off of all the data fields. Not the most efficient, but it will do for now.
 
@@ -1582,36 +1581,36 @@ Let's change this to only fallback to the assets, and use our saved version by d
 
 We'll start by making a copy of `loadJson()` called `loadJsonFromAssets()`.
 ```kotlin
-    private fun loadJsonFromAssets(): ReadingList? {
-        return try{
-            val reader = InputStreamReader(assets.open(JSON_FILE))
-            app.gson.fromJson(reader, ReadingList::class.java)
-        } catch (e: Exception) {
-            // @TODO introduce logging
-            null
-        }
+private fun loadJsonFromAssets(): ReadingList? {
+    return try{
+        val reader = InputStreamReader(assets.open(JSON_FILE))
+        app.gson.fromJson(reader, ReadingList::class.java)
+    } catch (e: Exception) {
+        // @TODO introduce logging
+        null
     }
+}
 ```
 
 Then we'll make a `loadJsonFromFiles()`.
 ```kotlin
-    private fun loadJsonFromFiles(): ReadingList? {
-        return try {
-            val reader = FileReader(File(filesDir, JSON_FILE))
-            app.gson.fromJson(reader, ReadingList::class.java)
-        } catch (e: Exception) {
-            // @TODO introduce logging
-            null
-        }
+private fun loadJsonFromFiles(): ReadingList? {
+    return try {
+        val reader = FileReader(File(filesDir, JSON_FILE))
+        app.gson.fromJson(reader, ReadingList::class.java)
+    } catch (e: Exception) {
+        // @TODO introduce logging
+        null
     }
+}
 ```
 You'll notice that it's almost identical - but we change the reader to reflect our prior `saveJson` method.
 
 Finally, update our `loadJson()` function to call both of these.
 ```kotlin
-    private fun loadJson(): ReadingList? {
-        return loadJsonFromFiles() ?: loadJsonFromAssets()
-    }
+private fun loadJson(): ReadingList? {
+    return loadJsonFromFiles() ?: loadJsonFromAssets()
+}
 ```
 This will call `loadJsonFromFiles()` and return the results; however, if the results are null, then it will instead return the results of `loadJsonFromAssets()`.
 
@@ -1683,11 +1682,11 @@ This will allow us to differentiate between new book requests vs edit book reque
 
 In your `onCreate`, after configuring the `recycler` let's add a snippet.
 ```kotlin
-        binding.fab.setOnClickListener {
-            startActivityForResult(EditBookActivity.getIntent(
-                context = this
-            ), NEW_REQUEST_CODE)
-        }
+binding.fab.setOnClickListener {
+    startActivityForResult(EditBookActivity.getIntent(
+        context = this
+    ), NEW_REQUEST_CODE)
+}
 ```
 Uh oh, there is a red warning. What does it say?  `No value passed for parameter source`.
 
@@ -1695,31 +1694,31 @@ Ctrl+Clicking on `getIntent` will take you to that method in `EditBookActivity`.
 
 First, add a `?` to the `Book`; then we will need to wrap the `putExtra` in a check like we did for `edited`.
 ```kotlin
-        fun getIntent(context: Context, source: Book? = null, edited: Book? = null): Intent {
-            val gson = (context.applicationContext as ReadingListApp).gson
-            return Intent(context, EditBookActivity::class.java).apply {
-                source?.let {
-                    putExtra(EXTRA_SOURCE_BOOK, gson.toJson(source))
-                }
-                edited?.let {
-                    putExtra(EXTRA_EDITED_BOOK, gson.toJson(edited))
-                }
-            }
+fun getIntent(context: Context, source: Book? = null, edited: Book? = null): Intent {
+    val gson = (context.applicationContext as ReadingListApp).gson
+    return Intent(context, EditBookActivity::class.java).apply {
+        source?.let {
+            putExtra(EXTRA_SOURCE_BOOK, gson.toJson(source))
         }
+        edited?.let {
+            putExtra(EXTRA_EDITED_BOOK, gson.toJson(edited))
+        }
+    }
+}
 ```
 If we follow the trail, we will see that `extraBook` already handles being null
 ```kotlin
-    private val extraBook: String? by lazy { intent?.getStringExtra(EXTRA_SOURCE_BOOK) }
+private val extraBook: String? by lazy { intent?.getStringExtra(EXTRA_SOURCE_BOOK) }
 ```
 However, inside `onCreate` does not.  We'll need to adjust that.
 ```kotlin
-        extraBook?.let {
-            binding.book = EditableBook(
-                source = app.gson.fromJson(it, Book::class.java)
-            )
-        } ?: let {
-            binding.book = EditableBook()
-        }
+extraBook?.let {
+    binding.book = EditableBook(
+        source = app.gson.fromJson(it, Book::class.java)
+    )
+} ?: let {
+    binding.book = EditableBook()
+}
 ```
 There's another one. `EditableBook` requires the `source` to be non-null. Let's fix that as well.
 
@@ -1737,7 +1736,7 @@ Go back to `BookListActivity`.  Notice that our `onActivityResult` will only han
 
 We could make a new section to handle `NEW_REQUEST_CODE`, but for now it seems like the code can handle both use cases.
 ```kotlin
-        if (requestCode == EDIT_REQUEST_CODE || requestCode == NEW_REQUEST_CODE) {
+if (requestCode == EDIT_REQUEST_CODE || requestCode == NEW_REQUEST_CODE) {
 ```
 If we do start having if/else here, we might consider switching to a `when` clause instead.
 
@@ -1748,39 +1747,38 @@ if (source != null && edited != null) {
 With the new changes, our `source` could be null.  We need to allow that use case; which means adding more `?`s down below.
 
 ```kotlin
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        // We ignore any other request we see
-        if (requestCode == EDIT_REQUEST_CODE || requestCode == NEW_REQUEST_CODE) {
-            // We ignore any canceled result
-            if (resultCode == Activity.RESULT_OK) {
-                // Grab the books from the data
-                val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
-                val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
-                if (edited != null) {
-                    // Grab the old reading list since it is read-only
-                    viewAdapter.readingList?.let { oldReadingList ->
-                        // Create a new ReadingList
-                        val newReadingList = ReadingList(
-                            title = oldReadingList.title,
-                            books = oldReadingList.books
-                                .toMutableList()
-                                .filterNot {
-                                    it.title == source?.title
-                                    && it.author == source?.author
-                                    && it.year == source?.year
-                                }.plus(edited)
-                                .toList()
-                        )
-                        // Save the results
-                        saveJson(newReadingList)
-                        // And update our view
-                        viewAdapter.readingList = newReadingList
-                    }
+override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    // We ignore any other request we see
+    if (requestCode == EDIT_REQUEST_CODE || requestCode == NEW_REQUEST_CODE) {
+        // We ignore any canceled result
+        if (resultCode == Activity.RESULT_OK) {
+            // Grab the books from the data
+            val source = getBook(data, EditBookActivity.EXTRA_SOURCE_BOOK)
+            val edited = getBook(data, EditBookActivity.EXTRA_EDITED_BOOK)
+            if (edited != null) {
+                // Grab the old reading list since it is read-only
+                viewAdapter.readingList?.let { oldReadingList ->
+                    // Create a new ReadingList
+                    val newReadingList = ReadingList(
+                        title = oldReadingList.title,
+                        books = oldReadingList.books
+                            .toMutableList()
+                            .filterNot {
+                                it.title == source?.title
+                                && it.author == source?.author
+                                && it.year == source?.year
+                            }.plus(edited)
+                            .toList()
+                    )
+                    // Save the results
+                    saveJson(newReadingList)
+                    // And update our view
+                    viewAdapter.readingList = newReadingList
                 }
             }
         }
-        super.onActivityResult(requestCode, resultCode, data)
     }
+    super.onActivityResult(requestCode, resultCode, data)
 }
 ```
 
