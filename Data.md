@@ -80,8 +80,8 @@ Click the `Sync Now` button.
 Once the sync has finished, go back to your `BuildConfig.java` and notice the new entries.
 
 ```java
-  // Fields from default config.
-  public static final int SAMPLE_NUMBER = 123;
+// Fields from default config.
+public static final int SAMPLE_NUMBER = 123;
 ```
 > You might be wondering why the number has to be wrapped in single-quotes.  Try removing them in your `build.gradle` and re-syncing.
 >
@@ -174,11 +174,11 @@ Sync and look at your `BuildConfig`.
 
 Before moving on, your `BuildConfig.java` should have these entries:
 ```java
-  // Fields from default config.
-  public static final boolean SAMPLE_BOOLEAN = true;
-  public static final int SAMPLE_NUMBER = 123;
-  public static final String SAMPLE_STRING = "This is a string";
-  public static final String SAMPLE_VARIABLE = "This is a sample variable";
+// Fields from default config.
+public static final boolean SAMPLE_BOOLEAN = true;
+public static final int SAMPLE_NUMBER = 123;
+public static final String SAMPLE_STRING = "This is a string";
+public static final String SAMPLE_VARIABLE = "This is a sample variable";
 ```
 
 # SharedPreferences
@@ -267,10 +267,10 @@ Now we will add some additional variables and functions inside `BookListActivity
 
 The `timestampFormat` value is created the first time it is called because of the `by lazy` keywords.
 ```kotlin
-    private val timestampFormat: SimpleDateFormat by lazy {
-        // Don't set Locale.getDefault() in companion because user may change it at runtime
-        SimpleDateFormat(timestampPattern, Locale.getDefault())
-    }
+private val timestampFormat: SimpleDateFormat by lazy {
+    // Don't set Locale.getDefault() in companion because user may change it at runtime
+    SimpleDateFormat(timestampPattern, Locale.getDefault())
+}
 ```
 > When the class does not yet have an `import` for the class you are referencing, the IDE will try to suggest possible solutions.  If you click on the red highlighted word, the IDE will prompt you to select one.  I tend to use `Alt+Enter` to bring up the suggestions, but it will also add a clickable lightbulb in the left gutter near the line numbers.
 >
@@ -281,29 +281,29 @@ The `timestampFormat` value is created the first time it is called because of th
 
 Next, we have a function called `timestamp` that just uses the above format to convert the current time to a String and return it.
 ```kotlin
-    private fun timestamp(): String {
-        return timestampFormat.format(Calendar.getInstance().time)
-    }
+private fun timestamp(): String {
+    return timestampFormat.format(Calendar.getInstance().time)
+}
 ```
 
 When we specify the `prefs` value, we are giving it the name of a file to use (`samplePrefs`.xml), and telling it what mode to use (MODE_PRIVATE).  The `getSharedPreferences` method exists on the parent `AppCompatActivity`.
 ```kotlin
-    private val prefs: SharedPreferences by lazy {
-        getSharedPreferences("samplePrefs", Context.MODE_PRIVATE)
-    }
+private val prefs: SharedPreferences by lazy {
+    getSharedPreferences("samplePrefs", Context.MODE_PRIVATE)
+}
 ```
 
 Next, we are going to override a method in the parent class.  Press `Ctrl+O` and select the `onCreate(savedInstanceState: Bundle?): Unit` method.  Click `OK`.  There are multiple `onCreate` methods; make sure you select the correct one.
 
 With all the boilerplate out of the way, we now use the Android KTX inside the new `onCreate` to just store (with the `putString`) when the user last launched this activity. 
 ```kotlin
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_book_list)
-        prefs.edit {
-            putString(KEY_TIMESTAMP, timestamp())
-        }
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    setContentView(R.layout.activity_book_list)
+    prefs.edit {
+        putString(KEY_TIMESTAMP, timestamp())
     }
+}
 ```
 > The IDE may try to get you to auto-import the `android.provider.Settings.*` from the `putString` call.  That is the wrong import.  Click on the word `edit` in `prefs.edit` and it will prompt you to import the `androidx.core.content.edit`.  Once that is completed, the `putString` method is no longer red.  In general, it's a good idea to resolve imports outside-in and top-down.
 
@@ -396,10 +396,10 @@ Add a new entry:
 Open your `styles.xml` and add a new style for our information.
 
 ```xml
-    <style name="LightInfo">
-        <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/cornsilk</item>
-    </style>
+<style name="LightInfo">
+    <item name="android:textSize">12sp</item>
+    <item name="android:textColor">@color/cornsilk</item>
+</style>
 ```
 
 #### activity_book_list.xml
@@ -468,28 +468,27 @@ const val displayPattern = "yyyy.MM.dd 'at' HH:mm:ss z"
 
 Add a format value (not inside the `companion object`)
 ```kotlin
-    private val displayFormat: SimpleDateFormat by lazy { 
-        SimpleDateFormat(displayPattern, Locale.getDefault())
-    }
+private val displayFormat: SimpleDateFormat by lazy { 
+    SimpleDateFormat(displayPattern, Locale.getDefault())
+}
 ```
 
 Then, inside the `onCreate`, before we change the preference value, let's update the UI.
 
 ```kotlin
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_book_list)
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    setContentView(R.layout.activity_book_list)
 
-        prefs.getString(KEY_TIMESTAMP, null)?.let {
-            val time = timestampFormat.parse(it)
-            findViewById<TextView>(R.id.login_text).text = resources.getString(R.string.last_login, displayFormat.format(time))
-        }
-
-        prefs.edit {
-            putString(KEY_TIMESTAMP, timestamp())
-        }
+    prefs.getString(KEY_TIMESTAMP, null)?.let {
+        val time = timestampFormat.parse(it)
+        findViewById<TextView>(R.id.login_text).text = resources.getString(R.string.last_login, displayFormat.format(time))
     }
 
+    prefs.edit {
+        putString(KEY_TIMESTAMP, timestamp())
+    }
+}
 ```
 
 Let's walk through that change.
@@ -612,10 +611,10 @@ It is in your best interest to fully understand the model you are trying to repr
 
 From the Json
 ```json
-      "author" : {
-        "firstName" : "Ernest",
-        "lastName" : "Hemingway"
-      },
+"author" : {
+  "firstName" : "Ernest",
+  "lastName" : "Hemingway"
+},
 ```
 While the "author" tag itself belongs to the containing model, we can use it to name our model. We'll name our model `Author`, and it will have two fields, `firstName` and `lastName`.
 
@@ -654,14 +653,14 @@ If you wanted to do some more complicated logic, like say picking a display name
 Now that the Author model is complete, we have everything we need to complete the Book model.
 
 ```json
-    {
-      "title" : "For Whom the Bell Tolls",
-      "author" : {
-        "firstName" : "Ernest",
-        "lastName" : "Hemingway"
-      },
-      "year" : "1951"
-    },
+{
+  "title" : "For Whom the Bell Tolls",
+  "author" : {
+    "firstName" : "Ernest",
+    "lastName" : "Hemingway"
+  },
+  "year" : "1951"
+},
 ```
 
 Like last time, we will add a new `Book` model, make it a `data class` and specify the parameters.
@@ -709,9 +708,9 @@ Then Sync.
 
 Open your `BookListActivity` and add a new val.
 ```kotlin
-    private val gson: Gson by lazy {
-        Gson()
-    }
+private val gson: Gson by lazy {
+    Gson()
+}
 ```
 
 There are many ways you can customize that instance (pretty printing for example), documented in the [Gson User Guide](https://github.com/google/gson/blob/master/UserGuide.md).
@@ -729,15 +728,15 @@ const val JSON_FILE = "BooksAndAuthors.json"
 
 Add a new function
 ```kotlin
-    private fun loadJson(): ReadingList? {
-        return try{
-            val reader = InputStreamReader(assets.open(JSON_FILE))
-            gson.fromJson(reader, ReadingList::class.java)
-        } catch (e: Exception) {
-            // @TODO introduce logging
-            null
-        }
+private fun loadJson(): ReadingList? {
+    return try{
+        val reader = InputStreamReader(assets.open(JSON_FILE))
+        gson.fromJson(reader, ReadingList::class.java)
+    } catch (e: Exception) {
+        // @TODO introduce logging
+        null
     }
+}
 ```
 The `assets.open` can throw an IOException and the gson call can throw a couple Gson-specific errors.  We will learn about debugging and logging shortly.  For now, we will treat any error as a failure to load the data by returning `null`.
 
@@ -745,9 +744,9 @@ This function could be collapsed into one line, but was expanded to make it easi
 
 In your `onCreate`, after the `setContentView` let's add another line
 ```kotlin
-        loadJson()?.let {
-            findViewById<TextView>(R.id.hello_text).text = "${it.books.size} books loaded"
-        }
+loadJson()?.let {
+    findViewById<TextView>(R.id.hello_text).text = "${it.books.size} books loaded"
+}
 ```
 Here, we will replace the "Hello, Earth" text with some _hardcoded_ text *if* the Json file loaded properly.
 
@@ -768,14 +767,14 @@ Now that we can load data, how about saving it to Json as well?
 In the `loadJson()?.let` closure that we just created, let's add a bit more.
 
 ```kotlin
-            try{
-                val writer = FileWriter(File(filesDir, JSON_FILE))
-                gson.toJson(it, writer)
-                writer.flush()
-                writer.close()
-            }catch(e: Exception){
-                // @TODO introduce logging
-            }
+try{
+    val writer = FileWriter(File(filesDir, JSON_FILE))
+    gson.toJson(it, writer)
+    writer.flush()
+    writer.close()
+}catch(e: Exception){
+    // @TODO introduce logging
+}
 ```
 Here, we are asking Gson to save our Kotlin data class back out to a new file with the same name, but in the `filesDir`.
 
@@ -795,11 +794,11 @@ Close the file.
 
 Back in your `BookListActivity`, edit your `gson` val:
 ```kotlin
-    private val gson: Gson by lazy {
-        GsonBuilder()
-            .setPrettyPrinting()
-            .create()
-    }
+private val gson: Gson by lazy {
+    GsonBuilder()
+        .setPrettyPrinting()
+        .create()
+}
 ```
 
 Re-run your application and re-open the on-device file.
