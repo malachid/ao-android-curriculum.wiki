@@ -118,6 +118,8 @@ private fun saveJson(readingList: ReadingList) {
 ```
 This will output an additional invalid `XYZ` at the end of the json.
 
+Right-click in the Logcat window and `Clear logcat`.  That will make it easier to differentiate new logs from old.
+
 Deploy the application with Logcat visible.
 
 The first pass through, everything will seem OK because we are saving not reading the failure.
