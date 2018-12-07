@@ -109,13 +109,13 @@ class ReadingListTest {
 Remember how we specified that our ReadingList could have an empty book list?  Let's test that.
 
 ```kotlin
-    @Test
-    fun no_books() {
-        val readingList = ReadingList(
-            title = "no_books_title"
-        )
-        Assert.assertEquals(0, readingList.books.size)
-    }
+@Test
+fun no_books() {
+    val readingList = ReadingList(
+        title = "no_books_title"
+    )
+    Assert.assertEquals(0, readingList.books.size)
+}
 ```
 > Note: Make sure to use the `org.junit` import, not the `junit.framework` import.
 
@@ -126,19 +126,19 @@ Run the tests.
 Let's try another one.
 
 ```kotlin
-    @Test
-    fun two_books() {
-        val readingList = ReadingList(
-            title = "two books title",
-            books = listOf(
-                Book(),
-                Book(title = "second book title")
-            )
+@Test
+fun two_books() {
+    val readingList = ReadingList(
+        title = "two books title",
+        books = listOf(
+            Book(),
+            Book(title = "second book title")
         )
-        Assert.assertEquals(2, readingList.books.size)
-        Assert.assertEquals(null, readingList.books[0].title)
-        Assert.assertEquals("second book title", readingList.books[1].title)
-    }
+    )
+    Assert.assertEquals(2, readingList.books.size)
+    Assert.assertEquals(null, readingList.books[0].title)
+    Assert.assertEquals("second book title", readingList.books[1].title)
+}
 ```
 Here, we are adding two books but the first one doesn't even have a title.  Note that the books array is 0-based, not 1-based.
 
@@ -199,9 +199,9 @@ It's slightly longer, but perhaps more intuitive.
 
 In your module-level `build.gradle`
 ```gradle
-  testImplementation 'androidx.test.ext:junit:1.0.0'
-  testImplementation 'androidx.test.ext:truth:1.0.0'
-  testImplementation 'com.google.truth:truth:0.42'
+testImplementation 'androidx.test.ext:junit:1.0.0'
+testImplementation 'androidx.test.ext:truth:1.0.0'
+testImplementation 'com.google.truth:truth:0.42'
 ```
 If we use Truth, then in our `ReadingListTest` we would replace
 ```kotlin
@@ -266,8 +266,8 @@ Remove the `AndroidJunit4` import (you may need to expand the imports to see it)
 Now, what about the `InstrumentationRegistry`?  Let's take a shortcut this time.  Ctrl+Click (or Command+Click on a Mac) on the struck-through word `InstrumentationRegistry`.  You will notice in the Javadocs provided there that it says:
 
 ```java
- * @deprecated use {@link androidx.test.core.app.ApplicationProvider} or {@link
- *     androidx.test.platform.app.InstrumentationRegistry} instead
+* @deprecated use {@link androidx.test.core.app.ApplicationProvider} or {@link
+*     androidx.test.platform.app.InstrumentationRegistry} instead
 ```
 Ok, so that is helpful - but which one to use?
 
@@ -276,14 +276,14 @@ This time, go back to `ExampleInstrumentedTest` and Ctrl+Click on the `getTarget
 Now it is more explicit.
 
 ```java
-   * @deprecated use {@link androidx.test.core.app.ApplicationProvider#getApplicationContext()}
-   *     instead.
+* @deprecated use {@link androidx.test.core.app.ApplicationProvider#getApplicationContext()}
+*     instead.
 ```
 
 Go back to your module-level `build.gradle` and add two more dependencies (which I found [here](https://developer.android.com/training/testing/unit-testing/local-unit-tests#android-builders))
 ```gradle
-    androidTestImplementation 'androidx.test:core:1.0.0'
-    androidTestImplementation 'org.mockito:mockito-core:2.18.3'
+androidTestImplementation 'androidx.test:core:1.0.0'
+androidTestImplementation 'org.mockito:mockito-core:2.18.3'
 ```
 
 Sync your project.
@@ -317,8 +317,8 @@ Let's put together a custom Application so that we can see how it changes the te
 
 Open your `app/manifests/AndroidManifest.xml` (which actually points to `app/src/main/AndroidManifest.xml`). We are going to add an attribute to the `application` tag.
 ```xml
-    <application
-            android:name=".ReadingListApp"
+<application
+        android:name=".ReadingListApp"
 ```
 Remember to include the period at the beginning unless you want to specify the fully-qualified package name.
 
@@ -401,9 +401,9 @@ Let's start by defining our resources.
 
 Open your `strings.xml` and create 3 new strings.
 ```xml
-    <string name="loaded_none">No books found.</string>
-    <string name="loaded_one">One book loaded.</string>
-    <string name="loaded_some">%1$d books loaded.</string>
+<string name="loaded_none">No books found.</string>
+<string name="loaded_one">One book loaded.</string>
+<string name="loaded_some">%1$d books loaded.</string>
 ```
 In the `BookListActivity` FILE, but _AFTER_ the last closing BRACKET (`}`) add a function
 ```kotlin
@@ -424,11 +424,11 @@ The IDE just does a really nice job of making it look cleaner by making it look 
 
 Inside our onCreate, replace
 ```kotlin
-            findViewById<TextView>(R.id.hello_text).text = "${it.books.size} books loaded"
+findViewById<TextView>(R.id.hello_text).text = "${it.books.size} books loaded"
 ```
 with
 ```kotlin
-            findViewById<TextView>(R.id.hello_text).text = getBooksLoadedMessage(it.books.size)
+findViewById<TextView>(R.id.hello_text).text = getBooksLoadedMessage(it.books.size)
 ```
 
 Run the application (not the test) and make sure the application still functions.
@@ -444,23 +444,23 @@ Save yourself some headache and add an `import org.junit.Assert.*` in the import
 Let's add a couple tests now.  We'll copy the `appContext` from our `ExampleInstrumentedTest` and add an `assertTrue` for each one.
 
 ```kotlin
-    @Test
-    fun loadedText_noBooks() {
-        val appContext = ApplicationProvider.getApplicationContext<ReadingListApp>()
-        assertTrue(appContext.getBooksLoadedMessage(0).contains("No books found"))
-    }
+@Test
+fun loadedText_noBooks() {
+    val appContext = ApplicationProvider.getApplicationContext<ReadingListApp>()
+    assertTrue(appContext.getBooksLoadedMessage(0).contains("No books found"))
+}
 
-    @Test
-    fun loadedText_oneBook() {
-        val appContext = ApplicationProvider.getApplicationContext<ReadingListApp>()
-        assertTrue(appContext.getBooksLoadedMessage(1).contains("One book loaded"))
-    }
+@Test
+fun loadedText_oneBook() {
+    val appContext = ApplicationProvider.getApplicationContext<ReadingListApp>()
+    assertTrue(appContext.getBooksLoadedMessage(1).contains("One book loaded"))
+}
 
-    @Test
-    fun loadedText_twoBooks() {
-        val appContext = ApplicationProvider.getApplicationContext<ReadingListApp>()
-        assertTrue(appContext.getBooksLoadedMessage(2).contains("2 books loaded"))
-    }
+@Test
+fun loadedText_twoBooks() {
+    val appContext = ApplicationProvider.getApplicationContext<ReadingListApp>()
+    assertTrue(appContext.getBooksLoadedMessage(2).contains("2 books loaded"))
+}
 ```
 Run the tests.
 
@@ -513,8 +513,8 @@ Let's create an example.
 
 First, as suggested on the [Espresso page](https://developer.android.com/training/testing/espresso/setup), add these to your module-level `build.gradle`
 ```gradle
-    androidTestImplementation 'androidx.test:runner:1.1.0'
-    androidTestImplementation 'androidx.test:rules:1.1.0'
+androidTestImplementation 'androidx.test:runner:1.1.0'
+androidTestImplementation 'androidx.test:rules:1.1.0'
 ```
 We didn't add the third one because we already have it.
 
@@ -643,21 +643,21 @@ Since what we want to validate is that it is NOT displayed the first time; but i
 Well, we could test it, restart it, then test it again - right?
 
 ```kotlin
-    @Test
-    fun lastLogin_isDisplayed() {
-        val scenario = ActivityScenario.launch(BookListActivity::class.java)
+@Test
+fun lastLogin_isDisplayed() {
+    val scenario = ActivityScenario.launch(BookListActivity::class.java)
 
-        // Make sure the login_text is NOT displayed
-        onView(withId(R.id.login_text))
-            .check(matches(not(isDisplayed())))
+    // Make sure the login_text is NOT displayed
+    onView(withId(R.id.login_text))
+        .check(matches(not(isDisplayed())))
 
-        // Relaunch our activity a second time
-        scenario.recreate()
+    // Relaunch our activity a second time
+    scenario.recreate()
 
-        // Make sure the login_text is displayed
-        onView(withId(R.id.login_text))
-            .check(matches(isDisplayed()))
-    }
+    // Make sure the login_text is displayed
+    onView(withId(R.id.login_text))
+        .check(matches(isDisplayed()))
+}
 ```
 
 Run it. What happens?
@@ -676,19 +676,19 @@ const val PREF_FILE = "samplePrefs"
 ```
 and use the new value in the function
 ```kotlin
-    private val prefs: SharedPreferences by lazy {
-        getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
-    }
+private val prefs: SharedPreferences by lazy {
+    getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
+}
 ```
 
 Now, back in the `BookListActivityUITests` add a new `@Before` function to run before each test.
 ```kotlin
-    @Before
-    fun clearSharedPreferences() {
-        val context = ApplicationProvider.getApplicationContext<ReadingListApp>()
-        context.getSharedPreferences(BookListActivity.PREF_FILE, Context.MODE_PRIVATE)
-            .edit { clear() }
-    }
+@Before
+fun clearSharedPreferences() {
+    val context = ApplicationProvider.getApplicationContext<ReadingListApp>()
+    context.getSharedPreferences(BookListActivity.PREF_FILE, Context.MODE_PRIVATE)
+        .edit { clear() }
+}
 ```
 
 Run the test a few times, and you will see that it now functions correctly.  Each time it runs _from a test_, it clears the shared preferences, validates that the field is empty, restarts the activity and then verifies that it is no longer empty.
@@ -697,8 +697,8 @@ Run the test a few times, and you will see that it now functions correctly.  Eac
 
 There are, of course, other things you can do with Espresso.  If we had buttons you could do something like
 ```kotlin
-        onView(withId(R.id.our_button))
-            .perform(click())
+onView(withId(R.id.our_button))
+    .perform(click())
 ```
 One thing to keep in mind when you start doing these kinds of tests is the amount of time it takes to perform those tests will affect whether the next steps succeed or fail.  Often, developers will turn off animation on a device so that transitions happen more quickly.  It's also common to extend the functionality to wait for certain views to be on the screen before they move to the next step - which can lead to a deadlock.
 
@@ -706,20 +706,20 @@ You can find more on Espresso testing [here](https://developer.android.com/train
 
 Some additional Espresso dependencies you might find useful:
 ```gradle
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.0'
-    androidTestImplementation('androidx.test.espresso:espresso-contrib:3.1.0') {
-        exclude module:'recyclerview'
-    }
-    androidTestImplementation 'androidx.test.espresso:espresso-intents:3.1.0'
-    androidTestImplementation 'androidx.test.espresso:espresso-accessibility:3.1.0'
-    androidTestImplementation 'androidx.test.espresso:espresso-web:3.1.0'
-    androidTestImplementation 'androidx.test.espresso.idling:idling-concurrent:3.1.0'
+androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.0'
+androidTestImplementation('androidx.test.espresso:espresso-contrib:3.1.0') {
+    exclude module:'recyclerview'
+}
+androidTestImplementation 'androidx.test.espresso:espresso-intents:3.1.0'
+androidTestImplementation 'androidx.test.espresso:espresso-accessibility:3.1.0'
+androidTestImplementation 'androidx.test.espresso:espresso-web:3.1.0'
+androidTestImplementation 'androidx.test.espresso.idling:idling-concurrent:3.1.0'
 
-    // The following Espresso dependency can be either "implementation"
-    // or "androidTestImplementation", depending on whether you want the
-    // dependency to appear on your APK's compile classpath or the test APK
-    // classpath.
-    androidTestImplementation 'androidx.test.espresso:espresso-idling-resource:3.1.0'
+// The following Espresso dependency can be either "implementation"
+// or "androidTestImplementation", depending on whether you want the
+// dependency to appear on your APK's compile classpath or the test APK
+// classpath.
+androidTestImplementation 'androidx.test.espresso:espresso-idling-resource:3.1.0'
 ```
 
 # End-2-End Tests
