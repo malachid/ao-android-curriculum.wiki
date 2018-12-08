@@ -419,8 +419,6 @@ override fun onAttach(context: Context) {
     }
 }
 ```
-It is important to understand that the `context` _can_ be null.  It's quite unfortunate and annoying.  If it is, we will simply not be able to setup our variables.  It's because of this that we can not use `lateinit`.  If we specify that the variables are `lateinit`, they must be initialized.  If the `context` is null, how would we do so?
-
 > If we were using dependency injection, we would just `@Inject val bookListService: BookListService` and be done with it -- but that is a talk in itself.
 
 We'll make sure to clean up when we are done.
