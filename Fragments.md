@@ -615,7 +615,7 @@ binding.recycler.apply {
 }
 ```
 
-For the FAB, we want to mimic what we did for our `bookClicked` listener above
+For the FAB, we want to mimic what we did for our `bookClicked` listener above; but without a 'source' book.
 ```kotlin
 binding.fab.setOnClickListener {
     app?.let { readingListApp ->
