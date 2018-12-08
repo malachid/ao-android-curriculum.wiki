@@ -515,8 +515,7 @@ override fun onOptionsItemSelected(item: MenuItem): Boolean {
                 bookListService?.let { service ->
                     service.edit(
                         source = editableBook.source,
-                        edited = editableBook.edited()
-                    )
+                        edited = editableBook.edited() )
                         .subscribeOn(Schedulers.newThread())
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribeBy(
@@ -545,6 +544,8 @@ If we successfully edit the book, we `popBackStack`, ie return back to the previ
 
 ## BookListFragment
 
+Open your `BookListFragment`.
+
 #### Reference our Service and Fragment Manager
 
 Like with `EditBookFragment`, let's first create a couple variables to hold our new service.  We'll also reference our Fragment Manager since we will be re-using it.
@@ -556,20 +557,17 @@ private var fragManager: FragmentManager? = null
 ```
 And then set them up when the Fragment is attached.  Make sure to override the correct method as there are two with the same name.
 ```kotlin
-override fun onAttach(context: Context?) {
+override fun onAttach(context: Context) {
     super.onAttach(context)
-    context?.let {
-        app = it.applicationContext as? ReadingListApp
-        bookListService = app?.bookListService
-        fragManager = (it as BookListV2Activity).supportFragmentManager
-    }
+    app = context.applicationContext as? ReadingListApp
+    bookListService = app?.bookListService
+    fragManager = (context as BookListV2Activity).supportFragmentManager
 }
 ```
 Make sure to do our cleanup.
 ```kotlin
 override fun onDetach() {
     super.onDetach()
-    disposable?.dispose()
     bookListService = null
     app = null
     fragManager = null
@@ -594,13 +592,13 @@ private val viewAdapter = ReadingListAdapter(
     }
 )
 ```
-Since the `Context` and thus the `app` could be null, we have to account for that. 
+Since this _could_ be called before the `app` is configured, we have to account for that. 
 
 Before, we used `.add` to put our current fragment into the `R.id.container`.  Now we will use `.replace` to swap it out for the editing page.  We are also using `.addToBackstack` so that our `popBackStack` will allow us to return to this page.
 
 #### onCreate
 
-We'll continue copying from `BookListActivity.onCreate` to `BookListFragment.onCreateView`.
+We'll continue copying from `BookListActivity.onCreate` into `BookListFragment.onCreateView`.
 
 Our recycler looks the basically the same.  We just need to deal with the Context differently.
 ```kotlin
@@ -627,6 +625,9 @@ binding.fab.setOnClickListener {
     }
 }
 ```
+
+> You'll notice that the IDE suggests removing the `let` on the `fragManager?.let` line.  While it is possible to do so, that results in adding a `?` before every period.  Feel free to try it and see.
+
 #### Monitoring books being loaded
 
 To monitor for books being loaded, we want to add our disposal variable up above first.
