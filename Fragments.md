@@ -578,20 +578,23 @@ override fun onDetach() {
 
 Continuing to copy functionality over, we are going to make a new version of our `viewAdapter`.
 ```kotlin
-private val viewAdapter = ReadingListAdapter(
-    bookClicked = { book ->
-        app?.let { readingListApp ->
-            childFragmentManager
-                .beginTransaction()
-                .replace(R.id.container, EditBookFragment.newInstance(
-                    app = readingListApp,
-                    source= book))
-                .addToBackStack(null)
-                .commit()
+    private val viewAdapter = ReadingListAdapter(
+        bookClicked = { book ->
+            app?.let { readingListApp ->
+                fragManager?.let {
+                    it.beginTransaction()
+                    .replace(R.id.container, EditBookFragment.newInstance(
+                        app = readingListApp,
+                        source= book))
+                    .addToBackStack(null)
+                    .commit()
+                }
+            }
         }
-    }
-)
+    )
 ```
+> You'll notice that the IDE suggests removing the `let` on the `fragManager?.let` line.  While it is possible to do so, that results in adding a `?` before every period.  Feel free to try it and see.
+
 Since this _could_ be called before the `app` is configured, we have to account for that. 
 
 Before, we used `.add` to put our current fragment into the `R.id.container`.  Now we will use `.replace` to swap it out for the editing page.  We are also using `.addToBackstack` so that our `popBackStack` will allow us to return to this page.
@@ -625,8 +628,6 @@ binding.fab.setOnClickListener {
     }
 }
 ```
-
-> You'll notice that the IDE suggests removing the `let` on the `fragManager?.let` line.  While it is possible to do so, that results in adding a `?` before every period.  Feel free to try it and see.
 
 #### Monitoring books being loaded
 
