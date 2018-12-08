@@ -459,7 +459,7 @@ We are also passing in the `app` because, as a static context, the instance-leve
 
 #### Retrieve the source book
 
-To retrieve the parameter value, we add a couple more variables.
+To retrieve the parameter value, we add a couple more variables (outside of the `companion object`).
 ```kotlin
 private val paramSource: String? by lazy { arguments?.getString(PARAM_SOURCE_BOOK) }
 private val sourceBook: Book? by lazy { app?.gson?.fromJson(paramSource, Book::class.java) }
@@ -485,8 +485,8 @@ override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, saved
 
 Copy logic from `onCreateOptionsMenu` (note the signature is different)
 ```kotlin
-override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater?) {
-    inflater?.inflate(R.menu.menu_edit_book, menu)
+override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+    inflater.inflate(R.menu.menu_edit_book, menu)
 }
 ```
 
@@ -494,7 +494,7 @@ override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater?) {
 
 Unlike before, we need to tell the system that we want to show those options, or our save icon will not appear.
 
-Add this to your `EditBookFragment`
+Override `onActivityCreated`.
 
 ```kotlin
 override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -508,8 +508,8 @@ override fun onActivityCreated(savedInstanceState: Bundle?) {
 Our `onOptionsItemSelected` will use the same _concept_ as before, but in a slightly different way.
 
 ```kotlin
-override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-    return when(item?.itemId) {
+override fun onOptionsItemSelected(item: MenuItem): Boolean {
+    return when(item.itemId) {
         R.id.action_save -> {
             binding.book?.let { editableBook ->
                 bookListService?.let { service ->
@@ -539,6 +539,8 @@ override fun onOptionsItemSelected(item: MenuItem?): Boolean {
     }
 }
 ```
+> You'll import `com.google.android.material.snackbar.Snackbar`.
+
 If we successfully edit the book, we `popBackStack`, ie return back to the previous screen.  This is basically hitting the back arrow.
 
 ## BookListFragment
