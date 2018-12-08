@@ -356,6 +356,8 @@ fun save(readingList: ReadingList): Completable {
     }
 }
 ```
+> You'll use the `io.reactivex.Completable.complete` import.
+
 The one key difference here is that we are adding the `this.readingList.onNext(readingList)` before we return success.  This allows us to make sure they are in sync.
 
 You might remember that we also did that in the `init` function above.  Let's change the `init` function to call this `save` function instead:
@@ -397,6 +399,8 @@ You might be wondering why we are stopping at the `save` call.  If you look at t
 
 ## EditBookFragment
 
+Open `EditBookFragment`.
+
 #### Reference our Service
 
 Let's first create a couple variables to hold our new service.
@@ -406,10 +410,11 @@ private var bookListService: BookListService? = null
 ```
 And then set them up when the Fragment is attached.  Make sure to override the correct method as there are two with the same name.
 ```kotlin
-override fun onAttach(context: Context?) {
+override fun onAttach(context: Context) {
     super.onAttach(context)
-    context?.let {
-        app = it.applicationContext as? ReadingListApp
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        app = context.applicationContext as? ReadingListApp
         bookListService = app?.bookListService
     }
 }
