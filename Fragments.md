@@ -419,7 +419,6 @@ override fun onAttach(context: Context) {
     }
 }
 ```
-> If we were using dependency injection, we would just `@Inject val bookListService: BookListService` and be done with it -- but that is a talk in itself.
 
 We'll make sure to clean up when we are done.
 
