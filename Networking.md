@@ -63,21 +63,21 @@ Deploy your application.  Everything still OK?
 Let's open your `BookListService.edit` function and change our `filterNot` criteria.  Since we have an identifier now, we no longer need all of that other criteria. There should only ever be one match.
 
 ```kotlin
-    fun edit(source: Book?, edited: Book): Completable {
-        return readingList.value?.let { oldReadingList ->
-            // Create a new ReadingList
-            val newReadingList = ReadingList(
-                title = oldReadingList.title,
-                books = oldReadingList.books
-                    .toMutableList()
-                    .filterNot { it.id == source?.id}
-                    .plus(edited)
-                    .toList()
-            )
-            // Save the results
-            save(newReadingList)
-        } ?: error(IllegalArgumentException("Reading List not found"))
-    }
+fun edit(source: Book?, edited: Book): Completable {
+    return readingList.value?.let { oldReadingList ->
+        // Create a new ReadingList
+        val newReadingList = ReadingList(
+            title = oldReadingList.title,
+            books = oldReadingList.books
+                .toMutableList()
+                .filterNot { it.id == source?.id}
+                .plus(edited)
+                .toList()
+        )
+        // Save the results
+        save(newReadingList)
+    } ?: error(IllegalArgumentException("Reading List not found"))
+}
 ```
 > This function will change a bit when we start talking to the network.
 
@@ -141,9 +141,9 @@ project.ext {
 
 Then in your module-level `build.gradle` add the dependencies.
 ```gradle
-    implementation "com.squareup.retrofit2:retrofit:${rootProject.ext.retrofitVersion}"
-    implementation "com.squareup.retrofit2:adapter-rxjava2:${rootProject.ext.retrofitVersion}"
-    implementation "com.squareup.retrofit2:converter-gson:${rootProject.ext.retrofitVersion}"
+implementation "com.squareup.retrofit2:retrofit:${rootProject.ext.retrofitVersion}"
+implementation "com.squareup.retrofit2:adapter-rxjava2:${rootProject.ext.retrofitVersion}"
+implementation "com.squareup.retrofit2:converter-gson:${rootProject.ext.retrofitVersion}"
 ```
 
 Sync your project.
@@ -175,15 +175,14 @@ This class will just define the interface of our API.  More information about th
 First, let's define our simplest GET calls.
 
 ```kotlin
-    @GET("/lists")
-    fun getReadingLists( @Query("full") full: String = "true" ): Single<List<ReadingList>>
+@GET("/lists")
+fun getReadingLists( @Query("full") full: String = "true" ): Single<List<ReadingList>>
 
-    @GET("/books")
-    fun getBooks( @Query("full") full: String = "true" ): Single<List<Book>>
+@GET("/books")
+fun getBooks( @Query("full") full: String = "true" ): Single<List<Book>>
 
-    @GET("/authors")
-    fun getAuthors(): Single<List<Author>>
-
+@GET("/authors")
+fun getAuthors(): Single<List<Author>>
 ```
 
 These methods take no required parameters (you can choose to turn off the full ID conversion we discussed earlier) and return a `Single<List<?>>` of our models.  The `Single` contract specifies that there can only be one result; which in our case is a List of models.
@@ -193,40 +192,40 @@ These methods take no required parameters (you can choose to turn off the full I
 Next up, we'll look at the GET calls that require an identifier to be passed.
 
 ```kotlin
-    @GET("/lists/{id}")
-    fun getReadingList(
-        @Path("id") id: Int,
-        @Query("full") full: String = "true"
-    ): Single<ReadingList>
+@GET("/lists/{id}")
+fun getReadingList(
+    @Path("id") id: Int,
+    @Query("full") full: String = "true"
+): Single<ReadingList>
 
-    @GET("/books/{id}")
-    fun getBook(
-        @Path("id") id: Int,
-        @Query("full") full: String = "true"
-    ): Single<Book>
+@GET("/books/{id}")
+fun getBook(
+    @Path("id") id: Int,
+    @Query("full") full: String = "true"
+): Single<Book>
 
-    @GET("/authors/{id}")
-    fun getAuthor(@Path("id") id: Int): Single<Author>
+@GET("/authors/{id}")
+fun getAuthor(@Path("id") id: Int): Single<Author>
 ```
 
 These look the same as before, but we are passing in the extra `@Path` element to replace the named parameter in the url.  We are also only returning a single model, rather than a list of them.
 
 Creating objects is a little different.
 ```kotlin
-    @PUT("/lists/create")
-    fun createReadingList(
-        @Body model: ReadingList,
-        @Query("full") full: String = "true"
-    ): Single<ReadingList>
+@PUT("/lists/create")
+fun createReadingList(
+    @Body model: ReadingList,
+    @Query("full") full: String = "true"
+): Single<ReadingList>
 
-    @PUT("/books/create")
-    fun createBook(
-        @Body model: Book,
-        @Query("full") full: String = "true"
-    ): Single<Book>
+@PUT("/books/create")
+fun createBook(
+    @Body model: Book,
+    @Query("full") full: String = "true"
+): Single<Book>
 
-    @PUT("/authors/create")
-    fun createAuthor(@Body model: Author): Single<Author>
+@PUT("/authors/create")
+fun createAuthor(@Body model: Author): Single<Author>
 ```
 
 Here, we pass our source model, which Gson converts and uses as the body of the HTTP PUT call to the server.  Once again, the `/authors/create` endpoint does not support the `full` parameter.
@@ -236,25 +235,25 @@ Here, we pass our source model, which Gson converts and uses as the body of the 
 Similarly, we might want to update an existing model on the server.  For these, the server asks that we use POST.  If the server were to require PATCH, we would have to make the client match.
 
 ```kotlin
-    @POST("/lists/update/{id}")
-    fun updateReadingList(
-        @Path("id") id: Int,
-        @Body model: ReadingList,
-        @Query("full") full: String = "true"
-    ): Single<ReadingList>
+@POST("/lists/update/{id}")
+fun updateReadingList(
+    @Path("id") id: Int,
+    @Body model: ReadingList,
+    @Query("full") full: String = "true"
+): Single<ReadingList>
 
-    @POST("/books/update/{id}")
-    fun updateBook(
-        @Path("id") id: Int,
-        @Body model: Book,
-        @Query("full") full: String = "true"
-    ): Single<Book>
+@POST("/books/update/{id}")
+fun updateBook(
+    @Path("id") id: Int,
+    @Body model: Book,
+    @Query("full") full: String = "true"
+): Single<Book>
 
-    @POST("/authors/update/{id}")
-    fun updateAuthor(
-        @Path("id") id: Int,
-        @Body model: Author
-    ): Single<Author>
+@POST("/authors/update/{id}")
+fun updateAuthor(
+    @Path("id") id: Int,
+    @Body model: Author
+): Single<Author>
 ```
 
 This time we are using the all the different parts from above together into a single HTTP POST call.
@@ -262,25 +261,25 @@ This time we are using the all the different parts from above together into a si
 What if we wanted to delete an item?
 
 ```kotlin
-    @DELETE("/lists/delete/{id}")
-    fun deleteReadingList(@Path("id") id: Int): Completable
+@DELETE("/lists/delete/{id}")
+fun deleteReadingList(@Path("id") id: Int): Completable
 
-    @DELETE("/books/delete/{id}")
-    fun deleteBook(@Path("id") id: Int): Completable
+@DELETE("/books/delete/{id}")
+fun deleteBook(@Path("id") id: Int): Completable
 
-    @DELETE("/authors/delete/{id}")
-    fun deleteAuthor(@Path("id") id: Int): Completable
+@DELETE("/authors/delete/{id}")
+fun deleteAuthor(@Path("id") id: Int): Completable
 ```
 This time we just use the id for an HTTP DELETE call.  You might notice that we are using a `Completable` instead of a `Single`?  That's because the server does not return any models to us. Actually, it just returns the word "ok".
 
 We have one last method
 ```kotlin
-    @FormUrlEncoded
-    @POST("/authors/find")
-    fun findAuthor(
-        @Field("firstName") firstName: String?,
-        @Field("lastName") lastName: String?
-    ): Single<Author>
+@FormUrlEncoded
+@POST("/authors/find")
+fun findAuthor(
+    @Field("firstName") firstName: String?,
+    @Field("lastName") lastName: String?
+): Single<Author>
 ```
 This time we are doing an HTTP POST call, but as "application/x-www-form-urlencoded".  This would be the same as if you had a form on a webpage and those fields were being populated by the user.
 
@@ -308,13 +307,13 @@ This class will provide the concrete implementation of our API.
 Let's add a couple variables to tie things together.
 
 ```kotlin
-    private val retrofit = Retrofit.Builder()
-        .baseUrl(BuildConfig.CURRICULUM_SERVER)
-        .addConverterFactory(GsonConverterFactory.create(app.gson))
-        .addCallAdapterFactory(RxJava2CallAdapterFactory.createWithScheduler(Schedulers.io()))
-        .build()
+private val retrofit = Retrofit.Builder()
+    .baseUrl(BuildConfig.CURRICULUM_SERVER)
+    .addConverterFactory(GsonConverterFactory.create(app.gson))
+    .addCallAdapterFactory(RxJava2CallAdapterFactory.createWithScheduler(Schedulers.io()))
+    .build()
 
-    private val backend = retrofit.create(CurriculumAPI::class.java)
+private val backend = retrofit.create(CurriculumAPI::class.java)
 ```
 
 Here, we build a new private `Retrofit` instance using our previously defined server endpoint.  We also specify that POJOs should be converted using our Gson configuration and that all network calls should be bound to the io thread.
@@ -328,50 +327,50 @@ We then create a `backend` variable that matches our API contract we built, usin
 Let's add a function to retrieve our `ReadingList`.
 
 ```kotlin
-    fun getReadingList(id: Int): Single<ReadingList> {
-        return backend.getReadingList(id = id)
-    }
+fun getReadingList(id: Int): Single<ReadingList> {
+    return backend.getReadingList(id = id)
+}
 ```
 For creating the `Author` we create a local `Author` as a model; which the server will return with a populated `id`.
 ```kotlin
-    private fun createAuthor(author: Author): Single<Author> {
-        return backend.createAuthor(
-            model = Author(
-                firstName = author.firstName,
-                lastName = author.lastName
-            )
+private fun createAuthor(author: Author): Single<Author> {
+    return backend.createAuthor(
+        model = Author(
+            firstName = author.firstName,
+            lastName = author.lastName
         )
-    }
+    )
+}
 ```
 
 But, what if that author already exists?  Let's add another method to double-check that first.
 
 ```kotlin
-    private fun findOrCreateAuthor(source: Author): Single<Author> {
-        return backend.findAuthor(
-            firstName = source.firstName,
-            lastName = source.lastName
-        ).onErrorResumeNext{
-            createAuthor(author = source)
-        }
+private fun findOrCreateAuthor(source: Author): Single<Author> {
+    return backend.findAuthor(
+        firstName = source.firstName,
+        lastName = source.lastName
+    ).onErrorResumeNext{
+        createAuthor(author = source)
     }
+}
 ```
 We will attempt to find the author by name. If that fails, then we will call our `createAuthor` function.
 
 Now we can add a function to create a new book.
 ```kotlin
-    fun createBook(source: Book): Single<Book> {
-        return findOrCreateAuthor(source = source.author ?: throw IllegalArgumentException("Source Author missing"))
-            .flatMap { author ->
-                backend.createBook(
-                    model = Book(
-                        title = source.title,
-                        year = source.year,
-                        authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
-                    )
+fun createBook(source: Book): Single<Book> {
+    return findOrCreateAuthor(source = source.author ?: throw IllegalArgumentException("Source Author missing"))
+        .flatMap { author ->
+            backend.createBook(
+                model = Book(
+                    title = source.title,
+                    year = source.year,
+                    authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
                 )
-            }
-    }
+            )
+        }
+}
 ```
 We will rely on our `findOrCreateAuthor` to ensure that the Author already exists on the backend before we make the backend call to create the book with the Author's ID.  If there is no Author specified in our `source` book, we'll just bail as we can't do anything without that required parameter.
 
@@ -379,41 +378,41 @@ If you recall, our UI currently allows the user to change the Author's name in t
 
 Let's add a method to our `Author` model.
 ```kotlin
-    fun isSameAs(other: Author?): Boolean {
-        return displayName().equals(other?.displayName())
-    }
+fun isSameAs(other: Author?): Boolean {
+    return displayName().equals(other?.displayName())
+}
 ```
 
 Back in `CurriculumService`, we can now write the `updateBook` function and take advantage of the new `isSameAs`.
 ```kotlin
-    fun updateBook(source: Book, edited: Book): Single<Book> {
-        if (source.id == null) {
-            throw IllegalArgumentException("Source Book ID missing")
-        }
-
-        if (source.author?.id == null) {
-            throw IllegalArgumentException("Source Author missing")
-        }
-
-        return when {
-            // source author HAS id, but edited author does NOT
-            source.author.isSameAs(edited.author) -> Single.just(source.author)
-            // maybe we typed a different existing authors' name?
-            edited.author != null -> findOrCreateAuthor(edited.author)
-            // fail-safe
-            else -> Single.just(source.author)
-        }.flatMap { author ->
-            backend.updateBook(
-                id = source.id,
-                model = Book(
-                    id = source.id,
-                    title = edited.title,
-                    year = edited.year,
-                    authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
-                )
-            )
-        }
+fun updateBook(source: Book, edited: Book): Single<Book> {
+    if (source.id == null) {
+        throw IllegalArgumentException("Source Book ID missing")
     }
+
+    if (source.author?.id == null) {
+        throw IllegalArgumentException("Source Author missing")
+    }
+
+    return when {
+        // source author HAS id, but edited author does NOT
+        source.author.isSameAs(edited.author) -> Single.just(source.author)
+        // maybe we typed a different existing authors' name?
+        edited.author != null -> findOrCreateAuthor(edited.author)
+        // fail-safe
+        else -> Single.just(source.author)
+    }.flatMap { author ->
+        backend.updateBook(
+            id = source.id,
+            model = Book(
+                id = source.id,
+                title = edited.title,
+                year = edited.year,
+                authorId = author.id ?: throw IllegalArgumentException("Source Author ID missing")
+            )
+        )
+    }
+}
 ```
 
 We start off by doing some sanity checks.  If the source id or source author id are missing, we don't make any backend calls.  We could have done those both using let, but in this case doing the fail-fast first is much cleaner.
@@ -429,27 +428,27 @@ Once we have determined the author, then we will make a call to the server to up
 We're also going to need a way to update our `ReadingList` with the new `Book`s.  The backend call requires that we pass a list of `bookIds`, so we need to iterate over our book list and replace the `Book` entries with an `Int` id.
 
 ```kotlin
-    fun addBookToReadingList(readingList: ReadingList, book: Book): Single<ReadingList> {
-        if (book.id == null) {
-            throw IllegalArgumentException("Book ID missing")
-        }
-
-        return backend.updateReadingList(
-            id = readingList.id ?: throw IllegalArgumentException("Reading List ID missing"),
-            // Send a version with just the IDs
-            model = ReadingList(
-                id = readingList.id,
-                title = readingList.title ?: "",
-                bookIds = readingList.books
-                    .mapNotNull { it -> it.id }
-                    .toMutableList()
-                    .plus(book.id)
-                    .distinct()
-                    .sorted()
-                    .toList()
-            )
-        )
+fun addBookToReadingList(readingList: ReadingList, book: Book): Single<ReadingList> {
+    if (book.id == null) {
+        throw IllegalArgumentException("Book ID missing")
     }
+
+    return backend.updateReadingList(
+        id = readingList.id ?: throw IllegalArgumentException("Reading List ID missing"),
+        // Send a version with just the IDs
+        model = ReadingList(
+            id = readingList.id,
+            title = readingList.title ?: "",
+            bookIds = readingList.books
+                .mapNotNull { it -> it.id }
+                .toMutableList()
+                .plus(book.id)
+                .distinct()
+                .sorted()
+                .toList()
+        )
+    )
+}
 ```
 Once we have converted the existing `List<Book>` to a `List<Int>`, we make the list mutable (ie: `MutableList<Int>`) and add the requested `Book` to the list as well.  We make sure there are no duplicates (again, another sanity check) and re-sort them. Finally, we convert it back to a non-mutable `List<Int>` that the backend API requires.
 
@@ -462,21 +461,21 @@ Once we have converted the existing `List<Book>` to a `List<Int>`, we make the l
 Let's hook our new service up.  If we were using dependency injection (like Dagger) we would be doing this a bit different; but for now, let's add it to our `ReadingListApp`.
 
 ```kotlin
-    val curriculumService: CurriculumService by lazy { 
-        CurriculumService(app = this)
-    }
+val curriculumService: CurriculumService by lazy { 
+    CurriculumService(app = this)
+}
 ```
 
 #### Loading from the Server
 
 Open our `BookListService` and add a new method
 ```kotlin
-    private fun loadFromServer(): Maybe<ReadingList> {
-        return app.curriculumService
-            .getReadingList(id = 0)
-            .toMaybe()
-            .onErrorComplete()
-    }
+private fun loadFromServer(): Maybe<ReadingList> {
+    return app.curriculumService
+        .getReadingList(id = 0)
+        .toMaybe()
+        .onErrorComplete()
+}
 ```
 Since we aren't using any `FileReader` this time, it won't throw any Exceptions that we can catch.  If there is a problem, it will come back in the `onError` callback.
 
@@ -485,18 +484,18 @@ And since we want to gracefully fall-over to something else rather than bailing 
 
 Now we can change our `init` block... maybe like:
 ```kotlin
-    init {
-        val loadDisposable = loadFromServer()
-            .switchIfEmpty(loadFromFiles())
-            .switchIfEmpty(loadFromAssets())
-            .subscribeOn(Schedulers.newThread())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribeBy(
-                onSuccess = { readingList -> save(readingList) },
-                onError = { Log.w(ReadingListApp.TAG, "Error loading books", it) },
-                onComplete = { Log.w(ReadingListApp.TAG, "No books found") }
-            )
-    }
+init {
+    val loadDisposable = loadFromServer()
+        .switchIfEmpty(loadFromFiles())
+        .switchIfEmpty(loadFromAssets())
+        .subscribeOn(Schedulers.newThread())
+        .observeOn(AndroidSchedulers.mainThread())
+        .subscribeBy(
+            onSuccess = { readingList -> save(readingList) },
+            onError = { Log.w(ReadingListApp.TAG, "Error loading books", it) },
+            onComplete = { Log.w(ReadingListApp.TAG, "No books found") }
+        )
+}
 ```
 So here, we will try to load from the server first. If that fails, we will try to load our cached copy. If that ALSO fails, we will try to load the original version shipped with the application.
 
@@ -530,41 +529,41 @@ As such, that function is the one we will hijack to change the behavior.
 
 To re-cap, this is the current _offline_-only function:
 ```kotlin
-    fun edit(source: Book?, edited: Book): Completable {
-        return readingList.value?.let { oldReadingList ->
-            // Create a new ReadingList
-            val newReadingList = ReadingList(
-                title = oldReadingList.title,
-                books = oldReadingList.books
-                    .toMutableList()
-                    .filterNot { it.id == source?.id}
-                    .plus(edited)
-                    .toList()
-            )
-            // Save the results
-            save(newReadingList)
-        } ?: error(IllegalArgumentException("Reading List not found"))
-    }
+fun edit(source: Book?, edited: Book): Completable {
+    return readingList.value?.let { oldReadingList ->
+        // Create a new ReadingList
+        val newReadingList = ReadingList(
+            title = oldReadingList.title,
+            books = oldReadingList.books
+                .toMutableList()
+                .filterNot { it.id == source?.id}
+                .plus(edited)
+                .toList()
+        )
+        // Save the results
+        save(newReadingList)
+    } ?: error(IllegalArgumentException("Reading List not found"))
+}
 ```
 
 Let's replace it with a new _online_-only function:
 ```kotlin
-    fun edit(source: Book?, edited: Book): Single<Book> {
-        return when (source) {
-            null -> app.curriculumService.createBook(source = edited)
-            else -> app.curriculumService.updateBook(source = source, edited = edited)
-        }.flatMap { book ->
-            app.curriculumService
-                .addBookToReadingList(
-                    readingList = readingList.value ?: throw IllegalArgumentException("Reading List not loaded"),
-                    book = book
-                )
-                .map { it -> Pair(it, book) }
-                .doOnSuccess { (readingList, _) -> save(readingList) }
-        }.map { (_, book) ->
-            book
-        }
+fun edit(source: Book?, edited: Book): Single<Book> {
+    return when (source) {
+        null -> app.curriculumService.createBook(source = edited)
+        else -> app.curriculumService.updateBook(source = source, edited = edited)
+    }.flatMap { book ->
+        app.curriculumService
+            .addBookToReadingList(
+                readingList = readingList.value ?: throw IllegalArgumentException("Reading List not loaded"),
+                book = book
+            )
+            .map { it -> Pair(it, book) }
+            .doOnSuccess { (readingList, _) -> save(readingList) }
+    }.map { (_, book) ->
+        book
     }
+}
 ```
 
 If the `source` book is null, we call our `createBook` method.  If it is not, we call `updateBook`.  Both of those methods return a `Single<Book>`.  
@@ -591,4 +590,5 @@ What improvements could be made to the application?
 * How about a separate page to edit the Author directly?
 * Maybe you would like to specify a sort order or filtering rules?
 
-[<-- Return Home](Home)
+* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Networking)
+* [<-- Return Home](Home)
