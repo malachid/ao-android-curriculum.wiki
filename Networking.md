@@ -187,7 +187,7 @@ fun getBooks( @Query("full") full: String = "true" ): Single<List<Book>>
 fun getAuthors(): Single<List<Author>>
 ```
 
-These methods take no required parameters (you can choose to turn off the full ID conversion we discussed earlier) and return a `Single<List<?>>` of our models.  The `Single` contract specifies that there can only be one result; which in our case is a List of models.
+These methods take no required parameters (you can choose to turn off the full ID conversion we discussed earlier) and return a `Single<List<MODEL>>` of our models.  The `Single` contract specifies that there can only be one result; which in our case is a List of models.
 
 > You'll notice that the `full` parameter is not an option on the `/authors` endpoint, per the specification of our server.
 
