@@ -238,11 +238,13 @@ fun createAuthor(@Body model: Author): Single<Author>
 
 Here, we pass our source model, which Gson converts and uses as the body of the HTTP PUT call to the server.  Once again, the `/authors/create` endpoint does not support the `full` parameter.
 
-> These endpoints are the reason we adding `ReadingList.bookIds` and `Book.authorId` to our models.
+> These endpoints are the reason we added `ReadingList.bookIds` and `Book.authorId` to our models.
 
 ##### Update with POST
 
-Similarly, we might want to update an existing model on the server.  For these, the server asks that we use POST.  If the server were to require PATCH, we would have to make the client match.
+Similarly, we might want to update an existing model on the server.  
+
+> For these, the server asks that we use POST.  If the server were to require PATCH, we would have to make the client match.
 
 ```kotlin
 @POST("/lists/update/{id}")
