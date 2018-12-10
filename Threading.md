@@ -417,5 +417,5 @@ Now, this introduces an interesting side effect.  If it takes a long time to sav
 We've changed our method signatures pretty drastically.  Maybe we should run our `test` and `androidTest`?
 
 
-* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Threading)
+* [Current Repo: v1-Threading](https://github.com/malachid/ao-android-curriculum/tree/v1-Threading)
 * [Continue to Drawing -->](Drawing)
