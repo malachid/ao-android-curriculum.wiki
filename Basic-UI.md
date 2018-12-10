@@ -1204,5 +1204,7 @@ You now have two styles. One generic title style, and one specifically light col
 
 Redeploy your application and confirm everything is still working.
 
+#
+
 * [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Basic-UI)
 * [Continue to Data -->](Data)
