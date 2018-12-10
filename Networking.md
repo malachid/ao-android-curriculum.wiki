@@ -35,7 +35,7 @@ data class ReadingList(
 )
 ```
 
-Why is these values optional?
+Why are these values optional?
 
 If we were to create a _new_ `ReadingList`, we don't yet know what any of the values should be.
 
@@ -104,6 +104,8 @@ Sync your project.
 #### Child IDs vs Full Population
 
 It is quite common for a RESTful server to only return the IDs of children so as to avoid sending unnecessary information. For an example of this, visit `<CURRICULUM_SERVER>/lists` in your browser.
+
+> IE using the IP address in the example above, `http://192.168.122.1:4567/lists`
 
 You notice how each book is represented by only an ID?  Let's look at a specific book. Visit `<CURRICULUM_SERVER>/books/12`.
 
