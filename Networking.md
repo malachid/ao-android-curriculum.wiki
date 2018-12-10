@@ -174,6 +174,8 @@ Right-click on your `service` package and add a new `CurriculumAPI` with a Kotli
 
 This class will just define the interface of our API.  More information about the API can be found [here](https://github.com/malachid/ao-android-curriculum-server).
 
+##### Simple GETs
+
 First, let's define our simplest GET calls.
 
 ```kotlin
@@ -190,6 +192,8 @@ fun getAuthors(): Single<List<Author>>
 These methods take no required parameters (you can choose to turn off the full ID conversion we discussed earlier) and return a `Single<List<MODEL>>` of our models.  The `Single` contract specifies that there can only be one result; which in our case is a List of models.
 
 > You'll notice that the `full` parameter is not an option on the `/authors` endpoint, per the specification of our server.
+
+##### GET by id
 
 Next up, we'll look at the GET calls that require an identifier to be passed.
 
@@ -212,6 +216,8 @@ fun getAuthor(@Path("id") id: Int): Single<Author>
 
 These look the same as before, but we are passing in the extra `@Path` element to replace the named parameter in the url.  We are also only returning a single model, rather than a list of them.
 
+##### Create with PUT
+
 Creating objects is a little different.
 ```kotlin
 @PUT("/lists/create")
@@ -233,6 +239,8 @@ fun createAuthor(@Body model: Author): Single<Author>
 Here, we pass our source model, which Gson converts and uses as the body of the HTTP PUT call to the server.  Once again, the `/authors/create` endpoint does not support the `full` parameter.
 
 > These endpoints are the reason we adding `ReadingList.bookIds` and `Book.authorId` to our models.
+
+##### Update with POST
 
 Similarly, we might want to update an existing model on the server.  For these, the server asks that we use POST.  If the server were to require PATCH, we would have to make the client match.
 
@@ -260,6 +268,8 @@ fun updateAuthor(
 
 This time we are using the all the different parts from above together into a single HTTP POST call.
 
+##### Remove with DELETE
+
 What if we wanted to delete an item?
 
 ```kotlin
@@ -273,6 +283,8 @@ fun deleteBook(@Path("id") id: Int): Completable
 fun deleteAuthor(@Path("id") id: Int): Completable
 ```
 This time we just use the id for an HTTP DELETE call.  You might notice that we are using a `Completable` instead of a `Single`?  That's because the server does not return any models to us. Actually, it just returns the word "ok".
+
+##### Find with Forms
 
 We have one last method
 ```kotlin
