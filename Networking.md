@@ -542,11 +542,11 @@ We can see that it tried to read from the (temporarily down) server, then from t
 
 Currently, our application does have the concept of creating new reading lists.  The API supports it, so that is functionality you could add (maybe with some additional UI elements).  For now, let's focus on what we need to do to update a single book entry on the server.
 
-Our application currently supports functionality to both "Add Book" and "Edit Book".  Both functions do their processing through `BookListService.edit`.  The "Add Book" scenario just has `source` set to null.
+Our application currently supports functionality to both "Add Book" and "Edit Book".  Both functions do their processing through `BookListService.edit`.  The "Add Book" scenario just has the `source` set to null.
 
 As such, that function is the one we will hijack to change the behavior.
 
-To re-cap, this is the current _offline_-only function:
+To re-cap, this is the current _offline_-only function (from above):
 ```kotlin
 fun edit(source: Book?, edited: Book): Completable {
     return readingList.value?.let { oldReadingList ->
@@ -591,9 +591,9 @@ We take that result and tell the server to add the book to the reading list.  Wi
 
 Once we get a response on updating the reading list, we make sure to save it to our local cache.  Finally, we return that book to the caller.
 
-As a final change, since our old function returned `Completable` and the new one returns `Single<Book>`, let's update our `EditBookFragment.onOptionsItemSelected`.  Just change the word `onComplete` to `onSuccess`.
+> You might be wondering about the `Pair(it, book)`, `(readingList, _)` and `(_, book)`.  `Pair(it` aka readingList`, book)` is being used to return 2 values instead of just 1.  Normally, only the `readingList` would get carried forward, but we need the `book` on a future step.  Whenever we don't need to use a particular value, it can be replaced with `_` to represent "don't know, don't care".  In this case, `save` only cares about the `readingList` and the `map` only cares about the book.
 
-> You might be wondering about the `Pair(it, book)`, `(readingList, _)` and `(_, book)`.  `Pair(it aka readingList, book)` is being used to return 2 values instead of just 1.  Normally, only the `readingList` would get carried forward, but we need the `book` on a future step.  Whenever we don't need to use a particular value, it can be replaced with `_` to represent "don't know, don't care".  In this case, `save` only cares about the `readingList` and the `map` only cares about the book.
+As a final change, since our old function returned `Completable` and the new one returns `Single<Book>`, let's update our `EditBookFragment.onOptionsItemSelected`.  Just change the word `onComplete` to `onSuccess`.
 
 Deploy your application and edit some books.
 
