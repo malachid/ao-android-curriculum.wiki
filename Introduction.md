@@ -153,5 +153,5 @@ While we are going to be building from the IDE, it is also possible to build fro
 
 #
 
-* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Introduction)
+* [Current Repo: v1-Introduction](https://github.com/malachid/ao-android-curriculum/tree/v1-Introduction)
 * [Continue to Basic UI -->](Basic-UI)
