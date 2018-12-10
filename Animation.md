@@ -360,5 +360,9 @@ Why don't we change the alpha back in the `onComplete` callback?
 
 Since we are immediately popping the backstack, it seemed an unnecessary delay for the end user.  This entire Fragment is about to go away.  In the case of the `onError`, the Fragment stays on the screen with the error message in the Snackbar - so having the progress indicator go away gracefully is a nice touch.
 
+## More Information
+
+For more information on Animation, please see the [Android Developer site](https://developer.android.com/training/animation/).
+
 * [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Animation)
 * [Continue to Networking -->](Networking)
