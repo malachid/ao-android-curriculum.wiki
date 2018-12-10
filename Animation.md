@@ -364,5 +364,7 @@ Since we are immediately popping the backstack, it seemed an unnecessary delay f
 
 For more information on Animation, please see the [Android Developer site](https://developer.android.com/training/animation/).
 
-* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Animation)
+#
+
+* [Current Repo: v1-Animation](https://github.com/malachid/ao-android-curriculum/tree/v1-Animation)
 * [Continue to Networking -->](Networking)
