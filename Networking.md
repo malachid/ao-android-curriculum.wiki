@@ -359,6 +359,8 @@ private fun createAuthor(author: Author): Single<Author> {
     )
 }
 ```
+As a reminder, this is why the `id` is optional.
+
 
 But, what if that author already exists?  Let's add another method to double-check that first.
 
@@ -538,9 +540,9 @@ We can see that it tried to read from the (temporarily down) server, then from t
 
 #### Saving to the Server
 
-Currently, our application does have the concept of creating new reading lists.  The API supports it, so that is functionality you could add (maybe some additional UI elements).  For now, let's focus on what we need to do to update a single book entry on the server.
+Currently, our application does have the concept of creating new reading lists.  The API supports it, so that is functionality you could add (maybe with some additional UI elements).  For now, let's focus on what we need to do to update a single book entry on the server.
 
-Our application currently supports both ADD BOOK and EDIT BOOK functionality.  Both functions do their processing through `BookListService.edit`.  The ADD BOOK scenario just has `source` set to null.
+Our application currently supports functionality to both "Add Book" and "Edit Book".  Both functions do their processing through `BookListService.edit`.  The "Add Book" scenario just has `source` set to null.
 
 As such, that function is the one we will hijack to change the behavior.
 
