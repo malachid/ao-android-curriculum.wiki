@@ -331,6 +331,7 @@ private val retrofit = Retrofit.Builder()
 
 private val backend = retrofit.create(CurriculumAPI::class.java)
 ```
+> You'll use the `com.aboutobjects.curriculum.readinglist.BuildConfig` import.
 
 Here, we build a new private `Retrofit` instance using our previously defined server endpoint.  We also specify that POJOs should be converted using our Gson configuration and that all network calls should be bound to the io thread.
 
