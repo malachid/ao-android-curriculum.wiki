@@ -223,7 +223,7 @@ Deploy your application and edit a book.
 
 What if you would like to cross fade between two different views?
 
-For our application, let's look at the idea of providing some feedback while we are saving a book edit.
+For our application, let's look at the idea of providing some feedback while we are saving a book (after we edit it).
 
 #### fragment_edit_book.xml
 
@@ -250,7 +250,7 @@ We'll start by editing `fragment_edit_book.xml`.  We want to wrap our existing `
     </FrameLayout>
 </layout>
 ```
-The easiest way to do that is to add the `FrameLayout` in, then cut-n-paste the `TableLayout` into it. The IDE will auto-adjust the formatting.
+The easiest way to do that is to add the `FrameLayout` in (`match_parent` for height and width), then cut-n-paste the `TableLayout` into it. The IDE will auto-adjust the formatting.
 
 While we are here, add an `id` to the `TableLayout`
 ```xml
@@ -301,7 +301,7 @@ binding.pleaseWait.apply {
 }
 ```
 
-Then, in our `onOptionsItemSelected`, we will show it (by changing the alpha) over the course of... 3 seconds?  Then, _if there is an error_, we will re-show it (again, change the alpha) a bit quicker... 1 second?
+Then, in our `onOptionsItemSelected`, we will show it (by changing the alpha) over the course of... how about 3 seconds?  Then, _if there is an error_, we will gradually hide it (again, change the alpha) a bit quicker... say, 1 second?
 
 ```kotlin
 override fun onOptionsItemSelected(item: MenuItem?): Boolean {
