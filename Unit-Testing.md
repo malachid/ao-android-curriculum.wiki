@@ -732,5 +732,5 @@ If you absolutely have to write automated End-2-End tests, you can do it with Es
 
 The recommendation, if possible, would be to leave End-2-End tests to a QA team.  They tend to have entire matrices of running different combinations of tests with different inputs and looking for regressions.  You would be better off finding things before it got that far.
 
-* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Unit-Testing)
+* [Current Repo: v1-Unit-Testing](https://github.com/malachid/ao-android-curriculum/tree/v1-Unit-Testing)
 * [Continue to Advanced UI -->](Advanced-UI)
