@@ -11,3 +11,7 @@
 9. [Fragments](Fragments): Convert our Activity-based UI to a Fragment-based UI.
 10. [Animation](Animation): Explore some basic animations.
 11. [Networking](Networking): Learn how to send and retrieve data on the network.
+
+#
+
+* [Current Branch: v1](https://github.com/malachid/ao-android-curriculum/tree/v1)
