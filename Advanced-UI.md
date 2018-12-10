@@ -1790,5 +1790,7 @@ Now, just to be sure, exit the application and restart it.  Is the book still th
 
 [![FAB](https://github.com/malachid/ao-android-curriculum/wiki/images/fab1.png)](https://github.com/malachid/ao-android-curriculum/wiki/images/fab1.png)
 
+#
+
 * [Current Repo: v1-Advanced-UI](https://github.com/malachid/ao-android-curriculum/tree/v1-Advanced-UI)
 * [Continue to Debugging -->](Debugging)
