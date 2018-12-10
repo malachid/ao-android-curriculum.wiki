@@ -169,46 +169,46 @@ There are two places in `BookListFragment` where we call `beginTransaction`.  Fo
 
 Update your `viewAdapter`
 ```kotlin
-    private val viewAdapter = ReadingListAdapter(
-        bookClicked = { book ->
-            app?.let { readingListApp ->
-                fragManager?.let {
-                    it.beginTransaction()
-                        .setCustomAnimations(
-                            R.animator.card_flip_right_in,
-                            R.animator.card_flip_right_out,
-                            R.animator.card_flip_left_in,
-                            R.animator.card_flip_left_out)
-                    .replace(R.id.container, EditBookFragment.newInstance(
-                        app = readingListApp,
-                        source= book))
-                    .addToBackStack(null)
-                    .commit()
-                }
+private val viewAdapter = ReadingListAdapter(
+    bookClicked = { book ->
+        app?.let { readingListApp ->
+            fragManager?.let {
+                it.beginTransaction()
+                    .setCustomAnimations(
+                        R.animator.card_flip_right_in,
+                        R.animator.card_flip_right_out,
+                        R.animator.card_flip_left_in,
+                        R.animator.card_flip_left_out)
+                .replace(R.id.container, EditBookFragment.newInstance(
+                    app = readingListApp,
+                    source= book))
+                .addToBackStack(null)
+                .commit()
             }
         }
-    )
+    }
+)
 ```
 #### our FAB
 
 Update your `fab`
 
 ```kotlin
-        binding.fab.setOnClickListener {
-            app?.let { readingListApp ->
-                fragManager?.let {
-                    it.beginTransaction()
-                        .setCustomAnimations(
-                            R.animator.card_flip_right_in,
-                            R.animator.card_flip_right_out,
-                            R.animator.card_flip_left_in,
-                            R.animator.card_flip_left_out)
-                    .replace(R.id.container, EditBookFragment.newInstance(app = readingListApp))
-                    .addToBackStack(null)
-                    .commit()
-                }
-            }
+binding.fab.setOnClickListener {
+    app?.let { readingListApp ->
+        fragManager?.let {
+            it.beginTransaction()
+                .setCustomAnimations(
+                    R.animator.card_flip_right_in,
+                    R.animator.card_flip_right_out,
+                    R.animator.card_flip_left_in,
+                    R.animator.card_flip_left_out)
+            .replace(R.id.container, EditBookFragment.newInstance(app = readingListApp))
+            .addToBackStack(null)
+            .commit()
         }
+    }
+}
 ```
 
 Deploy your application and edit a book.
@@ -255,29 +255,29 @@ android:id="@+id/details"
 
 Inside the `FrameLayout`, but after the `TableLayout`, let's add a wait message.
 ```xml
-        </TableLayout>
+    </TableLayout>
 
-        <LinearLayout
-            android:id="@+id/please_wait"
-            android:orientation="vertical"
+    <LinearLayout
+        android:id="@+id/please_wait"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            style="@style/MyTitle"
+            android:text="Please wait..."
             android:gravity="center"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content" />
 
-            <TextView
-                style="@style/MyTitle"
-                android:text="Please wait..."
-                android:gravity="center"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <ProgressBar
-                style="?android:progressBarStyleLarge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center" />
-        </LinearLayout>
-    </FrameLayout>
+        <ProgressBar
+            style="?android:progressBarStyleLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </LinearLayout>
+</FrameLayout>
 ```
 We are just creating a standalone layout that shows a text message and a progress bar.  The progress bar is getting its' style from the Android framework.
 
@@ -291,60 +291,60 @@ Open your `EditBookFragment`.
 
 We only want to show the new `pleaseWait` layout when we are saving.  In your `onCreateView` let's hide it temporarily
 ```kotlin
-        binding.pleaseWait.apply {
-            visibility = View.GONE
-            alpha = 0f
-        }
+binding.pleaseWait.apply {
+    visibility = View.GONE
+    alpha = 0f
+}
 ```
 
 Then, in our `onOptionsItemSelected`, we will show it (by changing the alpha) over the course of... 3 seconds?  Then, _if there is an error_, we will re-show it (again, change the alpha) a bit quicker... 1 second?
 
 ```kotlin
-    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        return when(item?.itemId) {
-            R.id.action_save -> {
-                binding.book?.let { editableBook ->
-                    bookListService?.let { service ->
-                        binding.pleaseWait.apply {
-                            visibility = View.VISIBLE
-                            animate()
-                                .alpha(1f)
-                                .setDuration(3000)
-                                .setListener(null)
-                        }
-                        service.edit(
-                            source = editableBook.source,
-                            edited = editableBook.edited()
-                        )
-                            .subscribeOn(Schedulers.newThread())
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribeBy(
-                                onComplete = {
-                                    // It's updated, so we are done
-                                    activity?.supportFragmentManager?.popBackStack()
-                                },
-                                onError = { t ->
-                                    t.message?.let { msg ->
-                                        binding.pleaseWait.animate()
-                                            .alpha(0f)
-                                            .setDuration(1000)
-                                            .setListener(object: AnimatorListenerAdapter() {
-                                                override fun onAnimationEnd(animation: Animator?) {
-                                                    binding.pleaseWait.visibility = View.GONE
-                                                    Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG)
-                                                        .show()
-                                                }
-                                            })
-                                    }
-                                }
-                            )
+override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+    return when(item?.itemId) {
+        R.id.action_save -> {
+            binding.book?.let { editableBook ->
+                bookListService?.let { service ->
+                    binding.pleaseWait.apply {
+                        visibility = View.VISIBLE
+                        animate()
+                            .alpha(1f)
+                            .setDuration(3000)
+                            .setListener(null)
                     }
+                    service.edit(
+                        source = editableBook.source,
+                        edited = editableBook.edited()
+                    )
+                        .subscribeOn(Schedulers.newThread())
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribeBy(
+                            onComplete = {
+                                // It's updated, so we are done
+                                activity?.supportFragmentManager?.popBackStack()
+                            },
+                            onError = { t ->
+                                t.message?.let { msg ->
+                                    binding.pleaseWait.animate()
+                                        .alpha(0f)
+                                        .setDuration(1000)
+                                        .setListener(object: AnimatorListenerAdapter() {
+                                            override fun onAnimationEnd(animation: Animator?) {
+                                                binding.pleaseWait.visibility = View.GONE
+                                                Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG)
+                                                    .show()
+                                            }
+                                        })
+                                }
+                            }
+                        )
                 }
-                true
             }
-            else -> super.onOptionsItemSelected(item)
+            true
         }
+        else -> super.onOptionsItemSelected(item)
     }
+}
 ```
 If you deploy your application, you are unlikely to see the change.
 
@@ -356,4 +356,5 @@ Why don't we change the alpha back in the `onComplete` callback?
 
 Since we are immediately popping the backstack, it seemed an unnecessary delay for the end user.  This entire Fragment is about to go away.  In the case of the `onError`, the Fragment stays on the screen with the error message in the Snackbar - so having the progress indicator go away gracefully is a nice touch.
 
-[Continue to Networking -->](Networking)
+* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Animation)
+* [Continue to Networking -->](Networking)
