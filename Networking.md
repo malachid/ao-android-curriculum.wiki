@@ -609,5 +609,7 @@ What improvements could be made to the application?
 * How about a separate page to edit the Author directly?
 * Maybe you would like to specify a sort order or filtering rules?
 
+# 
+
 * [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Networking)
 * [<-- Return Home](Home)
