@@ -104,7 +104,7 @@ Create another animation resource, `card_flip_left_out.xml`.
         android:duration="1" />
 </set>
 ```
-This one rotates the Y axes from 0 back to 180, with a delay on turning off the transparency.
+This one rotates the Y axes from 0 back to 180, with a delay turning off the transparency.
 
 #### card_flip_right_in.xml
 
@@ -167,6 +167,8 @@ As you might expect, this one is similar to our second one, but uses -180 degree
 
 There are two places in `BookListFragment` where we call `beginTransaction`.  For each of them, we will want to specify our custom animation.
 
+Open `BookListFragment`.
+
 #### our viewAdapter
 
 Update your `viewAdapter`
@@ -193,7 +195,7 @@ private val viewAdapter = ReadingListAdapter(
 ```
 #### our FAB
 
-Update your `fab`
+Update your `fab` in `onCreateView`
 
 ```kotlin
 binding.fab.setOnClickListener {
