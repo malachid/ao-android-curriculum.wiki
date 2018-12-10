@@ -304,8 +304,8 @@ binding.pleaseWait.apply {
 Then, in our `onOptionsItemSelected`, we will show it (by changing the alpha) over the course of... how about 3 seconds?  Then, _if there is an error_, we will gradually hide it (again, change the alpha) a bit quicker... say, 1 second?
 
 ```kotlin
-override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-    return when(item?.itemId) {
+override fun onOptionsItemSelected(item: MenuItem): Boolean {
+    return when(item.itemId) {
         R.id.action_save -> {
             binding.book?.let { editableBook ->
                 bookListService?.let { service ->
