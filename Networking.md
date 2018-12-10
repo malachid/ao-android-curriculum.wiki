@@ -297,7 +297,7 @@ fun findAuthor(
     @Field("lastName") lastName: String?
 ): Single<Author>
 ```
-This time we are doing an HTTP POST call, but as "application/x-www-form-urlencoded".  This would be the same as if you had a form on a webpage and those fields were being populated by the user.
+This time we are doing an HTTP POST call, but as `application/x-www-form-urlencoded`.  This would be the same as if you had a form on a webpage and those fields were being populated by the user.
 
 You might also notice that both of them are specified as `String?` instead of `String` this time.  The server endpoint specifies that the parameters on this call are each optional; whereas on the other calls they are required.
 
