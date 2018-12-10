@@ -611,5 +611,5 @@ What improvements could be made to the application?
 
 # 
 
-* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Networking)
+* [Current Repo: v1-Networking](https://github.com/malachid/ao-android-curriculum/tree/v1-Networking)
 * [<-- Return Home](Home)
