@@ -13,7 +13,9 @@ With a card flip animation, we can make it look like your reading list and edit 
 
 For this, we will use the XML resources in the Android Developer site [tutorial](https://developer.android.com/training/animation/reveal-or-hide-view#CardFlip).  Unfortunately, that tutorial is missing a few pieces that we will need to add.
 
-Right-click on your `res` folder and choose `New | Android resource directory`.  On the `Resource type` field, choose `animator` then click `OK`.
+Right-click on your `res` folder and choose `New | Android resource directory`.  On the `Resource type` field, choose `animator` then click `OK`.  
+
+> You may have to scroll up to see `animator`.  They are alphabetical.
 
 #### card_flip_left_in.xml
 
@@ -23,7 +25,7 @@ Right-click on the new `animator` directory and choose `New | Animator resource 
 
 Give it a name of `card_flip_left_in.xml` and click `OK`.
 
-Copy over the snippet from the Android tutorial:
+Copy over this snippet from the Android tutorial:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <set xmlns:android="http://schemas.android.com/apk/res/android">
@@ -57,7 +59,7 @@ The first one changes the `alpha` (ie: transparency) from full (1.0) to none (0.
 
 The second one rotates around the Y axis from -180 degrees to 0 degrees.  IE we are going to flip to the back of the card.
 
-The third one sets the alpha back to full, but with a duration, which means we'll see it happen.
+The third one sets the `alpha` back to full, but with a duration, which means we'll see it happen.
 
 The IDE will give you an error because `@integer/card_flip_time_full` and `@integer/card_flip_time_half` are not defined.
 
@@ -75,7 +77,7 @@ Click the `card_flip_time_full` and use the IDE Quick Fix to `Create integer val
 
 Set the value to `300`.  Note that this screen doesn't tell you which value you are editing, so if you are unsure, cancel and redo the process.
 
-Do the same process for the other value, setting it to `150`.
+Do the same process for the `card_flip_time_half`, setting it to `150`.
 
 To confirm what it created, Ctrl+Click on `card_flip_time_half` to open the new `integers.xml` file.
 
