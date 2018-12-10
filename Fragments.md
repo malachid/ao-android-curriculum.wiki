@@ -660,5 +660,7 @@ override fun onDetach() {
 
 Deploy your application and make sure everything is working.
 
-* [Current Repo](https://github.com/malachid/ao-android-curriculum/tree/v1-Fragments)
+#
+
+* [Current Repo: v1-Fragments](https://github.com/malachid/ao-android-curriculum/tree/v1-Fragments)
 * [Continue to Animation -->](Animation)
