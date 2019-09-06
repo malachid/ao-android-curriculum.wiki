@@ -28,7 +28,7 @@ Android is versioned three different ways.  Each of them have their own uses, an
 
 * Code Name is usually referred to when talking about Android versions. For example, "did your phone get the Oreo update"
 * Version Number is used when talking about compatibility. For example, "our app supports 4.4 - 8.1"
-* API Level is a technical detail. For example, if you look at the [API documentation](https://developer.android.com/reference/android/app/Activity), you can filter on the top-left by the API level you support.
+* API Level is a technical detail. For example, if you look at the [API documentation](https://developer.android.com/reference/android/app/Activity), you can filter on the top-left by the API level you support. Refer to [<uses-sdk>](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels) on the android developer website for more info.
 
 The other aspect is version distribution.  You can review the most recent statistics on the [Distribution Dashboard](https://developer.android.com/about/dashboards/).
 
